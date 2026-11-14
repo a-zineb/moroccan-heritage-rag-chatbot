@@ -2,3 +2,4 @@ httpx
 python-dotenv
 numpy
 qdrant-client[fastembed]
+langgraph
