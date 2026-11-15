@@ -40,6 +40,12 @@ sources:
   - id: S9
     title: "Chellah Rabat: The Complete Guide — Bewildered in Morocco"
     url: "https://bewilderedinmorocco.com/chellah-rabat-guide/"
+  - id: S10
+    title: "Chellah (Middle East Garden Traditions) — Archnet"
+    url: "https://archnet.org/sites/20917"
+  - id: S11
+    title: "Rabat's Chellah: A History of Conquests and Cohabitation — Morocco World News"
+    url: "https://www.moroccoworldnews.com/2019/09/76684/rabat-chellah-history-conquests-cohabitation/"
 last_verified: 2026-11-15
 ---
 
@@ -48,7 +54,7 @@ last_verified: 2026-11-15
 - Les Mérinides ont transformé les ruines en nécropole royale. La première sépulture connue est celle d'Oum al-Izz, en 1284-1285. [S1, S4]
 - Le sultan Abou Saïd (1310-1331) a commencé l'enceinte ; son fils Abou al-Hassan l'a achevée. Une inscription date la grande porte de juillet 1339. [S1, S2, S4]
 - Abou al-Hassan, mort en exil en 1351, y est enterré près de son épouse. C'est le dernier sultan inhumé à Chellah. [S1, S3]
-- Après les Mérinides, la nécropole a été pillée au XVe siècle, puis endommagée par le tremblement de terre de 1755. [S1]
+- Après les Mérinides, la nécropole a décliné. Le tremblement de terre de 1755 a détruit une grande partie de ses bâtiments. [S1, S10, S11]
 - Le bassin aux anguilles est l'ancienne salle d'ablutions de la mosquée funéraire. [S6]
 - Des cigognes nichent sur les murs et les minarets du site. [S3, S5]
 - Après une longue restauration, le site a rouvert au public fin 2023. [S9]

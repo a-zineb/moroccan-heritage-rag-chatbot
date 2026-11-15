@@ -40,26 +40,44 @@ sources:
   - id: S9
     title: "Top Tourist Attractions in Morocco (Ticket & Entrance Fee) — Online Booking Travel"
     url: "https://onlinebooking.travel/blog/morocco-attractions-ticket-entrance-fee/"
+  - id: S10
+    title: "Jardins andalous — Barceló"
+    url: "https://www.barcelo.com/guia-turismo/fr/maroc/rabat/a-voir-et-a-faire/jardins-andalous/"
+  - id: S11
+    title: "Rabat, Modern Capital and Historic City: a Shared Heritage — UNESCO World Heritage Centre"
+    url: "https://whc.unesco.org/en/list/1401"
+  - id: S12
+    title: "National Jewellery Museum (Morocco) — Wikipedia"
+    url: "https://en.wikipedia.org/wiki/National_Jewellery_Museum_(Morocco)"
+  - id: S13
+    title: "Oudayas, Musée National de la Parure: hours and prices — Morocco Museum"
+    url: "https://www.moroccomuseum.com/en/sites/musee-oudayas-parure-rabat"
+  - id: S14
+    title: "Museum of the Oudaïas — Visit Rabat"
+    url: "https://www.visitrabat.com/en/lieux/museum-of-the-oudaias/"
+  - id: S15
+    title: "National Museum of Jewelry, Oudaya — Rabat Roots"
+    url: "https://rabatroots.com/en/experiences/culturelle/national-museum-of-jewelry-oudaya-693d4fbe87fdddd409af7abe"
 last_verified: 2026-11-15
 ---
 
 ## Faits
 - La kasbah domine l'embouchure du Bouregreg, face à Salé. Le calife almohade Abd al-Mumin l'a fortifiée vers 1150-1151. [S1, S2]
 - Sa grande porte, Bab Oudaya (aussi appelée Bab al-Kbir, « la grande porte »), date de l'époque de Yacoub al-Mansour, vers 1195. On la compte parmi les plus belles portes de l'architecture almohade. [S2, S3]
-- À la base des arcs de la porte, on remarque un motif d'anguille sculpté. [S2]
+- Aux coins de l'arc de la porte, des formes en « S » représentent probablement des anguilles, un motif très rare dans l'architecture almohade. [S2]
 - Au XVIIe siècle, des Morisques expulsés d'Espagne s'y installent. En 1627, Rabat et Salé forment une cité-État corsaire, la République du Bouregreg. [S4, S5]
-- À la fin du XVIIe siècle, le sultan Moulay Ismaïl y fait construire un pavillon, devenu aujourd'hui un musée. [S1, S6]
+- À la fin du XVIIe siècle, le sultan Moulay Ismaïl y fait construire un pavillon. Après restauration, il est devenu en 2023 le Musée national de la Parure, consacré aux bijoux et parures du Maroc. [S1, S12, S13]
 - Le nom « Oudayas » vient d'une tribu militaire (guich) installée dans la kasbah ; ce nom ne s'impose qu'au XIXe siècle. [S1, S3]
-- Le jardin andalou a été aménagé pendant le protectorat, sur le terrain de l'ancien palais. [S8]
-- La kasbah fait partie du site de Rabat inscrit au patrimoine mondial de l'UNESCO en 2012. [S7]
+- Le jardin andalou, malgré son nom, a été aménagé au début du XXe siècle, pendant le protectorat, sur le terrain de l'ancien palais. [S8, S10]
+- La kasbah fait partie du site « Rabat, capitale moderne et ville historique », inscrit au patrimoine mondial de l'UNESCO en 2012. [S7, S11]
 - Le quartier résidentiel est connu pour ses murs blancs et bleus. [S7]
 
 ## Légendes
 - (aucune légende vérifiée pour ce lieu)
 
 ## Infos pratiques
-- Horaires : la kasbah est accessible toute la journée ; jardin andalou environ 9h-17h. Horaires du musée : À VÉRIFIER. [S8, S9]
-- Tarif : entrée de la kasbah et du jardin gratuite ; musée : À VÉRIFIER. [S9]
+- Horaires : la kasbah est accessible toute la journée ; jardin andalou environ 9h-17h. Musée national de la Parure : tous les jours de 10h à 18h, fermé le mardi. [S8, S9, S13, S14]
+- Tarif : kasbah et jardin gratuits. Musée : environ 60 MAD pour un adulte, 15 MAD pour un mineur, moitié prix pour les Marocains et les résidents ; billets uniquement sur place. [S9, S13, S15]
 - Accès : adresse avenue Hassan II, sur le promontoire au-dessus de l'embouchure du Bouregreg. [S1, S9]
 - Meilleure période : tôt le matin, quand les ruelles sont calmes.
 - Étiquette : la kasbah est un quartier habité ; respecter la tranquillité des habitants et demander avant de photographier quelqu'un.
