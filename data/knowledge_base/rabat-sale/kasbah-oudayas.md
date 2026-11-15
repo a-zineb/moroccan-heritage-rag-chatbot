@@ -11,7 +11,7 @@ leads_to: el-jadida  # à remplacer par l'id de la première fiche d'El Jadida
 bridge: "Plus au sud sur la côte, une femme qui défiait les Portugais est devenue une légende."
 image: kasbah-oudayas.jpg
 image_credit: "Pline, Wikimedia Commons (File:Bab Oudaïa porte de la Kasbah des Oudaias P1060309.JPG)"
-image_license: "À VÉRIFIER sur la page Commons du fichier"
+image_license: "CC BY-SA 3.0"
 sources:
   - id: S1
     title: "Kasbah of the Udayas — Wikipedia"
