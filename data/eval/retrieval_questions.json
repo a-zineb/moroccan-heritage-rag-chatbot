@@ -1,0 +1,22 @@
+[
+  {"question": "Qui a été la première personne enterrée à Chellah ?", "lang": "fr", "expected": ["chellah:Faits:1"]},
+  {"question": "How much does it cost to visit the Chellah?", "lang": "en", "expected": ["chellah:Infos pratiques:1"]},
+  {"question": "Pourquoi la Tour Hassan n'a jamais été terminée ?", "lang": "fr", "expected": ["tour-hassan:Faits:2"]},
+  {"question": "Who lived in the Kasbah in the 17th century?", "lang": "en", "expected": ["kasbah-oudayas:Faits:3"]},
+  {"question": "Is the Hassan Tower free to visit?", "lang": "en", "expected": ["tour-hassan:Infos pratiques:1"]},
+  {"question": "Pourquoi le site de Chellah est-il en ruines aujourd'hui ?", "lang": "fr", "expected": ["chellah:Faits:4"]},
+  {"question": "Can I see birds nesting at Chellah?", "lang": "en", "expected": ["chellah:Faits:6", "chellah:Infos pratiques:3"]},
+  {"question": "Pourquoi des femmes apportent-elles des œufs aux poissons du bassin ?", "lang": "fr", "expected": ["chellah:Légendes:0"]},
+  {"question": "Is there a place to make a wish in Rabat's old ruins?", "lang": "en", "expected": ["chellah:Légendes:1"]},
+  {"question": "À quelle heure ferme Chellah le soir ?", "lang": "fr", "expected": ["chellah:Infos pratiques:0"]},
+  {"question": "Comment s'appelle la grande porte de la kasbah ?", "lang": "fr", "expected": ["kasbah-oudayas:Faits:1"]},
+  {"question": "Where does the name Oudayas come from?", "lang": "en", "expected": ["kasbah-oudayas:Faits:5"]},
+  {"question": "Le jardin andalou est-il vraiment ancien ?", "lang": "fr", "expected": ["kasbah-oudayas:Faits:6"]},
+  {"question": "Is the jewelry museum open on Tuesdays?", "lang": "en", "expected": ["kasbah-oudayas:Infos pratiques:0"]},
+  {"question": "Faut-il payer pour entrer dans la kasbah ?", "lang": "fr", "expected": ["kasbah-oudayas:Infos pratiques:1"]},
+  {"question": "¿Dónde puedo ver casas pintadas de azul y blanco en Rabat?", "lang": "es", "expected": ["kasbah-oudayas:Faits:8"]},
+  {"question": "How tall is the Hassan Tower?", "lang": "en", "expected": ["tour-hassan:Faits:3"]},
+  {"question": "Qui repose dans le mausolée en face de la tour ?", "lang": "fr", "expected": ["tour-hassan:Faits:7"]},
+  {"question": "Why does the tower have ramps instead of stairs?", "lang": "en", "expected": ["tour-hassan:Faits:5", "tour-hassan:Légendes:0"]},
+  {"question": "Comment doit-on s'habiller pour visiter le mausolée ?", "lang": "fr", "expected": ["tour-hassan:Infos pratiques:4"]}
+]

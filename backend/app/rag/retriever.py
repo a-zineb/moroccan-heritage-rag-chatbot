@@ -9,13 +9,13 @@ from app.rag.indexer import COLLECTION, SPARSE_MODEL, get_client
 
 @dataclass
 class Hit:
+    chunk_id: str
     text: str
     card_id: str
     city: str
     section: str
     sources: list[str]
     score: float
-
 
 class Retriever:
     def __init__(self, embedder: Embedder | None = None, client: QdrantClient | None = None):
@@ -47,6 +47,7 @@ class Retriever:
         )
         return [
             Hit(
+                chunk_id=p.payload["id"],
                 text=p.payload["text"],
                 card_id=p.payload["card_id"],
                 city=p.payload["city"],
