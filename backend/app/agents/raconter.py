@@ -18,6 +18,7 @@ TEMPERATURE = 0.5              # some style, but low enough to stay close to the
 MAX_COMPLETION_TOKENS = 2048   # ~250 words + reasoning; lesson from the 10-token test
 REASONING_EFFORT = "low"
 NO_ANSWER = "NO_ANSWER"
+SPACED_TAG = re.compile(r"\[\s*(S\d+(?:\s*,\s*S\d+)*)\s*\]")         # "[ S1 ,S2 ]" -> "[S1, S2]"
 STRAY_TAG = re.compile(r"\s*\[(?!S\d+(?:\s*,\s*S\d+)*\])[^\]]*\]")   # any [...] that is not [S1] / [S1, S3]
 
 
@@ -32,6 +33,7 @@ class Story:
     usage: dict
     context: str          # the exact CONTEXT the model saw ("" on an empty-hits refusal)
     bridge: str | None    # the NEXT STOP text the model saw
+    raw_text: str         # the model's answer before any cleanup ("" when no API call was made)
 
 
 class Raconter:
@@ -75,17 +77,17 @@ class Raconter:
         return "\n".join(lines), sources
 
     def _refusal(self, language: str, chunk_ids: list[str], hit_ids: list[str],
-                 usage: dict, context: str, bridge: str | None) -> Story:
+                 usage: dict, context: str, bridge: str | None, raw_text: str) -> Story:
         return Story(text=self.prompt["refusal"][language], answered=False, sources=[],
                      card_id=None, chunk_ids=chunk_ids, hit_ids=hit_ids, usage=usage,
-                     context=context, bridge=bridge)
+                     context=context, bridge=bridge, raw_text=raw_text)
 
     def run(self, question: str, language: str = "fr",
             city: str | None = None, k: int = 5) -> Story:
         hits = self.retriever.search(question, k=k, city=city)
         if not hits:
             return self._refusal(language, chunk_ids=[], hit_ids=[], usage={},
-                                 context="", bridge=None)
+                                 context="", bridge=None, raw_text="")
 
         main = self.cards[self._main_card(hits)].meta
         chunks = self.card_chunks[main.id]
@@ -103,10 +105,12 @@ class Raconter:
                  reasoning_effort=REASONING_EFFORT)
 
         text = r.text.replace("【", "[").replace("】", "]")
+        text = SPACED_TAG.sub(
+            lambda m: "[" + ", ".join(t.strip() for t in m.group(1).split(",")) + "]", text)
         if NO_ANSWER in text:
             return self._refusal(language, chunk_ids=[c.id for c in chunks],
                                  hit_ids=[h.chunk_id for h in hits], usage=r.usage,
-                                 context=context, bridge=bridge)
+                                 context=context, bridge=bridge, raw_text=r.text)
 
         stray = STRAY_TAG.findall(text)
         if stray:
@@ -121,7 +125,7 @@ class Raconter:
         return Story(text=text, answered=True, sources=[s for s in sources if s["id"] in cited],
                      card_id=main.id, chunk_ids=[c.id for c in chunks],
                      hit_ids=[h.chunk_id for h in hits], usage=r.usage,
-                     context=context, bridge=bridge)
+                     context=context, bridge=bridge, raw_text=r.text)
 
 
 if __name__ == "__main__":

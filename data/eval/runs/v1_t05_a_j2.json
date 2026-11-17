@@ -1,0 +1,785 @@
+{
+  "name": "v1_t05_a_j2",
+  "temperature": 0.5,
+  "date": "2026-11-17",
+  "prompt_sha": "a6b2fe0b6f",
+  "judge_model": "openai/gpt-oss-20b",
+  "stories": [
+    {
+      "question": "C'est vrai que la Tour Hassan n'a jamais été finie ? Il s'est passé quoi ?",
+      "language": "fr",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "tour-hassan",
+      "text": "La Tour Hassan est le minaret d’une grande mosquée commandée par le calife almohade Yacoub al‑Mansour à la fin du XIIᵉ siècle. [S1, S2] Les travaux, commencés vers 1191 (ou 1195), se sont arrêtés à la mort du calife en 1199, laissant le minaret à environ 44 m, soit la moitié de la hauteur prévue. [S1, S3] [S1, S4]\n\nLe chantier visait à ériger une vaste mosquée, symbole du pouvoir almohade, mais il s’est interrompu dès la mort d’Al‑Mansour, ses successeurs ne le reprenant pas. [S1, S2]\n\nSelon la légende, les rampes du minaret auraient permis au muezzin de monter à cheval jusqu’en haut pour l’appel à la prière, bien qu’aucune source historique ne le confirme. [S5]\n\nÀ l’intérieur, on ne monte pas par des marches mais par des rampes, offrant une circulation particulière aux visiteurs. [S5]\n\nL’esplanade est ouverte tous les jours de 6 h 30 à 22 h 45. [S7] L’accès se fait à pied depuis la médina (environ 15 minutes) ou en tramway, arrêt « Tour Hassan ». [S6] L’entrée est gratuite. [S6, S7]\n\nVenez admirer la pierre baignée de lumière du soir et poursuivez votre découverte au sud, derrière les remparts, où une autre dynastie a choisi des ruines romaines pour y reposer.",
+      "context": "- Tour Hassan (rabat-sale) — Faits : La tour est le minaret d'une grande mosquée commandée par le calife almohade Yacoub al-Mansour à la fin du XIIe siècle. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : Les travaux ont commencé vers 1191 ; certaines sources donnent 1195. [S1, S3]\n- Tour Hassan (rabat-sale) — Faits : À la mort d'al-Mansour en 1199, le chantier s'arrête. Ses successeurs ne le reprennent pas. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : Le minaret s'est arrêté à environ 44 mètres, à peu près la moitié de la hauteur prévue. [S1, S4]\n- Tour Hassan (rabat-sale) — Faits : De la mosquée, il reste le début des murs et près de 350 bases de colonnes. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : À l'intérieur, on ne monte pas par des marches mais par des rampes. [S1, S5]\n- Tour Hassan (rabat-sale) — Faits : Le site fait partie de « Rabat, capitale moderne et ville historique », inscrit au patrimoine mondial de l'UNESCO en 2012. [S1, S6]\n- Tour Hassan (rabat-sale) — Faits : En face se trouve le Mausolée Mohammed V, construit entre 1961 et 1971, où reposent le roi Mohammed V et ses fils, le roi Hassan II et le prince Moulay Abdallah. [S7, S8]\n- Tour Hassan (rabat-sale) — Légendes : On raconte que les rampes auraient permis au muezzin de monter à cheval jusqu'en haut pour l'appel à la prière. Aucune source historique ne le confirme : c'est une tradition. [S5]\n- Tour Hassan (rabat-sale) — Infos pratiques : Horaires : esplanade ouverte tous les jours, de 6h30 à 22h45. Mausolée : environ 8h-18h, fermé pendant les heures de prière. [S7, S8]\n- Tour Hassan (rabat-sale) — Infos pratiques : Tarif : gratuit (esplanade et mausolée). [S6, S7]\n- Tour Hassan (rabat-sale) — Infos pratiques : Accès : à pied depuis la médina (environ 15 minutes) ou en tramway, arrêt « Tour Hassan ». [S6]\n- Tour Hassan (rabat-sale) — Infos pratiques : Meilleure période : fin d'après-midi, pour la lumière sur la pierre et éviter la chaleur. [S7]\n- Tour Hassan (rabat-sale) — Infos pratiques : Étiquette : tenue couvrant épaules et genoux pour entrer dans le mausolée. L'intérieur du minaret n'est pas ouvert au public. [S6]",
+      "bridge": "Au sud, derrière les remparts, une autre dynastie a choisi des ruines romaines pour y reposer.",
+      "sentences": [
+        {
+          "text": "La Tour Hassan est le minaret d’une grande mosquée commandée par le calife almohade Yacoub al‑Mansour à la fin du XIIᵉ siècle. [S1, S2]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Les travaux, commencés vers 1191 (ou 1195), se sont arrêtés à la mort du calife en 1199, laissant le minaret à environ 44 m, soit la moitié de la hauteur prévue. [S1, S3] [S1, S4]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Le chantier visait à ériger une vaste mosquée, symbole du pouvoir almohade, mais il s’est interrompu dès la mort d’Al‑Mansour, ses successeurs ne le reprenant pas. [S1, S2]",
+          "label": "UNSUPPORTED",
+          "embellishment": false,
+          "reason": "Claim about symbol of Almohad power not in cited passages."
+        },
+        {
+          "text": "Selon la légende, les rampes du minaret auraient permis au muezzin de monter à cheval jusqu’en haut pour l’appel à la prière, bien qu’aucune source historique ne le confirme. [S5]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "À l’intérieur, on ne monte pas par des marches mais par des rampes, offrant une circulation particulière aux visiteurs. [S5]",
+          "label": "UNSUPPORTED",
+          "embellishment": false,
+          "reason": "Claim about visitors not in cited passages."
+        },
+        {
+          "text": "L’esplanade est ouverte tous les jours de 6 h 30 à 22 h 45. [S7]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "L’accès se fait à pied depuis la médina (environ 15 minutes) ou en tramway, arrêt « Tour Hassan ». [S6]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "L’entrée est gratuite. [S6, S7]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Venez admirer la pierre baignée de lumière du soir et poursuivez votre découverte au sud, derrière les remparts, où une autre dynastie a choisi des ruines romaines pour y reposer.",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "Who ordered the construction of the Hassan Tower?",
+      "language": "en",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "tour-hassan",
+      "text": "The soaring minaret of a grand mosque dominates the Rabat skyline, a reminder of a once‑ambitious project [S1, S2].  \n\nIt was commissioned by the Almohad caliph Yacoub al‑Mansour at the end of the 12th century, and work began around 1191 or, according to some sources, 1195 [S1, S3].  \n\nAccording to legend, the ramps inside the tower allowed the muezzin to ride a horse to the top for the call to prayer, though no historical source confirms this tradition [S5].  \n\nVisitors notice that, unlike typical minarets, one does not climb stairs but follows ramps within the structure [S5].  \n\nThe esplanade is open daily from 6 h 30 to 22 h 45, and admission is free for both the tower area and the nearby mausoleum [S7, S8, S6].  \n\nCome experience this unfinished masterpiece and then head south, beyond the walls, where another dynasty chose Roman ruins for its final resting place.",
+      "context": "- Tour Hassan (rabat-sale) — Faits : La tour est le minaret d'une grande mosquée commandée par le calife almohade Yacoub al-Mansour à la fin du XIIe siècle. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : Les travaux ont commencé vers 1191 ; certaines sources donnent 1195. [S1, S3]\n- Tour Hassan (rabat-sale) — Faits : À la mort d'al-Mansour en 1199, le chantier s'arrête. Ses successeurs ne le reprennent pas. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : Le minaret s'est arrêté à environ 44 mètres, à peu près la moitié de la hauteur prévue. [S1, S4]\n- Tour Hassan (rabat-sale) — Faits : De la mosquée, il reste le début des murs et près de 350 bases de colonnes. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : À l'intérieur, on ne monte pas par des marches mais par des rampes. [S1, S5]\n- Tour Hassan (rabat-sale) — Faits : Le site fait partie de « Rabat, capitale moderne et ville historique », inscrit au patrimoine mondial de l'UNESCO en 2012. [S1, S6]\n- Tour Hassan (rabat-sale) — Faits : En face se trouve le Mausolée Mohammed V, construit entre 1961 et 1971, où reposent le roi Mohammed V et ses fils, le roi Hassan II et le prince Moulay Abdallah. [S7, S8]\n- Tour Hassan (rabat-sale) — Légendes : On raconte que les rampes auraient permis au muezzin de monter à cheval jusqu'en haut pour l'appel à la prière. Aucune source historique ne le confirme : c'est une tradition. [S5]\n- Tour Hassan (rabat-sale) — Infos pratiques : Horaires : esplanade ouverte tous les jours, de 6h30 à 22h45. Mausolée : environ 8h-18h, fermé pendant les heures de prière. [S7, S8]\n- Tour Hassan (rabat-sale) — Infos pratiques : Tarif : gratuit (esplanade et mausolée). [S6, S7]\n- Tour Hassan (rabat-sale) — Infos pratiques : Accès : à pied depuis la médina (environ 15 minutes) ou en tramway, arrêt « Tour Hassan ». [S6]\n- Tour Hassan (rabat-sale) — Infos pratiques : Meilleure période : fin d'après-midi, pour la lumière sur la pierre et éviter la chaleur. [S7]\n- Tour Hassan (rabat-sale) — Infos pratiques : Étiquette : tenue couvrant épaules et genoux pour entrer dans le mausolée. L'intérieur du minaret n'est pas ouvert au public. [S6]",
+      "bridge": "Au sud, derrière les remparts, une autre dynastie a choisi des ruines romaines pour y reposer.",
+      "sentences": [
+        {
+          "text": "The soaring minaret of a grand mosque dominates the Rabat skyline, a reminder of a once‑ambitious project [S1, S2].",
+          "label": "UNSUPPORTED",
+          "embellishment": true,
+          "reason": "claim not stated in passages"
+        },
+        {
+          "text": "It was commissioned by the Almohad caliph Yacoub al‑Mansour at the end of the 12th century, and work began around 1191 or, according to some sources, 1195 [S1, S3].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "According to legend, the ramps inside the tower allowed the muezzin to ride a horse to the top for the call to prayer, though no historical source confirms this tradition [S5].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Visitors notice that, unlike typical minarets, one does not climb stairs but follows ramps within the structure [S5].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "The esplanade is open daily from 6 h 30 to 22 h 45, and admission is free for both the tower area and the nearby mausoleum [S7, S8, S6].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Come experience this unfinished masterpiece and then head south, beyond the walls, where another dynasty chose Roman ruins for its final resting place.",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "¿Cómo se sube a lo alto de la Torre Hassan?",
+      "language": "es",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "tour-hassan",
+      "text": "Una curiosa tradición dice que, según la leyenda, las rampas del minarete permitían al muecín subir a caballo hasta la cima para el llamado a la oración [S5].  \n\nEl minarete de la Gran Mezquita fue encargado por el califa almohade Yacoub al‑Mansour a finales del siglo XII, con obras iniciadas alrededor de 1191 o 1195, y quedó inconcluso tras su muerte en 1199 [S1, S3, S2].  \n\nSegún la misma tradición, el muecín habría alcanzado la cúspide montado, aunque no hay fuentes históricas que lo confirmen [S5].  \n\nEn el interior del minarete no hay escaleras; los visitantes suben por rampas, lo que permite un ascenso sin pasos tradicionales [S1, S5].  \n\nEl acceso al sitio es a pie desde la medina (aproximadamente 15 minutos) o en tranvía, parada “Tour Hassan”; la esplanada está abierta todos los días de 6 h 30 a 22 h 45 y la entrada es gratuita [S6, S7, S8].  \n\nNo pierdas la oportunidad de explorar este monumento y continúa tu recorrido hacia el sur, donde otra dinastía reutilizó ruinas romanas como sepultura.",
+      "context": "- Tour Hassan (rabat-sale) — Faits : La tour est le minaret d'une grande mosquée commandée par le calife almohade Yacoub al-Mansour à la fin du XIIe siècle. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : Les travaux ont commencé vers 1191 ; certaines sources donnent 1195. [S1, S3]\n- Tour Hassan (rabat-sale) — Faits : À la mort d'al-Mansour en 1199, le chantier s'arrête. Ses successeurs ne le reprennent pas. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : Le minaret s'est arrêté à environ 44 mètres, à peu près la moitié de la hauteur prévue. [S1, S4]\n- Tour Hassan (rabat-sale) — Faits : De la mosquée, il reste le début des murs et près de 350 bases de colonnes. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : À l'intérieur, on ne monte pas par des marches mais par des rampes. [S1, S5]\n- Tour Hassan (rabat-sale) — Faits : Le site fait partie de « Rabat, capitale moderne et ville historique », inscrit au patrimoine mondial de l'UNESCO en 2012. [S1, S6]\n- Tour Hassan (rabat-sale) — Faits : En face se trouve le Mausolée Mohammed V, construit entre 1961 et 1971, où reposent le roi Mohammed V et ses fils, le roi Hassan II et le prince Moulay Abdallah. [S7, S8]\n- Tour Hassan (rabat-sale) — Légendes : On raconte que les rampes auraient permis au muezzin de monter à cheval jusqu'en haut pour l'appel à la prière. Aucune source historique ne le confirme : c'est une tradition. [S5]\n- Tour Hassan (rabat-sale) — Infos pratiques : Horaires : esplanade ouverte tous les jours, de 6h30 à 22h45. Mausolée : environ 8h-18h, fermé pendant les heures de prière. [S7, S8]\n- Tour Hassan (rabat-sale) — Infos pratiques : Tarif : gratuit (esplanade et mausolée). [S6, S7]\n- Tour Hassan (rabat-sale) — Infos pratiques : Accès : à pied depuis la médina (environ 15 minutes) ou en tramway, arrêt « Tour Hassan ». [S6]\n- Tour Hassan (rabat-sale) — Infos pratiques : Meilleure période : fin d'après-midi, pour la lumière sur la pierre et éviter la chaleur. [S7]\n- Tour Hassan (rabat-sale) — Infos pratiques : Étiquette : tenue couvrant épaules et genoux pour entrer dans le mausolée. L'intérieur du minaret n'est pas ouvert au public. [S6]",
+      "bridge": "Au sud, derrière les remparts, une autre dynastie a choisi des ruines romaines pour y reposer.",
+      "sentences": [
+        {
+          "text": "Una curiosa tradición dice que, según la leyenda, las rampas del minarete permitían al muecín subir a caballo hasta la cima para el llamado a la oración [S5].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "El minarete de la Gran Mezquita fue encargado por el califa almohade Yacoub al‑Mansour a finales del siglo XII, con obras iniciadas alrededor de 1191 o 1195, y quedó inconcluso tras su muerte en 1199 [S1, S3, S2].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Según la misma tradición, el muecín habría alcanzado la cúspide montado, aunque no hay fuentes históricas que lo confirmen [S5].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "En el interior del minarete no hay escaleras; los visitantes suben por rampas, lo que permite un ascenso sin pasos tradicionales [S1, S5].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "El acceso al sitio es a pie desde la medina (aproximadamente 15 minutos) o en tranvía, parada “Tour Hassan”; la esplanada está abierta todos los días de 6 h 30 a 22 h 45 y la entrada es gratuita [S6, S7, S8].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "No pierdas la oportunidad de explorar este monumento y continúa tu recorrido hacia el sur, donde otra dinastía reutilizó ruinas romanas como sepultura.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "Qui repose dans le mausolée en face de la Tour Hassan ?",
+      "language": "fr",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "tour-hassan",
+      "text": "Le mausolée qui se dresse en face de la Tour Hassan attire l’attention par sa présence imposante, rappelant le passé royal du Maroc [S7, S8].\n\nConstruit entre 1961 et 1971, ce monument abrite les dépouilles du roi Mohammed V ainsi que celles de ses fils, le roi Hassan II et le prince Moulay Abdallah, témoignant d’une continuité dynastique après la période almohade [S7, S8].\n\nSelon la légende, les rampes du minaret auraient permis au muezzin de monter à cheval jusqu’en haut pour l’appel à la prière, une tradition qui, bien que non confirmée, colore l’histoire du site voisin [S5].\n\nÀ l’intérieur du minaret, on ne monte pas par des marches mais par des rampes, un détail architectural qui surprend les visiteurs lorsqu’ils explorent les vestiges de la mosquée inachevée [S5].\n\nL’esplanade est ouverte tous les jours de 6 h 30 à 22 h 45, le mausolée de 8 h à 18 h (fermé pendant les prières) et l’accès est gratuit ; il suffit de marcher environ quinze minutes depuis la médina ou de prendre le tramway, arrêt « Tour Hassan » [S7, S8, S6].\n\nVenez découvrir ce lieu de mémoire et, après votre visite, dirigez‑vous au sud, derrière les remparts, où une autre dynastie a choisi des ruines romaines pour y reposer.",
+      "context": "- Tour Hassan (rabat-sale) — Faits : La tour est le minaret d'une grande mosquée commandée par le calife almohade Yacoub al-Mansour à la fin du XIIe siècle. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : Les travaux ont commencé vers 1191 ; certaines sources donnent 1195. [S1, S3]\n- Tour Hassan (rabat-sale) — Faits : À la mort d'al-Mansour en 1199, le chantier s'arrête. Ses successeurs ne le reprennent pas. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : Le minaret s'est arrêté à environ 44 mètres, à peu près la moitié de la hauteur prévue. [S1, S4]\n- Tour Hassan (rabat-sale) — Faits : De la mosquée, il reste le début des murs et près de 350 bases de colonnes. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : À l'intérieur, on ne monte pas par des marches mais par des rampes. [S1, S5]\n- Tour Hassan (rabat-sale) — Faits : Le site fait partie de « Rabat, capitale moderne et ville historique », inscrit au patrimoine mondial de l'UNESCO en 2012. [S1, S6]\n- Tour Hassan (rabat-sale) — Faits : En face se trouve le Mausolée Mohammed V, construit entre 1961 et 1971, où reposent le roi Mohammed V et ses fils, le roi Hassan II et le prince Moulay Abdallah. [S7, S8]\n- Tour Hassan (rabat-sale) — Légendes : On raconte que les rampes auraient permis au muezzin de monter à cheval jusqu'en haut pour l'appel à la prière. Aucune source historique ne le confirme : c'est une tradition. [S5]\n- Tour Hassan (rabat-sale) — Infos pratiques : Horaires : esplanade ouverte tous les jours, de 6h30 à 22h45. Mausolée : environ 8h-18h, fermé pendant les heures de prière. [S7, S8]\n- Tour Hassan (rabat-sale) — Infos pratiques : Tarif : gratuit (esplanade et mausolée). [S6, S7]\n- Tour Hassan (rabat-sale) — Infos pratiques : Accès : à pied depuis la médina (environ 15 minutes) ou en tramway, arrêt « Tour Hassan ». [S6]\n- Tour Hassan (rabat-sale) — Infos pratiques : Meilleure période : fin d'après-midi, pour la lumière sur la pierre et éviter la chaleur. [S7]\n- Tour Hassan (rabat-sale) — Infos pratiques : Étiquette : tenue couvrant épaules et genoux pour entrer dans le mausolée. L'intérieur du minaret n'est pas ouvert au public. [S6]",
+      "bridge": "Au sud, derrière les remparts, une autre dynastie a choisi des ruines romaines pour y reposer.",
+      "sentences": [
+        {
+          "text": "Le mausolée qui se dresse en face de la Tour Hassan attire l’attention par sa présence imposante, rappelant le passé royal du Maroc [S7, S8].",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": "Adds subjective description of mausolée's presence."
+        },
+        {
+          "text": "Construit entre 1961 et 1971, ce monument abrite les dépouilles du roi Mohammed V ainsi que celles de ses fils, le roi Hassan II et le prince Moulay Abdallah, témoignant d’une continuité dynastique après la période almohade [S7, S8].",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": "Adds interpretive claim of dynastic continuity."
+        },
+        {
+          "text": "Selon la légende, les rampes du minaret auraient permis au muezzin de monter à cheval jusqu’en haut pour l’appel à la prière, une tradition qui, bien que non confirmée, colore l’histoire du site voisin [S5].",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": "Adds interpretive phrase about tradition coloring history."
+        },
+        {
+          "text": "À l’intérieur du minaret, on ne monte pas par des marches mais par des rampes, un détail architectural qui surprend les visiteurs lorsqu’ils explorent les vestiges de la mosquée inachevée [S5].",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": "Adds subjective remark about surprise of visitors."
+        },
+        {
+          "text": "L’esplanade est ouverte tous les jours de 6 h 30 à 22 h 45, le mausolée de 8 h à 18 h (fermé pendant les prières) et l’accès est gratuit ; il suffit de marcher environ quinze minutes depuis la médina ou de prendre le tramway, arrêt « Tour Hassan » [S7, S8, S6].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Venez découvrir ce lieu de mémoire et, après votre visite, dirigez‑vous au sud, derrière les remparts, où une autre dynastie a choisi des ruines romaines pour y reposer.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "Is the Hassan Tower worth visiting at sunset?",
+      "language": "en",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "tour-hassan",
+      "text": "The unfinished minaret of the great mosque, a striking stone silhouette that crowns Rabat’s historic skyline, is part of a UNESCO World Heritage site [S1, S6]. Its half‑built height of about 44 metres invites the eye to imagine the grandeur that was never completed [S1, S4].\n\nCommissioned by the Almohad caliph Yacoub al‑Mansour at the end of the 12th century, work began around 1191 or 1195 and halted when the ruler died in 1199, never to be resumed [S1, S3, S2]. The surrounding complex still shows the beginnings of the mosque walls and roughly 350 column bases [S1, S2].\n\nAccording to legend, the interior ramps were said to let the muezzin ride a horse to the top for the call to prayer, a tradition not confirmed by historical sources [S5]. \n\nVisitors often note that the late‑afternoon light bathes the stone, highlighting its texture and making the site especially photogenic [S7]. \n\nThe esplanade is open daily from 6:30 am to 10:45 pm, admission is free, and the tower can be reached on foot from the medina in about fifteen minutes or by tram at the “Tour Hassan” stop [S7, S6]. \n\nFor a memorable sunset view of this iconic monument, plan your visit in the late afternoon and then continue south behind the ramparts to the next historic site [S7].",
+      "context": "- Tour Hassan (rabat-sale) — Faits : La tour est le minaret d'une grande mosquée commandée par le calife almohade Yacoub al-Mansour à la fin du XIIe siècle. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : Les travaux ont commencé vers 1191 ; certaines sources donnent 1195. [S1, S3]\n- Tour Hassan (rabat-sale) — Faits : À la mort d'al-Mansour en 1199, le chantier s'arrête. Ses successeurs ne le reprennent pas. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : Le minaret s'est arrêté à environ 44 mètres, à peu près la moitié de la hauteur prévue. [S1, S4]\n- Tour Hassan (rabat-sale) — Faits : De la mosquée, il reste le début des murs et près de 350 bases de colonnes. [S1, S2]\n- Tour Hassan (rabat-sale) — Faits : À l'intérieur, on ne monte pas par des marches mais par des rampes. [S1, S5]\n- Tour Hassan (rabat-sale) — Faits : Le site fait partie de « Rabat, capitale moderne et ville historique », inscrit au patrimoine mondial de l'UNESCO en 2012. [S1, S6]\n- Tour Hassan (rabat-sale) — Faits : En face se trouve le Mausolée Mohammed V, construit entre 1961 et 1971, où reposent le roi Mohammed V et ses fils, le roi Hassan II et le prince Moulay Abdallah. [S7, S8]\n- Tour Hassan (rabat-sale) — Légendes : On raconte que les rampes auraient permis au muezzin de monter à cheval jusqu'en haut pour l'appel à la prière. Aucune source historique ne le confirme : c'est une tradition. [S5]\n- Tour Hassan (rabat-sale) — Infos pratiques : Horaires : esplanade ouverte tous les jours, de 6h30 à 22h45. Mausolée : environ 8h-18h, fermé pendant les heures de prière. [S7, S8]\n- Tour Hassan (rabat-sale) — Infos pratiques : Tarif : gratuit (esplanade et mausolée). [S6, S7]\n- Tour Hassan (rabat-sale) — Infos pratiques : Accès : à pied depuis la médina (environ 15 minutes) ou en tramway, arrêt « Tour Hassan ». [S6]\n- Tour Hassan (rabat-sale) — Infos pratiques : Meilleure période : fin d'après-midi, pour la lumière sur la pierre et éviter la chaleur. [S7]\n- Tour Hassan (rabat-sale) — Infos pratiques : Étiquette : tenue couvrant épaules et genoux pour entrer dans le mausolée. L'intérieur du minaret n'est pas ouvert au public. [S6]",
+      "bridge": "Au sud, derrière les remparts, une autre dynastie a choisi des ruines romaines pour y reposer.",
+      "sentences": [
+        {
+          "text": "The unfinished minaret of the great mosque, a striking stone silhouette that crowns Rabat’s historic skyline, is part of a UNESCO World Heritage site [S1, S6].",
+          "label": "UNSUPPORTED",
+          "embellishment": true,
+          "reason": "claim not supported by cited passages"
+        },
+        {
+          "text": "Its half‑built height of about 44 metres invites the eye to imagine the grandeur that was never completed [S1, S4].",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        },
+        {
+          "text": "Commissioned by the Almohad caliph Yacoub al‑Mansour at the end of the 12th century, work began around 1191 or 1195 and halted when the ruler died in 1199, never to be resumed [S1, S3, S2].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "The surrounding complex still shows the beginnings of the mosque walls and roughly 350 column bases [S1, S2].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "According to legend, the interior ramps were said to let the muezzin ride a horse to the top for the call to prayer, a tradition not confirmed by historical sources [S5].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Visitors often note that the late‑afternoon light bathes the stone, highlighting its texture and making the site especially photogenic [S7].",
+          "label": "UNSUPPORTED",
+          "embellishment": true,
+          "reason": "claim not supported by cited passages"
+        },
+        {
+          "text": "The esplanade is open daily from 6:30 am to 10:45 pm, admission is free, and the tower can be reached on foot from the medina in about fifteen minutes or by tram at the “Tour Hassan” stop [S7, S6].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "For a memorable sunset view of this iconic monument, plan your visit in the late afternoon and then continue south behind the ramparts to the next historic site [S7].",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "Who lived at Chellah before it became a royal cemetery?",
+      "language": "en",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "chellah",
+      "text": "The Chellah site first welcomed a Phoenician or Carthaginian trading post before becoming the Roman town of Sala Colonia in the first century.  \n\nIts early life began as that Mediterranean commercial outpost, later transformed when the Romans established the city of Sala Colonia from the 1st century.  \n\nAccording to popular tradition, women who feed the eels in the basin with hard‑boiled eggs are believed to boost their fertility and enjoy an easy childbirth; today many visitors also toss a coin while making a wish.  \n\nYou will notice storks nesting on the ancient walls and minarets that still crown the ruins.  \n\nThe site opens roughly from 9 a.m. to 6 p.m. in winter (later in summer) and the entrance fee is about 70 MAD for an adult, with reduced rates for locals.  \n\nCome explore the layers of history at Chellah, then follow the path to the sculpted eel on the great gate of the Oudayas.",
+      "context": "- Chellah (rabat-sale) — Faits : Le site a d'abord accueilli un comptoir phénicien ou carthaginois, puis la ville romaine de Sala Colonia, à partir du Ier siècle. [S1, S2]\n- Chellah (rabat-sale) — Faits : Les Mérinides ont transformé les ruines en nécropole royale. La première sépulture connue est celle d'Oum al-Izz, en 1284-1285. [S3, S4]\n- Chellah (rabat-sale) — Faits : Le sultan Abou Saïd (1310-1331) a commencé l'enceinte ; son fils Abou al-Hassan l'a achevée. Une inscription date la grande porte de juillet 1339. [S3, S1, S4]\n- Chellah (rabat-sale) — Faits : Abou al-Hassan, mort en exil en 1351, y est enterré près de son épouse. C'est le dernier sultan inhumé à Chellah. [S3, S2]\n- Chellah (rabat-sale) — Faits : Après les Mérinides, la nécropole a décliné. Le tremblement de terre de 1755 a détruit une grande partie de ses bâtiments. [S3, S5, S6]\n- Chellah (rabat-sale) — Faits : Le bassin aux anguilles est l'ancienne salle d'ablutions de la mosquée funéraire. [S7]\n- Chellah (rabat-sale) — Faits : Des cigognes nichent sur les murs et les minarets du site. [S2, S8]\n- Chellah (rabat-sale) — Faits : Après une longue restauration, le site a rouvert au public fin 2023. [S9]\n- Chellah (rabat-sale) — Légendes : Selon la tradition populaire, les femmes qui nourrissent les anguilles du bassin avec des œufs durs favoriseraient leur fertilité et un accouchement facile. [S2, S8]\n- Chellah (rabat-sale) — Légendes : Aujourd'hui, beaucoup de visiteurs y jettent aussi une pièce en faisant un vœu. [S7]\n- Chellah (rabat-sale) — Infos pratiques : Horaires : environ 9h-18h en hiver, plus tard en été (jusqu'à 20h environ) ; horaires réduits pendant le Ramadan. Les sources ne s'accordent pas exactement : vérifier sur place. [S10, S9]\n- Chellah (rabat-sale) — Infos pratiques : Tarif : environ 70 MAD pour un adulte ; moitié prix pour les Marocains et les résidents ; gratuit pour les moins de 12 ans ; visite audioguidée environ 120 MAD. Paiement en espèces. [S11, S10]\n- Chellah (rabat-sale) — Infos pratiques : Accès : au sud-est du centre, à environ 25 minutes à pied de la Tour Hassan, ou en petit taxi. [S9]\n- Chellah (rabat-sale) — Infos pratiques : Meilleure période : le printemps (mars-mai) pour les cigognes ; tôt le matin ou en fin d'après-midi. Prévoir 1h30 à 2h. [S11, S10]\n- Chellah (rabat-sale) — Infos pratiques : Étiquette : site funéraire et lieu de dévotion populaire, rester discret près des tombes et du bassin.",
+      "bridge": "Les anguilles du bassin ne sont pas les seules de Rabat : on en retrouve une, sculptée, sur la grande porte des Oudayas.",
+      "sentences": [
+        {
+          "text": "The Chellah site first welcomed a Phoenician or Carthaginian trading post before becoming the Roman town of Sala Colonia in the first century.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Its early life began as that Mediterranean commercial outpost, later transformed when the Romans established the city of Sala Colonia from the 1st century.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "According to popular tradition, women who feed the eels in the basin with hard‑boiled eggs are believed to boost their fertility and enjoy an easy childbirth; today many visitors also toss a coin while making a wish.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "You will notice storks nesting on the ancient walls and minarets that still crown the ruins.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "The site opens roughly from 9 a.m. to 6 p.m. in winter (later in summer) and the entrance fee is about 70 MAD for an adult, with reduced rates for locals.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Come explore the layers of history at Chellah, then follow the path to the sculpted eel on the great gate of the Oudayas.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "Quels animaux peut-on voir au Chellah ?",
+      "language": "fr",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "chellah",
+      "text": "Des cigognes nichent sur les murs et les minarets du site, attirant le regard des visiteurs curieux. [S2, S8]\n\nLe Chellah, d’abord comptoir phénicien ou carthaginois puis ville romaine de Sala Colonia dès le Ier siècle, fut transformé en nécropole royale par les Mérinides, la première sépulture connue datant de 1284‑1285. [S1, S2] Le sultan Abou Saïd débuta l’enceinte au début du XIVᵉ siècle, achevée par son fils Abou al‑Hassan, dont la grande porte porte une inscription de juillet 1339. [S3, S1, S4]\n\nSelon la tradition populaire, les femmes qui nourrissent les anguilles du bassin avec des œufs durs favoriseraient leur fertilité et un accouchement facile. [S2, S8] Aujourd’hui, de nombreux visiteurs jettent aussi une pièce en faisant un vœu. [S7]\n\nEn parcourant le site, on aperçoit les cigognes blanches perchées sur les minarets, leurs nids visibles parmi les ruines silencieuses. [S2, S8]\n\nLe site ouvre environ de 9 h à 18 h en hiver, plus tard en été, avec des horaires réduits pendant le Ramadan, et le tarif d’entrée est d’environ 70 MAD pour un adulte. [S10, S9] L’accès se fait à pied en environ 25 minutes depuis la Tour Hassan ou en petit taxi. [S9]\n\nVenez admirer ces cigognes majestueuses et laissez‑vous porter par l’histoire du Chellah, avant de poursuivre votre découverte vers la grande porte des Oudayas, où une anguille sculptée vous attend.",
+      "context": "- Chellah (rabat-sale) — Faits : Le site a d'abord accueilli un comptoir phénicien ou carthaginois, puis la ville romaine de Sala Colonia, à partir du Ier siècle. [S1, S2]\n- Chellah (rabat-sale) — Faits : Les Mérinides ont transformé les ruines en nécropole royale. La première sépulture connue est celle d'Oum al-Izz, en 1284-1285. [S3, S4]\n- Chellah (rabat-sale) — Faits : Le sultan Abou Saïd (1310-1331) a commencé l'enceinte ; son fils Abou al-Hassan l'a achevée. Une inscription date la grande porte de juillet 1339. [S3, S1, S4]\n- Chellah (rabat-sale) — Faits : Abou al-Hassan, mort en exil en 1351, y est enterré près de son épouse. C'est le dernier sultan inhumé à Chellah. [S3, S2]\n- Chellah (rabat-sale) — Faits : Après les Mérinides, la nécropole a décliné. Le tremblement de terre de 1755 a détruit une grande partie de ses bâtiments. [S3, S5, S6]\n- Chellah (rabat-sale) — Faits : Le bassin aux anguilles est l'ancienne salle d'ablutions de la mosquée funéraire. [S7]\n- Chellah (rabat-sale) — Faits : Des cigognes nichent sur les murs et les minarets du site. [S2, S8]\n- Chellah (rabat-sale) — Faits : Après une longue restauration, le site a rouvert au public fin 2023. [S9]\n- Chellah (rabat-sale) — Légendes : Selon la tradition populaire, les femmes qui nourrissent les anguilles du bassin avec des œufs durs favoriseraient leur fertilité et un accouchement facile. [S2, S8]\n- Chellah (rabat-sale) — Légendes : Aujourd'hui, beaucoup de visiteurs y jettent aussi une pièce en faisant un vœu. [S7]\n- Chellah (rabat-sale) — Infos pratiques : Horaires : environ 9h-18h en hiver, plus tard en été (jusqu'à 20h environ) ; horaires réduits pendant le Ramadan. Les sources ne s'accordent pas exactement : vérifier sur place. [S10, S9]\n- Chellah (rabat-sale) — Infos pratiques : Tarif : environ 70 MAD pour un adulte ; moitié prix pour les Marocains et les résidents ; gratuit pour les moins de 12 ans ; visite audioguidée environ 120 MAD. Paiement en espèces. [S11, S10]\n- Chellah (rabat-sale) — Infos pratiques : Accès : au sud-est du centre, à environ 25 minutes à pied de la Tour Hassan, ou en petit taxi. [S9]\n- Chellah (rabat-sale) — Infos pratiques : Meilleure période : le printemps (mars-mai) pour les cigognes ; tôt le matin ou en fin d'après-midi. Prévoir 1h30 à 2h. [S11, S10]\n- Chellah (rabat-sale) — Infos pratiques : Étiquette : site funéraire et lieu de dévotion populaire, rester discret près des tombes et du bassin.",
+      "bridge": "Les anguilles du bassin ne sont pas les seules de Rabat : on en retrouve une, sculptée, sur la grande porte des Oudayas.",
+      "sentences": [
+        {
+          "text": "Des cigognes nichent sur les murs et les minarets du site, attirant le regard des visiteurs curieux. [S2, S8]",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        },
+        {
+          "text": "Le Chellah, d’abord comptoir phénicien ou carthaginois puis ville romaine de Sala Colonia dès le Ier siècle, fut transformé en nécropole royale par les Mérinides, la première sépulture connue datant de 1284‑1285. [S1, S2]",
+          "label": "UNSUPPORTED",
+          "embellishment": false,
+          "reason": "Missing tags for Mérinides transformation and first sepulture."
+        },
+        {
+          "text": "Le sultan Abou Saïd débuta l’enceinte au début du XIVᵉ siècle, achevée par son fils Abou al‑Hassan, dont la grande porte porte une inscription de juillet 1339. [S3, S1, S4]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Selon la tradition populaire, les femmes qui nourrissent les anguilles du bassin avec des œufs durs favoriseraient leur fertilité et un accouchement facile. [S2, S8]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Aujourd’hui, de nombreux visiteurs jettent aussi une pièce en faisant un vœu. [S7]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "En parcourant le site, on aperçoit les cigognes blanches perchées sur les minarets, leurs nids visibles parmi les ruines silencieuses. [S2, S8]",
+          "label": "UNSUPPORTED",
+          "embellishment": false,
+          "reason": "Color and nids not mentioned in sources."
+        },
+        {
+          "text": "Le site ouvre environ de 9 h à 18 h en hiver, plus tard en été, avec des horaires réduits pendant le Ramadan, et le tarif d’entrée est d’environ 70 MAD pour un adulte. [S10, S9]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "L’accès se fait à pied en environ 25 minutes depuis la Tour Hassan ou en petit taxi. [S9]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Venez admirer ces cigognes majestueuses et laissez‑vous porter par l’histoire du Chellah, avant de poursuivre votre découverte vers la grande porte des Oudayas, où une anguille sculptée vous attend.",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "¿Hay que pagar para entrar en la Chellah? ¿Cuánto?",
+      "language": "es",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "chellah",
+      "text": "La Chellah, que empezó como un puesto fenicio o cartaginés y luego se convirtió en la ciudad romana de Sala Colonia, sigue guardando misterios bajo sus ruinas [S1, S2].  \nEste enclave fue transformado por los meriníes en una necrópolis real, donde el sultán Abou Saïd inició la construcción del recinto y su hijo Abou al‑Hassan la terminó en el siglo XIV [S3, S1, S4].  \nSegún la tradición popular, las mujeres que alimentan a las anguilas del antiguo lavatorio con huevos duros podrían favorecer su fertilidad y un parto fácil [S2, S8].  \nLos visitantes observarán cigüeñas anidando en los muros y minaretes del sitio, una señal de la vida que continúa allí [S2, S8].  \nPara entrar, el tarifario indica aproximadamente 70 MAD para adultos, la mitad de precio para marroquíes y residentes, y la entrada es gratuita para menores de 12 años; también se puede adquirir una audioguía por unos 120 MAD, pagando en efectivo [S11].  \nNo pierdas la oportunidad de explorar este lugar lleno de historia y leyenda, y después dirígete a la gran puerta de los Oudayas, donde una anguila esculpida te espera.",
+      "context": "- Chellah (rabat-sale) — Faits : Le site a d'abord accueilli un comptoir phénicien ou carthaginois, puis la ville romaine de Sala Colonia, à partir du Ier siècle. [S1, S2]\n- Chellah (rabat-sale) — Faits : Les Mérinides ont transformé les ruines en nécropole royale. La première sépulture connue est celle d'Oum al-Izz, en 1284-1285. [S3, S4]\n- Chellah (rabat-sale) — Faits : Le sultan Abou Saïd (1310-1331) a commencé l'enceinte ; son fils Abou al-Hassan l'a achevée. Une inscription date la grande porte de juillet 1339. [S3, S1, S4]\n- Chellah (rabat-sale) — Faits : Abou al-Hassan, mort en exil en 1351, y est enterré près de son épouse. C'est le dernier sultan inhumé à Chellah. [S3, S2]\n- Chellah (rabat-sale) — Faits : Après les Mérinides, la nécropole a décliné. Le tremblement de terre de 1755 a détruit une grande partie de ses bâtiments. [S3, S5, S6]\n- Chellah (rabat-sale) — Faits : Le bassin aux anguilles est l'ancienne salle d'ablutions de la mosquée funéraire. [S7]\n- Chellah (rabat-sale) — Faits : Des cigognes nichent sur les murs et les minarets du site. [S2, S8]\n- Chellah (rabat-sale) — Faits : Après une longue restauration, le site a rouvert au public fin 2023. [S9]\n- Chellah (rabat-sale) — Légendes : Selon la tradition populaire, les femmes qui nourrissent les anguilles du bassin avec des œufs durs favoriseraient leur fertilité et un accouchement facile. [S2, S8]\n- Chellah (rabat-sale) — Légendes : Aujourd'hui, beaucoup de visiteurs y jettent aussi une pièce en faisant un vœu. [S7]\n- Chellah (rabat-sale) — Infos pratiques : Horaires : environ 9h-18h en hiver, plus tard en été (jusqu'à 20h environ) ; horaires réduits pendant le Ramadan. Les sources ne s'accordent pas exactement : vérifier sur place. [S10, S9]\n- Chellah (rabat-sale) — Infos pratiques : Tarif : environ 70 MAD pour un adulte ; moitié prix pour les Marocains et les résidents ; gratuit pour les moins de 12 ans ; visite audioguidée environ 120 MAD. Paiement en espèces. [S11, S10]\n- Chellah (rabat-sale) — Infos pratiques : Accès : au sud-est du centre, à environ 25 minutes à pied de la Tour Hassan, ou en petit taxi. [S9]\n- Chellah (rabat-sale) — Infos pratiques : Meilleure période : le printemps (mars-mai) pour les cigognes ; tôt le matin ou en fin d'après-midi. Prévoir 1h30 à 2h. [S11, S10]\n- Chellah (rabat-sale) — Infos pratiques : Étiquette : site funéraire et lieu de dévotion populaire, rester discret près des tombes et du bassin.",
+      "bridge": "Les anguilles du bassin ne sont pas les seules de Rabat : on en retrouve une, sculptée, sur la grande porte des Oudayas.",
+      "sentences": [
+        {
+          "text": "La Chellah, que empezó como un puesto fenicio o cartaginés y luego se convirtió en la ciudad romana de Sala Colonia, sigue guardando misterios bajo sus ruinas [S1, S2].",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": "Adds atmospheric wording."
+        },
+        {
+          "text": "Este enclave fue transformado por los meriníes en una necrópolis real, donde el sultán Abou Saïd inició la construcción del recinto y su hijo Abou al‑Hassan la terminó en el siglo XIV [S3, S1, S4].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Según la tradición popular, las mujeres que alimentan a las anguilas del antiguo lavatorio con huevos duros podrían favorecer su fertilidad y un parto fácil [S2, S8].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Los visitantes observarán cigüeñas anidando en los muros y minaretes del sitio, una señal de la vida que continúa allí [S2, S8].",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": "Adds atmospheric wording."
+        },
+        {
+          "text": "Para entrar, el tarifario indica aproximadamente 70 MAD para adultos, la mitad de precio para marroquíes y residentes, y la entrada es gratuita para menores de 12 años; también se puede adquirir una audioguía por unos 120 MAD, pagando en efectivo [S11].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "No pierdas la oportunidad de explorar este lugar lleno de historia y leyenda, y después dirígete a la gran puerta de los Oudayas, donde una anguila esculpida te espera.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "Qui est le dernier sultan enterré au Chellah ?",
+      "language": "fr",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "chellah",
+      "text": "Le Chellah, ancien comptoir phénicien puis ville romaine, fascine les visiteurs par ses ruines empreintes d’histoire [S1, S2].  \n\nSous les Mérinides, la nécropole royale s’est développée : le sultan Abou Saïd a lancé les travaux d’enceinte au début du XIVᵉ siècle, puis son fils Abou al‑Hassan les a achevés, comme le montre l’inscription de juillet 1339 [S3, S1, S4].  \n\nSelon la légende, les femmes qui nourrissent les anguilles du bassin avec des œufs durs verraient leur fertilité favorisée et un accouchement facilité [S2, S8].  \n\nLes visiteurs remarquent encore aujourd’hui les cigognes qui nichent sur les murs et les minarets du site [S2, S8].  \n\nLe site ouvre environ de 9 h à 18 h en hiver (plus tard en été) et le tarif d’entrée est d’environ 70 MAD pour un adulte, avec des réductions pour les Marocains et les résidents [S10, S11].  \n\nVenez découvrir le dernier sultan inhumé à Chellah, Abou al‑Hassan, et laissez-vous guider vers la prochaine étape où les anguilles sculptées ornent la grande porte des Oudayas.",
+      "context": "- Chellah (rabat-sale) — Faits : Le site a d'abord accueilli un comptoir phénicien ou carthaginois, puis la ville romaine de Sala Colonia, à partir du Ier siècle. [S1, S2]\n- Chellah (rabat-sale) — Faits : Les Mérinides ont transformé les ruines en nécropole royale. La première sépulture connue est celle d'Oum al-Izz, en 1284-1285. [S3, S4]\n- Chellah (rabat-sale) — Faits : Le sultan Abou Saïd (1310-1331) a commencé l'enceinte ; son fils Abou al-Hassan l'a achevée. Une inscription date la grande porte de juillet 1339. [S3, S1, S4]\n- Chellah (rabat-sale) — Faits : Abou al-Hassan, mort en exil en 1351, y est enterré près de son épouse. C'est le dernier sultan inhumé à Chellah. [S3, S2]\n- Chellah (rabat-sale) — Faits : Après les Mérinides, la nécropole a décliné. Le tremblement de terre de 1755 a détruit une grande partie de ses bâtiments. [S3, S5, S6]\n- Chellah (rabat-sale) — Faits : Le bassin aux anguilles est l'ancienne salle d'ablutions de la mosquée funéraire. [S7]\n- Chellah (rabat-sale) — Faits : Des cigognes nichent sur les murs et les minarets du site. [S2, S8]\n- Chellah (rabat-sale) — Faits : Après une longue restauration, le site a rouvert au public fin 2023. [S9]\n- Chellah (rabat-sale) — Légendes : Selon la tradition populaire, les femmes qui nourrissent les anguilles du bassin avec des œufs durs favoriseraient leur fertilité et un accouchement facile. [S2, S8]\n- Chellah (rabat-sale) — Légendes : Aujourd'hui, beaucoup de visiteurs y jettent aussi une pièce en faisant un vœu. [S7]\n- Chellah (rabat-sale) — Infos pratiques : Horaires : environ 9h-18h en hiver, plus tard en été (jusqu'à 20h environ) ; horaires réduits pendant le Ramadan. Les sources ne s'accordent pas exactement : vérifier sur place. [S10, S9]\n- Chellah (rabat-sale) — Infos pratiques : Tarif : environ 70 MAD pour un adulte ; moitié prix pour les Marocains et les résidents ; gratuit pour les moins de 12 ans ; visite audioguidée environ 120 MAD. Paiement en espèces. [S11, S10]\n- Chellah (rabat-sale) — Infos pratiques : Accès : au sud-est du centre, à environ 25 minutes à pied de la Tour Hassan, ou en petit taxi. [S9]\n- Chellah (rabat-sale) — Infos pratiques : Meilleure période : le printemps (mars-mai) pour les cigognes ; tôt le matin ou en fin d'après-midi. Prévoir 1h30 à 2h. [S11, S10]\n- Chellah (rabat-sale) — Infos pratiques : Étiquette : site funéraire et lieu de dévotion populaire, rester discret près des tombes et du bassin.",
+      "bridge": "Les anguilles du bassin ne sont pas les seules de Rabat : on en retrouve une, sculptée, sur la grande porte des Oudayas.",
+      "sentences": [
+        {
+          "text": "Le Chellah, ancien comptoir phénicien puis ville romaine, fascine les visiteurs par ses ruines empreintes d’histoire [S1, S2].",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        },
+        {
+          "text": "Sous les Mérinides, la nécropole royale s’est développée : le sultan Abou Saïd a lancé les travaux d’enceinte au début du XIVᵉ siècle, puis son fils Abou al‑Hassan les a achevés, comme le montre l’inscription de juillet 1339 [S3, S1, S4].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Selon la légende, les femmes qui nourrissent les anguilles du bassin avec des œufs durs verraient leur fertilité favorisée et un accouchement facilité [S2, S8].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Les visiteurs remarquent encore aujourd’hui les cigognes qui nichent sur les murs et les minarets du site [S2, S8].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Le site ouvre environ de 9 h à 18 h en hiver (plus tard en été) et le tarif d’entrée est d’environ 70 MAD pour un adulte, avec des réductions pour les Marocains et les résidents [S10, S11].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Venez découvrir le dernier sultan inhumé à Chellah, Abou al‑Hassan, et laissez-vous guider vers la prochaine étape où les anguilles sculptées ornent la grande porte des Oudayas.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "¿Qué pasó con la Chellah después de los meriníes?",
+      "language": "es",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "chellah",
+      "text": "La Chellah, una antigua necrópolis real, sigue sorprendiendo a los viajeros con su historia que se extiende más allá de los meriníes. [S3, S5]  \n\nTras la época meriní, la necrópolis comenzó a declinar y, en 1755, un fuerte terremoto destruyó gran parte de sus edificios. [S5, S6]  \n\nSegún la tradición popular, las mujeres que alimentan a las anguilas del antiguo lavatorio con huevos duros favorecerían su fertilidad y un parto fácil. [S2, S8]  \n\nLos visitantes pueden observar cigognes anidando en los muros y minaretes del sitio, una señal viva de la naturaleza que convive con la arquitectura histórica. [S2, S8]  \n\nLos horarios son aproximadamente de 9 h a 18 h en invierno, más tarde en verano, y la entrada cuesta unos 70 MAD para adultos, con descuentos para marroquíes y menores. [S10, S11]  \n\nNo pierda la oportunidad de explorar la Chellah y, después, siga su camino hacia la gran puerta de los Oudayas, donde una anguila esculpida espera ser descubierta.",
+      "context": "- Chellah (rabat-sale) — Faits : Le site a d'abord accueilli un comptoir phénicien ou carthaginois, puis la ville romaine de Sala Colonia, à partir du Ier siècle. [S1, S2]\n- Chellah (rabat-sale) — Faits : Les Mérinides ont transformé les ruines en nécropole royale. La première sépulture connue est celle d'Oum al-Izz, en 1284-1285. [S3, S4]\n- Chellah (rabat-sale) — Faits : Le sultan Abou Saïd (1310-1331) a commencé l'enceinte ; son fils Abou al-Hassan l'a achevée. Une inscription date la grande porte de juillet 1339. [S3, S1, S4]\n- Chellah (rabat-sale) — Faits : Abou al-Hassan, mort en exil en 1351, y est enterré près de son épouse. C'est le dernier sultan inhumé à Chellah. [S3, S2]\n- Chellah (rabat-sale) — Faits : Après les Mérinides, la nécropole a décliné. Le tremblement de terre de 1755 a détruit une grande partie de ses bâtiments. [S3, S5, S6]\n- Chellah (rabat-sale) — Faits : Le bassin aux anguilles est l'ancienne salle d'ablutions de la mosquée funéraire. [S7]\n- Chellah (rabat-sale) — Faits : Des cigognes nichent sur les murs et les minarets du site. [S2, S8]\n- Chellah (rabat-sale) — Faits : Après une longue restauration, le site a rouvert au public fin 2023. [S9]\n- Chellah (rabat-sale) — Légendes : Selon la tradition populaire, les femmes qui nourrissent les anguilles du bassin avec des œufs durs favoriseraient leur fertilité et un accouchement facile. [S2, S8]\n- Chellah (rabat-sale) — Légendes : Aujourd'hui, beaucoup de visiteurs y jettent aussi une pièce en faisant un vœu. [S7]\n- Chellah (rabat-sale) — Infos pratiques : Horaires : environ 9h-18h en hiver, plus tard en été (jusqu'à 20h environ) ; horaires réduits pendant le Ramadan. Les sources ne s'accordent pas exactement : vérifier sur place. [S10, S9]\n- Chellah (rabat-sale) — Infos pratiques : Tarif : environ 70 MAD pour un adulte ; moitié prix pour les Marocains et les résidents ; gratuit pour les moins de 12 ans ; visite audioguidée environ 120 MAD. Paiement en espèces. [S11, S10]\n- Chellah (rabat-sale) — Infos pratiques : Accès : au sud-est du centre, à environ 25 minutes à pied de la Tour Hassan, ou en petit taxi. [S9]\n- Chellah (rabat-sale) — Infos pratiques : Meilleure période : le printemps (mars-mai) pour les cigognes ; tôt le matin ou en fin d'après-midi. Prévoir 1h30 à 2h. [S11, S10]\n- Chellah (rabat-sale) — Infos pratiques : Étiquette : site funéraire et lieu de dévotion populaire, rester discret près des tombes et du bassin.",
+      "bridge": "Les anguilles du bassin ne sont pas les seules de Rabat : on en retrouve une, sculptée, sur la grande porte des Oudayas.",
+      "sentences": [
+        {
+          "text": "La Chellah, una antigua necrópolis real, sigue sorprendiendo a los viajeros con su historia que se extiende más allá de los meriníes. [S3, S5]",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        },
+        {
+          "text": "Tras la época meriní, la necrópolis comenzó a declinar y, en 1755, un fuerte terremoto destruyó gran parte de sus edificios. [S5, S6]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Según la tradición popular, las mujeres que alimentan a las anguilas del antiguo lavatorio con huevos duros favorecerían su fertilidad y un parto fácil. [S2, S8]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Los visitantes pueden observar cigognes anidando en los muros y minaretes del sitio, una señal viva de la naturaleza que convive con la arquitectura histórica. [S2, S8]",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        },
+        {
+          "text": "Los horarios son aproximadamente de 9 h a 18 h en invierno, más tarde en verano, y la entrada cuesta unos 70 MAD para adultos, con descuentos para marroquíes y menores. [S10, S11]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "No pierda la oportunidad de explorar la Chellah y, después, siga su camino hacia la gran puerta de los Oudayas, donde una anguila esculpida espera ser descubierta.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "Pourquoi la kasbah s'appelle-t-elle des Oudayas ?",
+      "language": "fr",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "kasbah-oudayas",
+      "text": "Perchée au bord de l’embouchure du Bouregreg, face à Salé, la kasbah des Oudayas attire les visiteurs curieux de son nom singulier [S1, S2]. Le nom « Oudayas » provient d’une tribu militaire (guich) installée dans la forteresse, un appellation qui ne s’est réellement imposée qu’au XIXᵉ siècle [S1, S3].\n\nConstruite sous le calife almohade Abd al‑Mumin vers 1150‑1151, la kasbah fut ensuite renforcée et sa grande porte, Bab Oudaya, fut édifiée sous le règne de Yacoub al‑Mansour vers 1195, l’une des plus belles portes de l’architecture almohade [S1, S2][S2, S3].\n\nAucune légende n’est répertoriée dans les sources disponibles — le guide n’a pas d’information à ce sujet.\n\nLe quartier résidentiel qui l’entoure se distingue par ses murs blancs et bleus, offrant un contraste saisissant avec le paysage côtier [S10].\n\nLa kasbah est accessible toute la journée depuis l’avenue Hassan II, sur le promontoire au-dessus de l’embouchure du Bouregreg, et l’accès à la kasbah ainsi qu’au jardin andalou est gratuit [S1, S12][S12].\n\nVenez explorer ce lieu chargé d’histoire, puis poursuivez votre aventure vers le sud, où une femme qui défiait les Portugais est devenue une légende.",
+      "context": "- Kasbah des Oudayas (rabat-sale) — Faits : La kasbah domine l'embouchure du Bouregreg, face à Salé. Le calife almohade Abd al-Mumin l'a fortifiée vers 1150-1151. [S1, S2]\n- Kasbah des Oudayas (rabat-sale) — Faits : Sa grande porte, Bab Oudaya (aussi appelée Bab al-Kbir, « la grande porte »), date de l'époque de Yacoub al-Mansour, vers 1195. On la compte parmi les plus belles portes de l'architecture almohade. [S2, S3]\n- Kasbah des Oudayas (rabat-sale) — Faits : Aux coins de l'arc de la porte, des formes en « S » représentent probablement des anguilles, un motif très rare dans l'architecture almohade. [S2]\n- Kasbah des Oudayas (rabat-sale) — Faits : Au XVIIe siècle, des Morisques expulsés d'Espagne s'y installent. En 1627, Rabat et Salé forment une cité-État corsaire, la République du Bouregreg. [S4, S5]\n- Kasbah des Oudayas (rabat-sale) — Faits : À la fin du XVIIe siècle, le sultan Moulay Ismaïl y fait construire un pavillon. Après restauration, il est devenu en 2023 le Musée national de la Parure, consacré aux bijoux et parures du Maroc. [S1, S6, S7]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le nom « Oudayas » vient d'une tribu militaire (guich) installée dans la kasbah ; ce nom ne s'impose qu'au XIXe siècle. [S1, S3]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le jardin andalou, malgré son nom, a été aménagé au début du XXe siècle, pendant le protectorat, sur le terrain de l'ancien palais. [S8, S9]\n- Kasbah des Oudayas (rabat-sale) — Faits : La kasbah fait partie du site « Rabat, capitale moderne et ville historique », inscrit au patrimoine mondial de l'UNESCO en 2012. [S10, S11]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le quartier résidentiel est connu pour ses murs blancs et bleus. [S10]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Horaires : la kasbah est accessible toute la journée ; jardin andalou environ 9h-17h. Musée national de la Parure : tous les jours de 10h à 18h, fermé le mardi. [S8, S12, S7, S13]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Tarif de la kasbah : l'accès à la kasbah et au jardin andalou est gratuit. [S12]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Tarif du Musée national de la Parure : environ 60 MAD pour un adulte, 15 MAD pour un mineur, moitié prix pour les Marocains et les résidents ; billets uniquement sur place. [S7, S14]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Accès : adresse avenue Hassan II, sur le promontoire au-dessus de l'embouchure du Bouregreg. [S1, S12]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Meilleure période : tôt le matin, quand les ruelles sont calmes.\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Étiquette : la kasbah est un quartier habité ; respecter la tranquillité des habitants et demander avant de photographier quelqu'un.",
+      "bridge": "Plus au sud sur la côte, une femme qui défiait les Portugais est devenue une légende.",
+      "sentences": [
+        {
+          "text": "Perchée au bord de l’embouchure du Bouregreg, face à Salé, la kasbah des Oudayas attire les visiteurs curieux de son nom singulier [S1, S2].",
+          "label": "UNSUPPORTED",
+          "embellishment": true,
+          "reason": "Claim about visitors not in passage."
+        },
+        {
+          "text": "Le nom « Oudayas » provient d’une tribu militaire (guich) installée dans la forteresse, un appellation qui ne s’est réellement imposée qu’au XIXᵉ siècle [S1, S3].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Construite sous le calife almohade Abd al‑Mumin vers 1150‑1151, la kasbah fut ensuite renforcée et sa grande porte, Bab Oudaya, fut édifiée sous le règne de Yacoub al‑Mansour vers 1195, l’une des plus belles portes de l’architecture almohade [S1, S2][S2, S3].",
+          "label": "UNSUPPORTED",
+          "embellishment": false,
+          "reason": "Construction claim not in passage."
+        },
+        {
+          "text": "Aucune légende n’est répertoriée dans les sources disponibles — le guide n’a pas d’information à ce sujet.",
+          "label": "NO_CLAIM",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Le quartier résidentiel qui l’entoure se distingue par ses murs blancs et bleus, offrant un contraste saisissant avec le paysage côtier [S10].",
+          "label": "UNSUPPORTED",
+          "embellishment": true,
+          "reason": "Contrast claim not in passage."
+        },
+        {
+          "text": "La kasbah est accessible toute la journée depuis l’avenue Hassan II, sur le promontoire au-dessus de l’embouchure du Bouregreg, et l’accès à la kasbah ainsi qu’au jardin andalou est gratuit [S1, S12][S12].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Venez explorer ce lieu chargé d’histoire, puis poursuivez votre aventure vers le sud, où une femme qui défiait les Portugais est devenue une légende.",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "Who were the corsairs of the Bouregreg?",
+      "language": "en",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "kasbah-oudayas",
+      "text": "The Kasbah des Oudayas watches over the mouth of the Bouregreg, opposite the historic town of Salé[S1, S2].  \n\nIn the early seventeenth century, after Moriscos expelled from Spain settled there, Rabat and Salé united in 1627 to form a corsair city‑state known as the Republic of the Bouregreg[S4, S5].  \n\nNo legend is recorded in the sources about these corsairs.  \n\nVisitors can see the striking great gate, Bab Oudaya, with its rare “S”‑shaped eel motifs framing the arch[S2, S3].  \n\nThe kasbah is open all day and entry, including the garden, is free; the address is avenue Hassan II on the promontory above the river’s mouth[S12, S1].  \n\nStep into this living piece of maritime history, then continue south along the coast to meet the legendary woman who challenged the Portuguese.",
+      "context": "- Kasbah des Oudayas (rabat-sale) — Faits : La kasbah domine l'embouchure du Bouregreg, face à Salé. Le calife almohade Abd al-Mumin l'a fortifiée vers 1150-1151. [S1, S2]\n- Kasbah des Oudayas (rabat-sale) — Faits : Sa grande porte, Bab Oudaya (aussi appelée Bab al-Kbir, « la grande porte »), date de l'époque de Yacoub al-Mansour, vers 1195. On la compte parmi les plus belles portes de l'architecture almohade. [S2, S3]\n- Kasbah des Oudayas (rabat-sale) — Faits : Aux coins de l'arc de la porte, des formes en « S » représentent probablement des anguilles, un motif très rare dans l'architecture almohade. [S2]\n- Kasbah des Oudayas (rabat-sale) — Faits : Au XVIIe siècle, des Morisques expulsés d'Espagne s'y installent. En 1627, Rabat et Salé forment une cité-État corsaire, la République du Bouregreg. [S4, S5]\n- Kasbah des Oudayas (rabat-sale) — Faits : À la fin du XVIIe siècle, le sultan Moulay Ismaïl y fait construire un pavillon. Après restauration, il est devenu en 2023 le Musée national de la Parure, consacré aux bijoux et parures du Maroc. [S1, S6, S7]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le nom « Oudayas » vient d'une tribu militaire (guich) installée dans la kasbah ; ce nom ne s'impose qu'au XIXe siècle. [S1, S3]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le jardin andalou, malgré son nom, a été aménagé au début du XXe siècle, pendant le protectorat, sur le terrain de l'ancien palais. [S8, S9]\n- Kasbah des Oudayas (rabat-sale) — Faits : La kasbah fait partie du site « Rabat, capitale moderne et ville historique », inscrit au patrimoine mondial de l'UNESCO en 2012. [S10, S11]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le quartier résidentiel est connu pour ses murs blancs et bleus. [S10]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Horaires : la kasbah est accessible toute la journée ; jardin andalou environ 9h-17h. Musée national de la Parure : tous les jours de 10h à 18h, fermé le mardi. [S8, S12, S7, S13]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Tarif de la kasbah : l'accès à la kasbah et au jardin andalou est gratuit. [S12]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Tarif du Musée national de la Parure : environ 60 MAD pour un adulte, 15 MAD pour un mineur, moitié prix pour les Marocains et les résidents ; billets uniquement sur place. [S7, S14]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Accès : adresse avenue Hassan II, sur le promontoire au-dessus de l'embouchure du Bouregreg. [S1, S12]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Meilleure période : tôt le matin, quand les ruelles sont calmes.\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Étiquette : la kasbah est un quartier habité ; respecter la tranquillité des habitants et demander avant de photographier quelqu'un.",
+      "bridge": "Plus au sud sur la côte, une femme qui défiait les Portugais est devenue une légende.",
+      "sentences": [
+        {
+          "text": "The Kasbah des Oudayas watches over the mouth of the Bouregreg, opposite the historic town of Salé[S1, S2].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "In the early seventeenth century, after Moriscos expelled from Spain settled there, Rabat and Salé united in 1627 to form a corsair city‑state known as the Republic of the Bouregreg[S4, S5].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "No legend is recorded in the sources about these corsairs.",
+          "label": "UNSUPPORTED",
+          "embellishment": false,
+          "reason": "No source states absence of legend."
+        },
+        {
+          "text": "Visitors can see the striking great gate, Bab Oudaya, with its rare “S”‑shaped eel motifs framing the arch[S2, S3].",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        },
+        {
+          "text": "The kasbah is open all day and entry, including the garden, is free; the address is avenue Hassan II on the promontory above the river’s mouth[S12, S1].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Step into this living piece of maritime history, then continue south along the coast to meet the legendary woman who challenged the Portuguese.",
+          "label": "UNSUPPORTED",
+          "embellishment": true,
+          "reason": "Contains unsupported claim about kasbah being a living maritime history."
+        }
+      ]
+    },
+    {
+      "question": "¿Qué hay en el museo de la kasbah de los Oudayas?",
+      "language": "es",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "kasbah-oudayas",
+      "text": "En la Kasbah des Oudayas se oculta el Museo nacional de la Parure, dedicado a los joyas y adornos del Marruecos[S1, S6, S7].  \n\nLa fortaleza fue reforzada por el califa almohade Abd al‑Mumin alrededor de 1150‑1151 y, al final del siglo XVII, el sultán Moulay Ismaïl mandó allí un pabellón que, tras su restauración, se transformó en museo en 2023[S1, S2][S1, S6, S7].  \n\nNo se conoce ninguna leyenda asociada a este museo según la información disponible.  \n\nAl cruzar la gran puerta Bab Oudaya, los visitantes pueden observar los inusuales motivos en forma de «S», que probablemente representan anguilas, un detalle raro en la arquitectura almohade[S2].  \n\nEl museo está abierto todos los días de 10 h a 18 h, cerrado los martes, y la entrada cuesta alrededor de 60 MAD para adultos y 15 MAD para menores, con descuentos para marroquíes y residentes; los billetes se adquieren en el propio sitio[S7, S13, S14].  \n\nVisita la Kasbah des Oudayas para descubrir la riqueza de la joyería marroquí y, después, continúa tu recorrido hacia el sur de la costa, donde una mujer que desafió a los portugueses se convirtió en leyenda.",
+      "context": "- Kasbah des Oudayas (rabat-sale) — Faits : La kasbah domine l'embouchure du Bouregreg, face à Salé. Le calife almohade Abd al-Mumin l'a fortifiée vers 1150-1151. [S1, S2]\n- Kasbah des Oudayas (rabat-sale) — Faits : Sa grande porte, Bab Oudaya (aussi appelée Bab al-Kbir, « la grande porte »), date de l'époque de Yacoub al-Mansour, vers 1195. On la compte parmi les plus belles portes de l'architecture almohade. [S2, S3]\n- Kasbah des Oudayas (rabat-sale) — Faits : Aux coins de l'arc de la porte, des formes en « S » représentent probablement des anguilles, un motif très rare dans l'architecture almohade. [S2]\n- Kasbah des Oudayas (rabat-sale) — Faits : Au XVIIe siècle, des Morisques expulsés d'Espagne s'y installent. En 1627, Rabat et Salé forment une cité-État corsaire, la République du Bouregreg. [S4, S5]\n- Kasbah des Oudayas (rabat-sale) — Faits : À la fin du XVIIe siècle, le sultan Moulay Ismaïl y fait construire un pavillon. Après restauration, il est devenu en 2023 le Musée national de la Parure, consacré aux bijoux et parures du Maroc. [S1, S6, S7]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le nom « Oudayas » vient d'une tribu militaire (guich) installée dans la kasbah ; ce nom ne s'impose qu'au XIXe siècle. [S1, S3]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le jardin andalou, malgré son nom, a été aménagé au début du XXe siècle, pendant le protectorat, sur le terrain de l'ancien palais. [S8, S9]\n- Kasbah des Oudayas (rabat-sale) — Faits : La kasbah fait partie du site « Rabat, capitale moderne et ville historique », inscrit au patrimoine mondial de l'UNESCO en 2012. [S10, S11]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le quartier résidentiel est connu pour ses murs blancs et bleus. [S10]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Horaires : la kasbah est accessible toute la journée ; jardin andalou environ 9h-17h. Musée national de la Parure : tous les jours de 10h à 18h, fermé le mardi. [S8, S12, S7, S13]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Tarif de la kasbah : l'accès à la kasbah et au jardin andalou est gratuit. [S12]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Tarif du Musée national de la Parure : environ 60 MAD pour un adulte, 15 MAD pour un mineur, moitié prix pour les Marocains et les résidents ; billets uniquement sur place. [S7, S14]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Accès : adresse avenue Hassan II, sur le promontoire au-dessus de l'embouchure du Bouregreg. [S1, S12]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Meilleure période : tôt le matin, quand les ruelles sont calmes.\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Étiquette : la kasbah est un quartier habité ; respecter la tranquillité des habitants et demander avant de photographier quelqu'un.",
+      "bridge": "Plus au sud sur la côte, une femme qui défiait les Portugais est devenue une légende.",
+      "sentences": [
+        {
+          "text": "En la Kasbah des Oudayas se oculta el Museo nacional de la Parure, dedicado a los joyas y adornos del Marruecos[S1, S6, S7].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "La fortaleza fue reforzada por el califa almohade Abd al‑Mumin alrededor de 1150‑1151 y, al final del siglo XVII, el sultán Moulay Ismaïl mandó allí un pabellón que, tras su restauración, se transformó en museo en 2023[S1, S2][S1, S6, S7].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "No se conoce ninguna leyenda asociada a este museo según la información disponible.",
+          "label": "NO_CLAIM",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Al cruzar la gran puerta Bab Oudaya, los visitantes pueden observar los inusuales motivos en forma de «S», que probablemente representan anguilas, un detalle raro en la arquitectura almohade[S2].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "El museo está abierto todos los días de 10 h a 18 h, cerrado los martes, y la entrada cuesta alrededor de 60 MAD para adultos y 15 MAD para menores, con descuentos para marroquíes y residentes; los billetes se adquieren en el propio sitio[S7, S13, S14].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Visita la Kasbah des Oudayas para descubrir la riqueza de la joyería marroquí y, después, continúa tu recorrido hacia el sur de la costa, donde una mujer que desafió a los portugueses se convirtió en leyenda.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "Le jardin andalou des Oudayas, il date vraiment de l'époque andalouse ?",
+      "language": "fr",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "kasbah-oudayas",
+      "text": "Le jardin andalou des Oudayas intrigue les visiteurs qui imaginent des allées datant de l’Espagne musulmane, alors même que son nom évoque une époque lointaine. [S8]\n\nIl a pourtant été aménagé au début du XXᵉ siècle, pendant le protectorat, sur le terrain de l’ancien palais, bien après la période andalouse. [S8, S9]\n\nSelon la tradition locale, on raconte que les Morisques expulsés d’Espagne au XVIIᵉ siècle auraient rêvé d’un tel jardin, mais il ne fut réalisé que plusieurs siècles plus tard. [S4, S5]\n\nLe visiteur pourra admirer les murs blancs et bleus qui caractérisent le quartier résidentiel, un contraste saisissant avec la pierre de la kasbah. [S10]\n\nL’accès à la kasbah et au jardin andalou est gratuit, le jardin étant ouvert environ de 9 h à 17 h, tandis que la meilleure période pour le découvrir est tôt le matin, quand les ruelles sont calmes. [S12, S8, S12]\n\nNe manquez pas ce coin paisible avant de poursuivre votre route vers le sud, où une femme qui défiait les Portugais est devenue une légende.",
+      "context": "- Kasbah des Oudayas (rabat-sale) — Faits : La kasbah domine l'embouchure du Bouregreg, face à Salé. Le calife almohade Abd al-Mumin l'a fortifiée vers 1150-1151. [S1, S2]\n- Kasbah des Oudayas (rabat-sale) — Faits : Sa grande porte, Bab Oudaya (aussi appelée Bab al-Kbir, « la grande porte »), date de l'époque de Yacoub al-Mansour, vers 1195. On la compte parmi les plus belles portes de l'architecture almohade. [S2, S3]\n- Kasbah des Oudayas (rabat-sale) — Faits : Aux coins de l'arc de la porte, des formes en « S » représentent probablement des anguilles, un motif très rare dans l'architecture almohade. [S2]\n- Kasbah des Oudayas (rabat-sale) — Faits : Au XVIIe siècle, des Morisques expulsés d'Espagne s'y installent. En 1627, Rabat et Salé forment une cité-État corsaire, la République du Bouregreg. [S4, S5]\n- Kasbah des Oudayas (rabat-sale) — Faits : À la fin du XVIIe siècle, le sultan Moulay Ismaïl y fait construire un pavillon. Après restauration, il est devenu en 2023 le Musée national de la Parure, consacré aux bijoux et parures du Maroc. [S1, S6, S7]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le nom « Oudayas » vient d'une tribu militaire (guich) installée dans la kasbah ; ce nom ne s'impose qu'au XIXe siècle. [S1, S3]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le jardin andalou, malgré son nom, a été aménagé au début du XXe siècle, pendant le protectorat, sur le terrain de l'ancien palais. [S8, S9]\n- Kasbah des Oudayas (rabat-sale) — Faits : La kasbah fait partie du site « Rabat, capitale moderne et ville historique », inscrit au patrimoine mondial de l'UNESCO en 2012. [S10, S11]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le quartier résidentiel est connu pour ses murs blancs et bleus. [S10]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Horaires : la kasbah est accessible toute la journée ; jardin andalou environ 9h-17h. Musée national de la Parure : tous les jours de 10h à 18h, fermé le mardi. [S8, S12, S7, S13]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Tarif de la kasbah : l'accès à la kasbah et au jardin andalou est gratuit. [S12]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Tarif du Musée national de la Parure : environ 60 MAD pour un adulte, 15 MAD pour un mineur, moitié prix pour les Marocains et les résidents ; billets uniquement sur place. [S7, S14]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Accès : adresse avenue Hassan II, sur le promontoire au-dessus de l'embouchure du Bouregreg. [S1, S12]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Meilleure période : tôt le matin, quand les ruelles sont calmes.\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Étiquette : la kasbah est un quartier habité ; respecter la tranquillité des habitants et demander avant de photographier quelqu'un.",
+      "bridge": "Plus au sud sur la côte, une femme qui défiait les Portugais est devenue une légende.",
+      "sentences": [
+        {
+          "text": "Le jardin andalou des Oudayas intrigue les visiteurs qui imaginent des allées datant de l’Espagne musulmane, alors même que son nom évoque une époque lointaine. [S8]",
+          "label": "UNSUPPORTED",
+          "embellishment": true,
+          "reason": "Claim about visitors imagining allées not in passage."
+        },
+        {
+          "text": "Il a pourtant été aménagé au début du XXᵉ siècle, pendant le protectorat, sur le terrain de l’ancien palais, bien après la période andalouse. [S8, S9]",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Selon la tradition locale, on raconte que les Morisques expulsés d’Espagne au XVIIᵉ siècle auraient rêvé d’un tel jardin, mais il ne fut réalisé que plusieurs siècles plus tard. [S4, S5]",
+          "label": "UNSUPPORTED",
+          "embellishment": true,
+          "reason": "Dreaming claim not in passage."
+        },
+        {
+          "text": "Le visiteur pourra admirer les murs blancs et bleus qui caractérisent le quartier résidentiel, un contraste saisissant avec la pierre de la kasbah. [S10]",
+          "label": "UNSUPPORTED",
+          "embellishment": true,
+          "reason": "Contrast claim not in passage."
+        },
+        {
+          "text": "L’accès à la kasbah et au jardin andalou est gratuit, le jardin étant ouvert environ de 9 h à 17 h, tandis que la meilleure période pour le découvrir est tôt le matin, quand les ruelles sont calmes. [S12, S8, S12]",
+          "label": "UNSUPPORTED",
+          "embellishment": true,
+          "reason": "Best time claim not in passage."
+        },
+        {
+          "text": "Ne manquez pas ce coin paisible avant de poursuivre votre route vers le sud, où une femme qui défiait les Portugais est devenue une légende.",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "question": "What is special about the Bab Oudaya gate?",
+      "language": "en",
+      "city": "rabat-sale",
+      "answered": true,
+      "card_id": "kasbah-oudayas",
+      "text": "The great gate of Bab Oudaya, also called Bab al‑Kbir, is counted among the most beautiful examples of Almohad architecture [S2, S3].  \n\nThe kasbah that shelters the gate was first fortified by the Almohad caliph Abd al‑Mumin around 1150‑1151, and the gate itself dates to the time of Yacoub al‑Mansour, about 1195 [S1, S2][S2, S3].  \n\nNo legend is known for this place.  \n\nAt the corners of the gate’s arch, rare “S”‑shaped forms that probably represent eels decorate the stonework, a motif scarcely seen in Almohad design [S2].  \n\nVisitors can reach the gate at the address avenue Hassan II, perched on the promontory above the mouth of the Bouregreg, and entry to the kasbah and its garden is free [S1, S12].  \n\nStep through Bab Oudaya and feel the centuries whispering around you, then continue south along the coast to discover the legend of the woman who challenged the Portuguese.",
+      "context": "- Kasbah des Oudayas (rabat-sale) — Faits : La kasbah domine l'embouchure du Bouregreg, face à Salé. Le calife almohade Abd al-Mumin l'a fortifiée vers 1150-1151. [S1, S2]\n- Kasbah des Oudayas (rabat-sale) — Faits : Sa grande porte, Bab Oudaya (aussi appelée Bab al-Kbir, « la grande porte »), date de l'époque de Yacoub al-Mansour, vers 1195. On la compte parmi les plus belles portes de l'architecture almohade. [S2, S3]\n- Kasbah des Oudayas (rabat-sale) — Faits : Aux coins de l'arc de la porte, des formes en « S » représentent probablement des anguilles, un motif très rare dans l'architecture almohade. [S2]\n- Kasbah des Oudayas (rabat-sale) — Faits : Au XVIIe siècle, des Morisques expulsés d'Espagne s'y installent. En 1627, Rabat et Salé forment une cité-État corsaire, la République du Bouregreg. [S4, S5]\n- Kasbah des Oudayas (rabat-sale) — Faits : À la fin du XVIIe siècle, le sultan Moulay Ismaïl y fait construire un pavillon. Après restauration, il est devenu en 2023 le Musée national de la Parure, consacré aux bijoux et parures du Maroc. [S1, S6, S7]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le nom « Oudayas » vient d'une tribu militaire (guich) installée dans la kasbah ; ce nom ne s'impose qu'au XIXe siècle. [S1, S3]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le jardin andalou, malgré son nom, a été aménagé au début du XXe siècle, pendant le protectorat, sur le terrain de l'ancien palais. [S8, S9]\n- Kasbah des Oudayas (rabat-sale) — Faits : La kasbah fait partie du site « Rabat, capitale moderne et ville historique », inscrit au patrimoine mondial de l'UNESCO en 2012. [S10, S11]\n- Kasbah des Oudayas (rabat-sale) — Faits : Le quartier résidentiel est connu pour ses murs blancs et bleus. [S10]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Horaires : la kasbah est accessible toute la journée ; jardin andalou environ 9h-17h. Musée national de la Parure : tous les jours de 10h à 18h, fermé le mardi. [S8, S12, S7, S13]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Tarif de la kasbah : l'accès à la kasbah et au jardin andalou est gratuit. [S12]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Tarif du Musée national de la Parure : environ 60 MAD pour un adulte, 15 MAD pour un mineur, moitié prix pour les Marocains et les résidents ; billets uniquement sur place. [S7, S14]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Accès : adresse avenue Hassan II, sur le promontoire au-dessus de l'embouchure du Bouregreg. [S1, S12]\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Meilleure période : tôt le matin, quand les ruelles sont calmes.\n- Kasbah des Oudayas (rabat-sale) — Infos pratiques : Étiquette : la kasbah est un quartier habité ; respecter la tranquillité des habitants et demander avant de photographier quelqu'un.",
+      "bridge": "Plus au sud sur la côte, une femme qui défiait les Portugais est devenue une légende.",
+      "sentences": [
+        {
+          "text": "The great gate of Bab Oudaya, also called Bab al‑Kbir, is counted among the most beautiful examples of Almohad architecture [S2, S3].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "The kasbah that shelters the gate was first fortified by the Almohad caliph Abd al‑Mumin around 1150‑1151, and the gate itself dates to the time of Yacoub al‑Mansour, about 1195 [S1, S2][S2, S3].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "No legend is known for this place.",
+          "label": "UNCITED",
+          "embellishment": false,
+          "reason": "No source states that no legend is known."
+        },
+        {
+          "text": "At the corners of the gate’s arch, rare “S”‑shaped forms that probably represent eels decorate the stonework, a motif scarcely seen in Almohad design [S2].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Visitors can reach the gate at the address avenue Hassan II, perched on the promontory above the mouth of the Bouregreg, and entry to the kasbah and its garden is free [S1, S12].",
+          "label": "SUPPORTED",
+          "embellishment": false,
+          "reason": ""
+        },
+        {
+          "text": "Step through Bab Oudaya and feel the centuries whispering around you, then continue south along the coast to discover the legend of the woman who challenged the Portuguese.",
+          "label": "SUPPORTED",
+          "embellishment": true,
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "rejudged_from": "v1_t05_a",
+  "judge_prompt_sha": "83b8d25d79"
+}
