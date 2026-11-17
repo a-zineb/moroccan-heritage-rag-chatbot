@@ -66,7 +66,7 @@ if __name__ == "__main__":
         ("Qui est Oum al-Izz ?", None),                     # rare name: BM25's job
         ("How much is the ticket for the Chellah?", None),  # practical info
         ("What can I see at the Musée de la Parure?", None),
-        ("Where are the sultans buried?", "fez"),           # filter: no Fez cards yet
+        ("Where are the sultans buried?", "fes"),          # filter: no Fez cards yet
     ]
     for question, city in tests:
         print(f"\n{question}  (city={city})")

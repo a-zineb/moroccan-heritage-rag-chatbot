@@ -24,7 +24,7 @@ la recherche et afficher la carte. Le bas contient le texte, découpé en sectio
 |---|---|---|
 | `id` | oui | Identifiant unique, minuscules et tirets : `tour-hassan` |
 | `name` | oui | Nom du monument, en français |
-| `city` | oui | Une des 6 villes : `tangier`, `chefchaouen`, `fez`, `rabat-sale`, `el-jadida`, `marrakech` |
+| `city` | oui | Une des 6 villes : `tangier`, `chefchaouen`, `fes`, `rabat-sale`, `el-jadida`, `marrakech` |
 | `activities` | oui | Un ou plusieurs : `histoire_monuments`, `gastronomie`, `artisanat`, `nature`, `spiritualite`, `culture_festivals` |
 | `profiles` | oui | Un ou plusieurs : `famille`, `couple`, `aventurier`, `passionne_histoire` |
 | `latitude`, `longitude` | oui | Coordonnées pour la carte |

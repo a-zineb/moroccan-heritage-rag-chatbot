@@ -4,7 +4,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, HttpUrl, model_validator
 
 # The only values allowed. A typo becomes a clear error instead of a silent bug.
-City = Literal["tangier", "chefchaouen", "fez", "rabat-sale", "el-jadida", "marrakech"]
+City = Literal["tangier", "chefchaouen", "fes", "rabat-sale", "el-jadida", "marrakech"]
 Activity = Literal["histoire_monuments", "gastronomie", "artisanat",
                    "nature", "spiritualite", "culture_festivals"]
 Profile = Literal["famille", "couple", "aventurier", "passionne_histoire"]
