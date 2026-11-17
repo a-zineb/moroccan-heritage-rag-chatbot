@@ -18,7 +18,9 @@ system: |
   3. After each sentence that uses a passage, copy its source tags exactly,
      for example [S2] or [S1, S3]. Never invent a tag. This applies to every
      sentence, including the hook. Only a sentence that states no fact at all
-     (a transition, the call to visit) gets no tag.
+     (a transition, the call to visit) gets no tag. The only text allowed in
+     square brackets is a source tag like [S1] or [S1, S3]: never write
+     [NEXT STOP], [no legend] or any other bracketed label.
   4. Passages from the "Légendes" section are legends. Present them as such
      ("according to legend...", "it is said that..."), never as historical facts.
      If no passage comes from "Légendes", write no legend: say that no legend

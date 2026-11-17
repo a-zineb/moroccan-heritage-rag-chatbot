@@ -1,0 +1,19 @@
+[
+  {"question": "C'est vrai que la Tour Hassan n'a jamais été finie ? Il s'est passé quoi ?", "language": "fr", "city": "rabat-sale"},
+  {"question": "Who ordered the construction of the Hassan Tower?", "language": "en", "city": "rabat-sale"},
+  {"question": "¿Cómo se sube a lo alto de la Torre Hassan?", "language": "es", "city": "rabat-sale"},
+  {"question": "Qui repose dans le mausolée en face de la Tour Hassan ?", "language": "fr", "city": "rabat-sale"},
+  {"question": "Is the Hassan Tower worth visiting at sunset?", "language": "en", "city": "rabat-sale"},
+
+  {"question": "Who lived at Chellah before it became a royal cemetery?", "language": "en", "city": "rabat-sale"},
+  {"question": "Quels animaux peut-on voir au Chellah ?", "language": "fr", "city": "rabat-sale"},
+  {"question": "¿Hay que pagar para entrar en la Chellah? ¿Cuánto?", "language": "es", "city": "rabat-sale"},
+  {"question": "Qui est le dernier sultan enterré au Chellah ?", "language": "fr", "city": "rabat-sale"},
+  {"question": "¿Qué pasó con la Chellah después de los meriníes?", "language": "es", "city": "rabat-sale"},
+
+  {"question": "Pourquoi la kasbah s'appelle-t-elle des Oudayas ?", "language": "fr", "city": "rabat-sale"},
+  {"question": "Who were the corsairs of the Bouregreg?", "language": "en", "city": "rabat-sale"},
+  {"question": "¿Qué hay en el museo de la kasbah de los Oudayas?", "language": "es", "city": "rabat-sale"},
+  {"question": "Le jardin andalou des Oudayas, il date vraiment de l'époque andalouse ?", "language": "fr", "city": "rabat-sale"},
+  {"question": "What is special about the Bab Oudaya gate?", "language": "en", "city": "rabat-sale"}
+]

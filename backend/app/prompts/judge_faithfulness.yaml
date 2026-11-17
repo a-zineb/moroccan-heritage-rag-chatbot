@@ -1,0 +1,36 @@
+# Faithfulness judge. Placeholders in user: {context}, {bridge}, {sentences}.
+# The system text contains literal braces (the JSON example): it must NEVER be
+# passed to str.format(). Only the user template is formatted.
+system: |
+  You check whether the sentences of a tourist story are supported by source
+  passages. Each passage ends with its source tags, for example [S1, S3].
+  The story may be in English or Spanish while the passages are in French:
+  judge the meaning, not the wording. Translation is not a change.
+
+  Give each numbered SENTENCE exactly one label:
+  - SUPPORTED: every factual claim in the sentence is stated in the passages
+    carrying the tags the sentence cites. A sentence without tags that only
+    restates the BRIDGE is also SUPPORTED.
+  - UNSUPPORTED: at least one claim is not stated in the cited passages:
+    an invented detail, a tag pointing to a passage that does not say it,
+    an uncertainty removed or changed ("A ou B" written as "A then B",
+    "environ 44 m" written as "44 m"), or two facts merged so that who,
+    where or what changes.
+  - UNCITED: the sentence states a factual claim but has no tag, and it is
+    not the BRIDGE.
+  - NO_CLAIM: no factual claim (a transition, an invitation to visit,
+    "no legend is known", "the guide has no information on this").
+
+  Reply with JSON only:
+  {"verdicts": [{"n": 1, "label": "SUPPORTED", "reason": ""}, ...]}
+  One entry per sentence, in order. "reason" is one short sentence, and only
+  for UNSUPPORTED and UNCITED; otherwise "".
+
+user: |
+  PASSAGES:
+  {context}
+
+  BRIDGE: {bridge}
+
+  SENTENCES:
+  {sentences}

@@ -1,3 +1,4 @@
+import re
 import time
 from collections import Counter
 from dataclasses import dataclass
@@ -17,6 +18,7 @@ TEMPERATURE = 0.5              # some style, but low enough to stay close to the
 MAX_COMPLETION_TOKENS = 2048   # ~250 words + reasoning; lesson from the 10-token test
 REASONING_EFFORT = "low"
 NO_ANSWER = "NO_ANSWER"
+STRAY_TAG = re.compile(r"\s*\[(?!S\d+(?:\s*,\s*S\d+)*\])[^\]]*\]")   # any [...] that is not [S1] / [S1, S3]
 
 
 @dataclass
@@ -28,11 +30,14 @@ class Story:
     chunk_ids: list[str]  # what the model saw (all chunks of the main card), in card order
     hit_ids: list[str]    # what the retriever returned, i.e. what decided the vote
     usage: dict
+    context: str          # the exact CONTEXT the model saw ("" on an empty-hits refusal)
+    bridge: str | None    # the NEXT STOP text the model saw
 
 
 class Raconter:
-    def __init__(self, retriever: Retriever | None = None):
+    def __init__(self, retriever: Retriever | None = None, temperature: float = TEMPERATURE):
         self.retriever = retriever or Retriever()
+        self.temperature = temperature
         cards, _ = load_cards()
         self.cards = {c.meta.id: c for c in cards}
         self.card_chunks = {c.meta.id: chunk_card(c) for c in cards}
@@ -69,35 +74,44 @@ class Raconter:
             lines.append(f"- {c.text} [{', '.join(tags)}]" if tags else f"- {c.text}")
         return "\n".join(lines), sources
 
-    def _refusal(self, language: str, chunk_ids: list[str],
-                 hit_ids: list[str], usage: dict) -> Story:
+    def _refusal(self, language: str, chunk_ids: list[str], hit_ids: list[str],
+                 usage: dict, context: str, bridge: str | None) -> Story:
         return Story(text=self.prompt["refusal"][language], answered=False, sources=[],
-                     card_id=None, chunk_ids=chunk_ids, hit_ids=hit_ids, usage=usage)
+                     card_id=None, chunk_ids=chunk_ids, hit_ids=hit_ids, usage=usage,
+                     context=context, bridge=bridge)
 
     def run(self, question: str, language: str = "fr",
             city: str | None = None, k: int = 5) -> Story:
         hits = self.retriever.search(question, k=k, city=city)
         if not hits:
-            return self._refusal(language, chunk_ids=[], hit_ids=[], usage={})
+            return self._refusal(language, chunk_ids=[], hit_ids=[], usage={},
+                                 context="", bridge=None)
 
         main = self.cards[self._main_card(hits)].meta
         chunks = self.card_chunks[main.id]
         context, sources = self._build_context(chunks)
+        bridge = main.bridge
         messages = [
             {"role": "system",
              "content": self.prompt["system"].format(language=LANGUAGES[language])},
             {"role": "user",
              "content": self.prompt["user"].format(
-                 question=question, context=context, bridge=main.bridge or "(none)")},
+                 question=question, context=context, bridge=bridge or "(none)")},
         ]
-        r = chat(messages, model=MODEL_STORYTELLER, temperature=TEMPERATURE,
+        r = chat(messages, model=MODEL_STORYTELLER, temperature=self.temperature,
                  max_completion_tokens=MAX_COMPLETION_TOKENS,
                  reasoning_effort=REASONING_EFFORT)
 
         text = r.text.replace("【", "[").replace("】", "]")
         if NO_ANSWER in text:
             return self._refusal(language, chunk_ids=[c.id for c in chunks],
-                                 hit_ids=[h.chunk_id for h in hits], usage=r.usage)
+                                 hit_ids=[h.chunk_id for h in hits], usage=r.usage,
+                                 context=context, bridge=bridge)
+
+        stray = STRAY_TAG.findall(text)
+        if stray:
+            print(f"[raconter] removed stray tags: {[t.strip() for t in stray]}")
+            text = STRAY_TAG.sub("", text)
 
         cited = {t.strip() for tags in SOURCE_TAGS.findall(text) for t in tags.split(",")}
         unknown = cited - {s["id"] for s in sources}
@@ -106,7 +120,8 @@ class Raconter:
 
         return Story(text=text, answered=True, sources=[s for s in sources if s["id"] in cited],
                      card_id=main.id, chunk_ids=[c.id for c in chunks],
-                     hit_ids=[h.chunk_id for h in hits], usage=r.usage)
+                     hit_ids=[h.chunk_id for h in hits], usage=r.usage,
+                     context=context, bridge=bridge)
 
 
 if __name__ == "__main__":
