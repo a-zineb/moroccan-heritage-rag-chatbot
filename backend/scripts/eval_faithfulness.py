@@ -11,6 +11,7 @@ import yaml
 
 from app.agents.raconter import PROMPT_PATH, TEMPERATURE, Raconter
 from app.llm.client import MODEL_COORDINATOR, LLMError, chat
+from app.rag.chunker import SOURCE_TAGS
 
 ROOT = Path(__file__).resolve().parents[2]
 QUESTIONS = ROOT / "data" / "eval" / "faithfulness_questions.json"
@@ -18,7 +19,8 @@ RUNS_DIR = ROOT / "data" / "eval" / "runs"
 JUDGE_PROMPT = Path(__file__).resolve().parents[1] / "app" / "prompts" / "judge_faithfulness.yaml"
 JUDGE_MODEL = MODEL_COORDINATOR      # gpt-oss-20b: separate budget from the 120b writer
 JUDGE_PAUSE = 30                     # seconds between judge calls
-LABELS = {"SUPPORTED", "UNSUPPORTED", "UNCITED", "NO_CLAIM"}
+KINDS = {"FACT", "BRIDGE", "NO_CLAIM"}                          # returned by the judge
+LABELS = {"SUPPORTED", "UNSUPPORTED", "UNCITED", "NO_CLAIM"}   # set by code in _label()
 
 # split after . ! ? or a closing tag, when the next sentence starts with a capital
 SENTENCE_END = re.compile(r"(?<=[.!?\]])\s+(?=[A-ZÀ-ÖØ-Þ¿¡«\"])")
@@ -35,6 +37,18 @@ def split_sentences(text: str) -> list[str]:
     return out
 
 
+def _label(sentence: str, v: dict) -> str:
+    """The judge says what the sentence is and whether it is backed; whether it
+    carries a source tag is read from the text, not judged."""
+    if v["kind"] == "NO_CLAIM":
+        return "NO_CLAIM"
+    if v["kind"] == "BRIDGE":
+        return "SUPPORTED" if v["supported"] else "UNSUPPORTED"
+    if not SOURCE_TAGS.search(sentence):
+        return "UNCITED"
+    return "SUPPORTED" if v["supported"] else "UNSUPPORTED"
+
+
 def judge(prompt: dict, story: dict) -> list[dict]:
     sentences = split_sentences(story["text"])
     numbered = "\n".join(f"{i}. {s}" for i, s in enumerate(sentences, 1))
@@ -49,12 +63,14 @@ def judge(prompt: dict, story: dict) -> list[dict]:
              reasoning_effort="medium", response_format={"type": "json_object"})
     verdicts = json.loads(r.text)["verdicts"]
     if (len(verdicts) != len(sentences)
-            or any(v["label"] not in LABELS or not isinstance(v.get("embellishment"), bool)
-                   for v in verdicts)):
+            or any(v.get("kind") not in KINDS
+                   or not isinstance(v.get("supported"), bool)
+                   or not isinstance(v.get("embellishment"), bool) for v in verdicts)):
         raise ValueError(f"judge returned {len(verdicts)} verdicts for {len(sentences)} sentences, "
-                         f"or a bad label / embellishment value")
-    return [{"text": s, "label": v["label"], "embellishment": v["embellishment"],
-             "reason": v.get("reason", "")} for s, v in zip(sentences, verdicts)]
+                         f"or a bad kind / supported / embellishment value")
+    return [{"text": s, "label": _label(s, v), "kind": v["kind"], "supported": v["supported"],
+             "embellishment": v["embellishment"], "reason": v.get("reason", "")}
+            for s, v in zip(sentences, verdicts)]
 
 
 def main():
@@ -131,6 +147,12 @@ def report(run: dict):
           f"{counts['SUPPORTED'] / max(claims, 1):.1%}")
     print(f"embellishment rate: {len(emb)}/{len(judged)} = {len(emb) / max(len(judged), 1):.1%}")
     print(f"labels: {counts}")
+    kinds = {k: sum(s.get("kind") == k for s in judged) for k in KINDS}   # old runs: all 0
+    print(f"kinds: {kinds}")
+    uncited = [s for s in judged if s["label"] == "UNCITED"]
+    in_card = sum(s.get("supported", False) for s in uncited)
+    print(f"UNCITED split: {in_card} stated in the card (citation lost), "
+          f"{len(uncited) - in_card} not in the card (invented)")
     print(f"false refusals: {refused or 'none'}   stories not judged: {not_judged}")
     print("\nflagged sentences (check each one by hand):")
     for st in run["stories"]:
