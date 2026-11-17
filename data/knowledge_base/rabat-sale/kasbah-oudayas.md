@@ -77,7 +77,8 @@ last_verified: 2026-11-15
 
 ## Infos pratiques
 - Horaires : la kasbah est accessible toute la journée ; jardin andalou environ 9h-17h. Musée national de la Parure : tous les jours de 10h à 18h, fermé le mardi. [S8, S9, S13, S14]
-- Tarif : kasbah et jardin gratuits. Musée : environ 60 MAD pour un adulte, 15 MAD pour un mineur, moitié prix pour les Marocains et les résidents ; billets uniquement sur place. [S9, S13, S15]
+- Tarif de la kasbah : l'accès à la kasbah et au jardin andalou est gratuit. [S9]
+- Tarif du Musée national de la Parure : environ 60 MAD pour un adulte, 15 MAD pour un mineur, moitié prix pour les Marocains et les résidents ; billets uniquement sur place. [S13, S15]
 - Accès : adresse avenue Hassan II, sur le promontoire au-dessus de l'embouchure du Bouregreg. [S1, S9]
 - Meilleure période : tôt le matin, quand les ruelles sont calmes.
 - Étiquette : la kasbah est un quartier habité ; respecter la tranquillité des habitants et demander avant de photographier quelqu'un.
