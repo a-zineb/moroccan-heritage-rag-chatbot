@@ -115,6 +115,7 @@ if __name__ == "__main__":
         print("hits:", s.hit_ids)
         print("chunks sent:", len(s.chunk_ids))
         print(s.text)
+        print(len(s.text.split()), "words")
         print("\nsources:")
         for src in s.sources:
             print(f"  [{src['id']}] {src['title']}")
