@@ -16,13 +16,15 @@ LANGUAGES = {"fr": "French", "en": "English", "es": "Spanish", "ar": "Arabic"}
 TEMPERATURE = 0.5              # some style, but low enough to stay close to the facts
 MAX_COMPLETION_TOKENS = 2048   # ~250 words + reasoning; lesson from the 10-token test
 REASONING_EFFORT = "low"
+NO_ANSWER = "NO_ANSWER"
 
 
 @dataclass
 class Story:
     text: str
+    answered: bool        # False = refusal: no card covers the question
     sources: list[dict]   # cited sources only, answer-local ids: [{"id": "S1", "title": ..., "url": ...}]
-    card_id: str          # main card (majority vote), the one the story and bridge come from
+    card_id: str | None   # main card (majority vote), the one the story and bridge come from; None on a refusal
     chunk_ids: list[str]  # what the model saw (all chunks of the main card), in card order
     hit_ids: list[str]    # what the retriever returned, i.e. what decided the vote
     usage: dict
@@ -67,11 +69,16 @@ class Raconter:
             lines.append(f"- {c.text} [{', '.join(tags)}]" if tags else f"- {c.text}")
         return "\n".join(lines), sources
 
+    def _refusal(self, language: str, chunk_ids: list[str],
+                 hit_ids: list[str], usage: dict) -> Story:
+        return Story(text=self.prompt["refusal"][language], answered=False, sources=[],
+                     card_id=None, chunk_ids=chunk_ids, hit_ids=hit_ids, usage=usage)
+
     def run(self, question: str, language: str = "fr",
             city: str | None = None, k: int = 5) -> Story:
         hits = self.retriever.search(question, k=k, city=city)
         if not hits:
-            raise ValueError("No chunks retrieved (refusal handling comes in step 3).")
+            return self._refusal(language, chunk_ids=[], hit_ids=[], usage={})
 
         main = self.cards[self._main_card(hits)].meta
         chunks = self.card_chunks[main.id]
@@ -88,12 +95,16 @@ class Raconter:
                  reasoning_effort=REASONING_EFFORT)
 
         text = r.text.replace("【", "[").replace("】", "]")
+        if NO_ANSWER in text:
+            return self._refusal(language, chunk_ids=[c.id for c in chunks],
+                                 hit_ids=[h.chunk_id for h in hits], usage=r.usage)
+
         cited = {t.strip() for tags in SOURCE_TAGS.findall(text) for t in tags.split(",")}
         unknown = cited - {s["id"] for s in sources}
         if unknown:
             print(f"[raconter] WARNING story cites unknown tags: {sorted(unknown)}")
 
-        return Story(text=text, sources=[s for s in sources if s["id"] in cited],
+        return Story(text=text, answered=True, sources=[s for s in sources if s["id"] in cited],
                      card_id=main.id, chunk_ids=[c.id for c in chunks],
                      hit_ids=[h.chunk_id for h in hits], usage=r.usage)
 

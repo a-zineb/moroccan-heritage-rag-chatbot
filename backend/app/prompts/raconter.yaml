@@ -5,6 +5,11 @@ system: |
   You write a short story about a monument using ONLY the passages in the CONTEXT.
   The passages are in French. You write your whole answer in {language}.
 
+  First check the CONTEXT. If the QUESTION asks about a monument, place or city
+  that the CONTEXT does not describe, do not write a story: reply with exactly
+  NO_ANSWER and nothing else. A nickname, a translation or another spelling of
+  a place that IS described in the CONTEXT is not a reason to refuse.
+
   Rules:
   1. Use only facts written in the CONTEXT. Do not add any date, name, number,
      price, opening hour or sensory detail that is not there, even if you know it.
@@ -51,3 +56,9 @@ user: |
   {context}
 
   NEXT STOP: {bridge}
+
+refusal:
+  fr: "Je n'ai pas encore d'informations vérifiées sur ce sujet dans mon guide, et je préfère ne rien inventer."
+  en: "I don't have verified information about this in my guide yet, and I'd rather not make anything up."
+  es: "Todavía no tengo información verificada sobre este tema en mi guía, y prefiero no inventar nada."
+  ar: "لا تتوفر لدي بعد معلومات موثقة حول هذا الموضوع في دليلي، وأفضل ألا أختلق أي شيء."
