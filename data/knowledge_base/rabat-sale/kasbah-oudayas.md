@@ -7,8 +7,8 @@ profiles: [passionne_histoire, couple, famille]
 latitude: 34.03056
 longitude: -6.83556
 preview: "Une forteresse almohade, des exilés devenus corsaires, et des ruelles bleues au-dessus de l'océan."
-leads_to: el-jadida  # à remplacer par l'id de la première fiche d'El Jadida
-bridge: "Plus au sud sur la côte, une femme qui défiait les Portugais est devenue une légende."
+leads_to: medersa-merinide-sale
+bridge: "De l'autre côté du Bouregreg, Salé fut la jumelle corsaire de Rabat ; un sultan mérinide y avait fait bâtir une école pour les étudiants venus de tout le Maroc."
 image: kasbah-oudayas.jpg
 image_credit: "Pline, Wikimedia Commons (File:Bab Oudaïa porte de la Kasbah des Oudaias P1060309.JPG)"
 image_license: "CC BY-SA 3.0"
