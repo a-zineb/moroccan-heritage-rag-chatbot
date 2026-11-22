@@ -1,0 +1,11 @@
+# Fixed user-facing messages used by the workflow (not model prompts).
+off_topic:
+  fr: "Je suis un guide du patrimoine marocain : je ne peux répondre qu'aux questions sur les villes, les monuments, les histoires et les traditions du Maroc. Que souhaitez-vous découvrir ?"
+  en: "I'm a guide to Moroccan heritage, so I can only answer questions about Morocco's cities, monuments, stories and traditions. What would you like to discover?"
+  es: "Soy una guía del patrimonio marroquí: solo puedo responder a preguntas sobre las ciudades, los monumentos, las historias y las tradiciones de Marruecos. ¿Qué te gustaría descubrir?"
+  ar: "أنا دليل للتراث المغربي، ولا يمكنني الإجابة إلا عن الأسئلة المتعلقة بمدن المغرب ومعالمه وحكاياته وتقاليده. ماذا تودّ أن تكتشف؟"
+unavailable:
+  fr: "Le guide est momentanément indisponible. Merci de réessayer dans un instant."
+  en: "The guide is temporarily unavailable. Please try again in a moment."
+  es: "La guía no está disponible en este momento. Inténtalo de nuevo en unos instantes."
+  ar: "الدليل غير متاح مؤقتًا. يرجى المحاولة مرة أخرى بعد قليل."

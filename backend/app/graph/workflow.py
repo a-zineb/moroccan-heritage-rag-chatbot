@@ -1,0 +1,126 @@
+import time
+from pathlib import Path
+from typing import TypedDict
+
+import yaml
+from langgraph.graph import END, START, StateGraph
+
+from app.agents.coordinator import CONFIDENCE_THRESHOLD, Coordinator, Routing, choose_agent
+from app.agents.raconter import Raconter
+from app.llm.client import LLMError
+
+MESSAGES_PATH = Path(__file__).resolve().parents[1] / "prompts" / "messages.yaml"
+BUILT_AGENTS = {"raconter"}   # agents that exist today; any other agent falls back to raconter
+DEFAULT_LANGUAGE = "fr"       # only used when the coordinator fails; the API will pass the UI language
+
+
+class State(TypedDict, total=False):
+    question: str
+    default_language: str
+    routing: Routing | None   # None when the coordinator failed
+    chosen_agent: str         # what choose_agent() asked for (C2PCT phase + MVP redirects)
+    agent: str                # what actually ran
+    fallbacks: list[str]      # low_confidence, agent_not_built, coordinator_error, agent_error
+    errors: list[str]
+    text: str
+    answered: bool
+    sources: list[dict]
+    card_id: str | None
+
+
+class Workflow:
+    def __init__(self, coordinator: Coordinator | None = None, raconter: Raconter | None = None):
+        self.coordinator = coordinator or Coordinator()
+        self.raconter = raconter or Raconter()
+        self.messages = yaml.safe_load(MESSAGES_PATH.read_text(encoding="utf-8"))
+
+        graph = StateGraph(State)
+        graph.add_node("coordinator", self._coordinate)
+        graph.add_node("raconter", self._raconter)
+        graph.add_node("hors_sujet", self._off_topic)
+        graph.add_edge(START, "coordinator")
+        graph.add_conditional_edges("coordinator", lambda s: s["agent"], ["raconter", "hors_sujet"])
+        graph.add_edge("raconter", END)
+        graph.add_edge("hors_sujet", END)
+        self.graph = graph.compile()
+
+    def _language(self, state: State) -> str:
+        routing = state.get("routing")
+        return routing.language if routing else state["default_language"]
+
+    def _coordinate(self, state: State) -> dict:
+        try:
+            routing = self.coordinator.classify(state["question"])
+        except LLMError as e:
+            return {"routing": None, "chosen_agent": "raconter", "agent": "raconter",
+                    "fallbacks": state["fallbacks"] + ["coordinator_error"],
+                    "errors": state["errors"] + [str(e)]}
+
+        fallbacks = list(state["fallbacks"])
+        if routing.confidence < CONFIDENCE_THRESHOLD:
+            fallbacks.append("low_confidence")
+        chosen = choose_agent(routing)
+        agent = chosen
+        if chosen != "hors_sujet" and chosen not in BUILT_AGENTS:
+            agent = "raconter"
+            fallbacks.append("agent_not_built")
+        return {"routing": routing, "chosen_agent": chosen, "agent": agent, "fallbacks": fallbacks}
+
+    def _raconter(self, state: State) -> dict:
+        routing = state.get("routing")
+        language = self._language(state)
+        try:
+            story = self.raconter.run(state["question"], language=language,
+                                      city=routing.city if routing else None)
+        except LLMError as e:
+            return {"text": self.messages["unavailable"][language], "answered": False,
+                    "sources": [], "card_id": None,
+                    "fallbacks": state["fallbacks"] + ["agent_error"],
+                    "errors": state["errors"] + [str(e)]}
+        return {"text": story.text, "answered": story.answered,
+                "sources": story.sources, "card_id": story.card_id}
+
+    def _off_topic(self, state: State) -> dict:
+        return {"text": self.messages["off_topic"][self._language(state)], "answered": False,
+                "sources": [], "card_id": None}
+
+    def run(self, question: str, default_language: str = DEFAULT_LANGUAGE) -> dict:
+        start = time.perf_counter()
+        result = self.graph.invoke({"question": question, "default_language": default_language,
+                                    "fallbacks": [], "errors": []})
+        result["latency_s"] = round(time.perf_counter() - start, 2)
+        return result
+
+
+if __name__ == "__main__":
+    class _BrokenCoordinator:
+        def classify(self, question: str) -> Routing:
+            raise LLMError("simulated coordinator failure")
+
+    workflow = Workflow()
+    print(workflow.graph.get_graph().draw_mermaid())   # diagram for the report
+
+    broken = Workflow(coordinator=_BrokenCoordinator(), raconter=workflow.raconter)  # reuse: one Qdrant client
+    tests = [   # (workflow, question): one per path
+        (workflow, "Raconte-moi l'histoire du Chellah."),                   # raconter, city from coordinator
+        (workflow, "Tell me about the Hassan Tower."),                      # language from coordinator
+        (workflow, "Quels monuments sont gratuits à Rabat ?"),              # filtrer -> agent_not_built
+        (workflow, "Is it true that feeding the Chellah eels helps women have children?"),  # verifier -> agent_not_built
+        (workflow, "What are the best things to see in Fez?"),             # city fes -> free refusal, in English
+        (workflow, "What's the weather like in London?"),                   # hors_sujet, fixed message
+        (workflow, "¿Cuál es la capital de Australia?"),                    # hors_sujet, in Spanish
+        (broken, "Raconte-moi l'histoire de la Kasbah des Oudayas."),       # coordinator_error -> raconter, default fr
+    ]
+    for i, (wf, question) in enumerate(tests):
+        if i:
+            time.sleep(20)   # stay under Groq's tokens-per-minute limit for the 120b
+        r = wf.run(question)
+        routing = r["routing"].model_dump() if r["routing"] else None
+        print(f"\n=== {question}")
+        print(f"agent={r['agent']}  chosen={r['chosen_agent']}  fallbacks={r['fallbacks']}  "
+              f"answered={r['answered']}  card={r['card_id']}  {r['latency_s']}s")
+        print(f"routing={routing}")
+        if r["errors"]:
+            print(f"errors={r['errors']}")
+        print(r["text"][:300])
+    workflow.raconter.retriever.client.close()
