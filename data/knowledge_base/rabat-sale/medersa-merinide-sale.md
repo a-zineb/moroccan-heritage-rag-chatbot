@@ -7,7 +7,7 @@ profiles: [passionne_histoire, couple]
 latitude: 34.039861
 longitude: -6.827250
 preview: "Une école de savants du XIVe siècle, minuscule et somptueuse, avec vue sur Salé et Rabat depuis son toit."
-leads_to: el-jadida  # à remplacer par l'id de la première fiche d'El Jadida
+leads_to: cite-portugaise-mazagan
 bridge: "Plus au sud sur la côte, une femme qui défiait les Portugais est devenue une légende."
 sources:
   - id: S1

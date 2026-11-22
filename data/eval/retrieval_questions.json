@@ -28,5 +28,8 @@
   {"question": "Combien de temps faut-il pour visiter la médina à pied ?", "lang": "fr", "expected": ["medina-rabat:Infos pratiques:1"]},
   {"question": "Who designed the botanical garden in Rabat?", "lang": "en", "expected": ["jardin-essais-botaniques:Faits:0"]},
   {"question": "Le jardin botanique de Rabat est-il ouvert le lundi ?", "lang": "fr", "expected": ["jardin-essais-botaniques:Infos pratiques:0"]},
-  {"question": "¿Cuánto cuesta la entrada al jardín botánico de Rabat?", "lang": "es", "expected": ["jardin-essais-botaniques:Infos pratiques:1"]}
+  {"question": "¿Cuánto cuesta la entrada al jardín botánico de Rabat?", "lang": "es", "expected": ["jardin-essais-botaniques:Infos pratiques:1"]},
+  {"question": "Où sont partis les habitants portugais quand ils ont quitté El Jadida ?", "lang": "fr", "expected": ["cite-portugaise-mazagan:Faits:6"]},
+  {"question": "Is there a legend about a woman who fought the Portuguese in El Jadida?", "lang": "en", "expected": ["cite-portugaise-mazagan:Légendes:0"]},
+  {"question": "¿Cómo llego a El Jadida desde Casablanca?", "lang": "es", "expected": ["cite-portugaise-mazagan:Infos pratiques:2"]}
 ]
