@@ -7,8 +7,8 @@ profiles: [passionne_histoire, couple, famille]
 latitude: 34.00667
 longitude: -6.82028
 preview: "Une ville romaine, une nécropole royale, des cigognes et un bassin d'anguilles."
-leads_to: kasbah-oudayas
-bridge: "Les anguilles du bassin ne sont pas les seules de Rabat : on en retrouve une, sculptée, sur la grande porte des Oudayas."
+leads_to: medina-rabat
+bridge: "Au nord, derrière les remparts, des réfugiés venus d'Andalousie ont bâti au XVIIe siècle toute une ville, avec ses souks et ses ruelles."
 image: chellah.jpg
 image_credit: "Davide Cesare Veniani, Wikimedia Commons (File:Rabat,_Chellah_ruins_7.jpg)"
 image_license: "CC BY-SA 3.0"
