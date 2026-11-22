@@ -1,3 +1,4 @@
+import hashlib
 import time
 from pathlib import Path
 from typing import TypedDict
@@ -5,8 +6,11 @@ from typing import TypedDict
 import yaml
 from langgraph.graph import END, START, StateGraph
 
+from app.agents.coordinator import PROMPT_PATH as COORDINATOR_PROMPT
 from app.agents.coordinator import CONFIDENCE_THRESHOLD, Coordinator, Routing, choose_agent
+from app.agents.raconter import PROMPT_PATH as RACONTER_PROMPT
 from app.agents.raconter import Raconter
+from app.db.routing_log import RoutingLogger
 from app.llm.client import LLMError
 
 MESSAGES_PATH = Path(__file__).resolve().parents[1] / "prompts" / "messages.yaml"
@@ -28,10 +32,19 @@ class State(TypedDict, total=False):
     card_id: str | None
 
 
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+
 class Workflow:
-    def __init__(self, coordinator: Coordinator | None = None, raconter: Raconter | None = None):
+    def __init__(self, coordinator: Coordinator | None = None, raconter: Raconter | None = None,
+                 logger: RoutingLogger | None = None):
         self.coordinator = coordinator or Coordinator()
         self.raconter = raconter or Raconter()
+        self.logger = logger or RoutingLogger()
+        # read right after the agents loaded their prompts, so they describe what is running
+        self.prompt_shas = {"coordinator_prompt_sha": _sha(COORDINATOR_PROMPT),
+                            "raconter_prompt_sha": _sha(RACONTER_PROMPT)}
         self.messages = yaml.safe_load(MESSAGES_PATH.read_text(encoding="utf-8"))
 
         graph = StateGraph(State)
@@ -89,6 +102,11 @@ class Workflow:
         result = self.graph.invoke({"question": question, "default_language": default_language,
                                     "fallbacks": [], "errors": []})
         result["latency_s"] = round(time.perf_counter() - start, 2)
+        result.update(self.prompt_shas)
+        try:
+            self.logger.log(result)   # a logging failure must never cost the user the answer
+        except Exception as e:
+            print(f"[workflow] WARNING routing log failed: {type(e).__name__}: {e}")
         return result
 
 
@@ -100,7 +118,8 @@ if __name__ == "__main__":
     workflow = Workflow()
     print(workflow.graph.get_graph().draw_mermaid())   # diagram for the report
 
-    broken = Workflow(coordinator=_BrokenCoordinator(), raconter=workflow.raconter)  # reuse: one Qdrant client
+    broken = Workflow(coordinator=_BrokenCoordinator(), raconter=workflow.raconter,
+                      logger=workflow.logger)  # reuse: one Qdrant client, one log
     tests = [   # (workflow, question): one per path
         (workflow, "Raconte-moi l'histoire du Chellah."),                   # raconter, city from coordinator
         (workflow, "Tell me about the Hassan Tower."),                      # language from coordinator
