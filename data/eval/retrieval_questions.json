@@ -31,5 +31,8 @@
   {"question": "¿Cuánto cuesta la entrada al jardín botánico de Rabat?", "lang": "es", "expected": ["jardin-essais-botaniques:Infos pratiques:1"]},
   {"question": "Où sont partis les habitants portugais quand ils ont quitté El Jadida ?", "lang": "fr", "expected": ["cite-portugaise-mazagan:Faits:6"]},
   {"question": "Is there a legend about a woman who fought the Portuguese in El Jadida?", "lang": "en", "expected": ["cite-portugaise-mazagan:Légendes:0"]},
-  {"question": "¿Cómo llego a El Jadida desde Casablanca?", "lang": "es", "expected": ["cite-portugaise-mazagan:Infos pratiques:2"]}
+  {"question": "¿Cómo llego a El Jadida desde Casablanca?", "lang": "es", "expected": ["cite-portugaise-mazagan:Infos pratiques:2"]},
+  {"question": "La citerne portugaise d'El Jadida est-elle ouverte en ce moment ?", "lang": "fr", "expected": ["citerne-portugaise:Infos pratiques:0", "citerne-portugaise:Faits:8"]},
+  {"question": "Which famous film was shot in the El Jadida cistern?", "lang": "en", "expected": ["citerne-portugaise:Faits:6"]},
+  {"question": "À quoi servait la salle de la citerne avant d'être remplie d'eau ?", "lang": "fr", "expected": ["citerne-portugaise:Faits:0"]}
 ]

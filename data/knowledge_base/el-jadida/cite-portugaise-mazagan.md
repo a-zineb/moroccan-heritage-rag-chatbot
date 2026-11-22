@@ -77,4 +77,4 @@ last_verified: 2026-11-22
 - Durée : comptez environ une heure pour faire le tour des remparts ; la fin d'après-midi est conseillée. [S11]
 - Accès : trains directs depuis Casablanca environ toutes les deux heures ; la gare est à environ 5 km, avec des petits taxis sur place. [S13]
 - À voir : depuis les bastions, belle vue sur la ville et l'océan ; la promenade sur les remparts mène au bastion Saint-Sébastien. [S6, S14]
-- À voir aussi : la citerne portugaise, sous la cité. [S4]
+- À voir aussi : la citerne portugaise, sous la cité, fermée pour travaux depuis 2021 (état en novembre 2026). [S4]
