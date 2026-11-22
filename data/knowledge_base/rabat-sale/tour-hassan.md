@@ -7,8 +7,8 @@ profiles: [passionne_histoire, couple, famille]
 latitude: 34.0241611
 longitude: -6.8228250
 preview: "Le minaret qui devait toucher le ciel, et qui s'est arrêté à mi-hauteur."
-leads_to: chellah
-bridge: "Au sud, derrière les remparts, une autre dynastie a choisi des ruines romaines pour y reposer."
+leads_to: mausolee-mohammed-v
+bridge: "Juste en face, sous un toit de tuiles vertes, reposent le roi de l'indépendance et ses deux fils."
 image: tour-hassan.jpg
 image_credit: "Bernard Gagnon, Wikimedia Commons (File:Hassan_Tower.jpg)"
 image_license: "CC BY-SA 3.0"
