@@ -18,5 +18,12 @@
   {"question": "How tall is the Hassan Tower?", "lang": "en", "expected": ["tour-hassan:Faits:3"]},
   {"question": "Qui repose dans le mausolée en face de la tour ?", "lang": "fr", "expected": ["tour-hassan:Faits:7"]},
   {"question": "Why does the tower have ramps instead of stairs?", "lang": "en", "expected": ["tour-hassan:Faits:5", "tour-hassan:Légendes:0"]},
-  {"question": "Comment doit-on s'habiller pour visiter le mausolée ?", "lang": "fr", "expected": ["tour-hassan:Infos pratiques:4"]}
+  {"question": "Comment doit-on s'habiller pour visiter le mausolée ?", "lang": "fr", "expected": ["tour-hassan:Infos pratiques:4"]},
+  {"question": "Quel sultan a fait bâtir l'école coranique de Salé ?", "lang": "fr", "expected": ["medersa-merinide-sale:Faits:0"]},
+  {"question": "Can you climb onto the roof of the Salé madrasa?", "lang": "en", "expected": ["medersa-merinide-sale:Infos pratiques:3"]},
+  {"question": "¿Dónde dormían los estudiantes en la medersa de Salé?", "lang": "es", "expected": ["medersa-merinide-sale:Faits:6"]},
+  {"question": "Qui a construit la vieille ville de Rabat ?", "lang": "fr", "expected": ["medina-rabat:Faits:0", "medina-rabat:Faits:1"]},
+  {"question": "Why is it called Rue des Consuls?", "lang": "en", "expected": ["medina-rabat:Faits:6"]},
+  {"question": "Where can I watch a carpet auction in Rabat?", "lang": "en", "expected": ["medina-rabat:Infos pratiques:4"]},
+  {"question": "Combien de temps faut-il pour visiter la médina à pied ?", "lang": "fr", "expected": ["medina-rabat:Infos pratiques:1"]}
 ]
