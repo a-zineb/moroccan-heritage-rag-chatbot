@@ -54,8 +54,10 @@ system: |
   - spiritualite: mosques, mausoleums, saints, religious places
   - culture_festivals: music, festivals, traditions, museums
 
-  language: the language of the QUESTION: fr, en, es or ar. For any other
-  language, use en.
+  language: the language of the QUESTION: fr, en, es or ar. Moroccan Darija
+  written in Latin letters (often with digits such as 3, 7 or 9 for some
+  sounds) -> fr. Darija or Arabic written in Arabic script -> ar. For any
+  other language, use en.
 
   confidence: from 0 to 1, how sure you are of the phase. Give a value below
   0.6 when the question is too short or too ambiguous to tell the intent.

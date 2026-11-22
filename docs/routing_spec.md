@@ -118,6 +118,17 @@ Si la confiance du coordinateur est inférieure à **0,6**, la question va à **
 Raison : c'est l'agent le moins risqué. Il répond à partir de la base de connaissances
 et reste utile même si la phase était mal détectée.
 
+## Langue
+
+Le coordinateur détecte la langue de la question : `fr`, `en`, `es` ou `ar`.
+
+- Darija écrit en lettres latines (souvent avec des chiffres comme 3, 7 ou 9 pour certains sons) → **fr**.
+- Darija ou arabe écrit en lettres arabes → **ar**.
+- Toute autre langue → **en**.
+
+Raison : la langue détectée est celle de la réponse. Un lecteur de darija en lettres latines lit
+en général le français plus facilement que l'arabe standard.
+
 ## Sortie attendue du coordinateur
 
 Le coordinateur renvoie toujours un objet de cette forme (validé par Pydantic) :
