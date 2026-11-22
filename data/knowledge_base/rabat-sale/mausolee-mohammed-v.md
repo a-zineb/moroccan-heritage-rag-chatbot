@@ -4,11 +4,11 @@ name: Mausolée Mohammed V
 city: rabat-sale
 activities: [histoire_monuments, spiritualite]
 profiles: [passionne_histoire, couple, famille]
-latitude: 34.0226139
-longitude: -6.8219472
+latitude: 34.0092
+longitude: -6.8483
 preview: "Le tombeau de marbre blanc et de tuiles vertes où reposent le roi de l'indépendance et ses deux fils, gardé par la garde royale."
-leads_to: chellah
-bridge: "Au sud, derrière une porte mérinide, des ruines romaines et des cigognes veillent sur une nécropole royale bien plus ancienne."
+leads_to: jardin-essais-botaniques
+bridge: "Plus au sud, un paysagiste français a planté en 1914 un jardin-laboratoire où poussent des centaines d'espèces venues du monde entier."
 sources:
   - id: S1
     title: "Mausoleum of Mohammed V — Wikipedia"
