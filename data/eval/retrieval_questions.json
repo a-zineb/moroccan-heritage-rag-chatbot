@@ -34,5 +34,8 @@
   {"question": "¿Cómo llego a El Jadida desde Casablanca?", "lang": "es", "expected": ["cite-portugaise-mazagan:Infos pratiques:2"]},
   {"question": "La citerne portugaise d'El Jadida est-elle ouverte en ce moment ?", "lang": "fr", "expected": ["citerne-portugaise:Infos pratiques:0", "citerne-portugaise:Faits:8"]},
   {"question": "Which famous film was shot in the El Jadida cistern?", "lang": "en", "expected": ["citerne-portugaise:Faits:6"]},
-  {"question": "À quoi servait la salle de la citerne avant d'être remplie d'eau ?", "lang": "fr", "expected": ["citerne-portugaise:Faits:0"]}
+  {"question": "À quoi servait la salle de la citerne avant d'être remplie d'eau ?", "lang": "fr", "expected": ["citerne-portugaise:Faits:0"]},
+  {"question": "Peut-on assister à la messe dans l'église de la cité portugaise ?", "lang": "fr", "expected": ["eglise-assomption:Infos pratiques:3", "eglise-assomption:Faits:6"]},
+  {"question": "How big is the Portuguese church in El Jadida?", "lang": "en", "expected": ["eglise-assomption:Faits:2"]},
+  {"question": "¿Qué se construyó frente a la iglesia de la Asunción?", "lang": "es", "expected": ["eglise-assomption:Faits:5"]}
 ]
