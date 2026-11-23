@@ -52,5 +52,8 @@
   {"question": "¿De dónde viene el nombre de Oualidia?", "lang": "es", "expected": ["oualidia:Faits:1"]},
   {"question": "Can non-Muslims go inside the Koutoubia?", "lang": "en", "expected": ["koutoubia:Infos pratiques:0"]},
   {"question": "Pourquoi la Koutoubia s'appelle-t-elle ainsi ?", "lang": "fr", "expected": ["koutoubia:Faits:1"]},
-  {"question": "¿Qué leyenda hay sobre las bolas doradas de la Koutoubia?", "lang": "es", "expected": ["koutoubia:Légendes:0"]}
+  {"question": "¿Qué leyenda hay sobre las bolas doradas de la Koutoubia?", "lang": "es", "expected": ["koutoubia:Légendes:0"]},
+  {"question": "Pourquoi la place Jemaa el-Fna est-elle classée par l'UNESCO ?", "lang": "fr", "expected": ["jemaa-el-fna:Faits:5"]},
+  {"question": "Do I have to pay to take photos of the snake charmers?", "lang": "en", "expected": ["jemaa-el-fna:Infos pratiques:1"]},
+  {"question": "¿Qué significa el nombre Jemaa el-Fna?", "lang": "es", "expected": ["jemaa-el-fna:Légendes:0", "jemaa-el-fna:Faits:2"]}
 ]
