@@ -37,5 +37,8 @@
   {"question": "À quoi servait la salle de la citerne avant d'être remplie d'eau ?", "lang": "fr", "expected": ["citerne-portugaise:Faits:0"]},
   {"question": "Peut-on assister à la messe dans l'église de la cité portugaise ?", "lang": "fr", "expected": ["eglise-assomption:Infos pratiques:3", "eglise-assomption:Faits:6"]},
   {"question": "How big is the Portuguese church in El Jadida?", "lang": "en", "expected": ["eglise-assomption:Faits:2"]},
-  {"question": "¿Qué se construyó frente a la iglesia de la Asunción?", "lang": "es", "expected": ["eglise-assomption:Faits:5"]}
+  {"question": "¿Qué se construyó frente a la iglesia de la Asunción?", "lang": "es", "expected": ["eglise-assomption:Faits:5"]},
+  {"question": "Who was the Moroccan slave from Azemmour who explored America?", "lang": "en", "expected": ["azemmour:Faits:9"]},
+  {"question": "Quelle est la légende de Lalla Aïcha Bahria ?", "lang": "fr", "expected": ["azemmour:Légendes:0"]},
+  {"question": "Peut-on se baigner sans danger près d'Azemmour ?", "lang": "fr", "expected": ["azemmour:Infos pratiques:4"]}
 ]
