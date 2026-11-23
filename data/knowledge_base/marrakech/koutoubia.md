@@ -7,8 +7,8 @@ profiles: [passionne_histoire, couple, famille]
 latitude: 31.624124
 longitude: -7.993541
 preview: "La plus grande mosquée de Marrakech et son minaret almohade de 77 mètres, repère de toute la ville, avec ses jardins ouverts à tous."
-leads_to: koutoubia
-bridge: "Plus au sud-est, à l'intérieur des terres, un minaret almohade de 77 mètres veille sur la ville rouge."
+leads_to: jemaa-el-fna
+bridge: "À quelques minutes à pied, une grande place s'anime chaque soir de conteurs, de musiciens et de stands fumants."
 sources:
   - id: S1
     title: "Kutubiyya Mosque — Wikipedia"
