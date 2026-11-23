@@ -24,10 +24,13 @@ class Retriever:
         self.bm25 = SparseTextEmbedding(SPARSE_MODEL, cache_dir=str(CACHE_DIR))
         self.client = client or get_client()
 
-    def search(self, question: str, k: int = 5, city: str | None = None) -> list[Hit]:
+    def search(self, question: str, k: int = 5, city: str | None = None,
+               bm25_weight: float = 1.0) -> list[Hit]:
+        """bm25_weight: 1.0 = plain RRF (default), 0 = dense only,
+        other values = weighted RRF with weights [dense 1.0, bm25 bm25_weight]."""
+        if bm25_weight < 0:
+            raise ValueError(f"bm25_weight must be >= 0, got {bm25_weight}")
         dense = self.embedder.embed_query(question)
-        s = next(iter(self.bm25.query_embed(question)))
-        sparse = models.SparseVector(indices=s.indices.tolist(), values=s.values.tolist())
 
         city_filter = None
         if city:
@@ -35,16 +38,28 @@ class Retriever:
                 must=[models.FieldCondition(key="city", match=models.MatchValue(value=city))]
             )
 
-        result = self.client.query_points(
-            COLLECTION,
-            prefetch=[
-                models.Prefetch(query=dense, using="dense", limit=20, filter=city_filter),
-                models.Prefetch(query=sparse, using="bm25", limit=20, filter=city_filter),
-            ],
-            query=models.FusionQuery(fusion=models.Fusion.RRF),
-            limit=k,
-            with_payload=True,
-        )
+        if bm25_weight == 0:   # dense only: same ranking as the dense prefetch, cut at k
+            result = self.client.query_points(
+                COLLECTION, query=dense, using="dense", query_filter=city_filter,
+                limit=k, with_payload=True,
+            )
+        else:
+            s = next(iter(self.bm25.query_embed(question)))
+            sparse = models.SparseVector(indices=s.indices.tolist(), values=s.values.tolist())
+            if bm25_weight == 1.0:
+                fusion = models.FusionQuery(fusion=models.Fusion.RRF)       # unchanged
+            else:
+                fusion = models.RrfQuery(rrf=models.Rrf(weights=[1.0, bm25_weight]))
+            result = self.client.query_points(
+                COLLECTION,
+                prefetch=[
+                    models.Prefetch(query=dense, using="dense", limit=20, filter=city_filter),
+                    models.Prefetch(query=sparse, using="bm25", limit=20, filter=city_filter),
+                ],
+                query=fusion,
+                limit=k,
+                with_payload=True,
+            )
         return [
             Hit(
                 chunk_id=p.payload["id"],

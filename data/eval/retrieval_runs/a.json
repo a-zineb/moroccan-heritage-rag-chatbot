@@ -1,0 +1,774 @@
+{
+  "name": "a",
+  "variant": "a",
+  "non_fr_bm25_weight": 1.0,
+  "questions_sha": "18f8ba281a",
+  "k": 5,
+  "rows": [
+    {
+      "n": 1,
+      "question": "Qui a été la première personne enterrée à Chellah ?",
+      "lang": "fr",
+      "rank": 2,
+      "main_card": "chellah",
+      "main_ok": true,
+      "top5": [
+        "chellah:Faits:3",
+        "chellah:Faits:1",
+        "medersa-merinide-sale:Faits:9",
+        "chellah:Légendes:0",
+        "chellah:Infos pratiques:4"
+      ]
+    },
+    {
+      "n": 2,
+      "question": "How much does it cost to visit the Chellah?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "chellah",
+      "main_ok": true,
+      "top5": [
+        "chellah:Infos pratiques:1",
+        "chellah:Faits:7",
+        "chellah:Infos pratiques:2",
+        "chellah:Légendes:1",
+        "citerne-portugaise:Infos pratiques:1"
+      ]
+    },
+    {
+      "n": 3,
+      "question": "Pourquoi la Tour Hassan n'a jamais été terminée ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "tour-hassan",
+      "main_ok": true,
+      "top5": [
+        "tour-hassan:Faits:2",
+        "tour-hassan:Infos pratiques:4",
+        "tour-hassan:Faits:0",
+        "tour-hassan:Infos pratiques:2",
+        "eglise-assomption:Faits:6"
+      ]
+    },
+    {
+      "n": 4,
+      "question": "Who lived in the Kasbah in the 17th century?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "kasbah-oudayas",
+      "main_ok": true,
+      "top5": [
+        "kasbah-oudayas:Faits:3",
+        "kasbah-oudayas:Infos pratiques:1",
+        "kasbah-oudayas:Faits:0",
+        "kasbah-oudayas:Faits:5",
+        "kasbah-oudayas:Faits:4"
+      ]
+    },
+    {
+      "n": 5,
+      "question": "Is the Hassan Tower free to visit?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "tour-hassan",
+      "main_ok": true,
+      "top5": [
+        "tour-hassan:Infos pratiques:1",
+        "tour-hassan:Infos pratiques:2",
+        "citerne-portugaise:Infos pratiques:1",
+        "chellah:Infos pratiques:1",
+        "tour-hassan:Infos pratiques:4"
+      ]
+    },
+    {
+      "n": 6,
+      "question": "Pourquoi le site de Chellah est-il en ruines aujourd'hui ?",
+      "lang": "fr",
+      "rank": 2,
+      "main_card": "chellah",
+      "main_ok": true,
+      "top5": [
+        "chellah:Légendes:1",
+        "chellah:Faits:4",
+        "chellah:Faits:7",
+        "chellah:Faits:0",
+        "chellah:Faits:1"
+      ]
+    },
+    {
+      "n": 7,
+      "question": "Can I see birds nesting at Chellah?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "chellah",
+      "main_ok": true,
+      "top5": [
+        "chellah:Faits:6",
+        "chellah:Faits:3",
+        "chellah:Légendes:0",
+        "chellah:Faits:7",
+        "chellah:Faits:5"
+      ]
+    },
+    {
+      "n": 8,
+      "question": "Pourquoi des femmes apportent-elles des œufs aux poissons du bassin ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "chellah",
+      "main_ok": true,
+      "top5": [
+        "chellah:Légendes:0",
+        "chellah:Faits:5",
+        "oualidia:Faits:6",
+        "cite-portugaise-mazagan:Légendes:0",
+        "azemmour:Légendes:0"
+      ]
+    },
+    {
+      "n": 9,
+      "question": "Is there a place to make a wish in Rabat's old ruins?",
+      "lang": "en",
+      "rank": 2,
+      "main_card": "chellah",
+      "main_ok": true,
+      "top5": [
+        "chellah:Faits:1",
+        "chellah:Légendes:1",
+        "tour-hassan:Légendes:0",
+        "cite-portugaise-mazagan:Faits:8",
+        "medina-rabat:Infos pratiques:4"
+      ]
+    },
+    {
+      "n": 10,
+      "question": "À quelle heure ferme Chellah le soir ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "chellah",
+      "main_ok": true,
+      "top5": [
+        "chellah:Infos pratiques:0",
+        "medina-rabat:Infos pratiques:1",
+        "tour-hassan:Infos pratiques:0",
+        "chellah:Infos pratiques:2",
+        "chellah:Infos pratiques:3"
+      ]
+    },
+    {
+      "n": 11,
+      "question": "Comment s'appelle la grande porte de la kasbah ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "kasbah-oudayas",
+      "main_ok": true,
+      "top5": [
+        "kasbah-oudayas:Faits:1",
+        "chellah:Faits:2",
+        "kasbah-oudayas:Faits:2",
+        "azemmour:Infos pratiques:1",
+        "kasbah-oudayas:Infos pratiques:0"
+      ]
+    },
+    {
+      "n": 12,
+      "question": "Where does the name Oudayas come from?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "kasbah-oudayas",
+      "main_ok": true,
+      "top5": [
+        "kasbah-oudayas:Faits:5",
+        "kasbah-oudayas:Faits:1",
+        "kasbah-oudayas:Infos pratiques:3",
+        "kasbah-oudayas:Faits:3",
+        "kasbah-oudayas:Infos pratiques:4"
+      ]
+    },
+    {
+      "n": 13,
+      "question": "Le jardin andalou est-il vraiment ancien ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "jardin-essais-botaniques",
+      "main_ok": false,
+      "top5": [
+        "kasbah-oudayas:Faits:6",
+        "jardin-essais-botaniques:Faits:6",
+        "jardin-essais-botaniques:Faits:5",
+        "kasbah-oudayas:Infos pratiques:0",
+        "jardin-essais-botaniques:Faits:3"
+      ]
+    },
+    {
+      "n": 14,
+      "question": "Is the jewelry museum open on Tuesdays?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "kasbah-oudayas",
+      "main_ok": true,
+      "top5": [
+        "kasbah-oudayas:Infos pratiques:0",
+        "jardin-essais-botaniques:Infos pratiques:0",
+        "kasbah-oudayas:Faits:4",
+        "eglise-assomption:Infos pratiques:0",
+        "medina-rabat:Infos pratiques:4"
+      ]
+    },
+    {
+      "n": 15,
+      "question": "Faut-il payer pour entrer dans la kasbah ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "kasbah-oudayas",
+      "main_ok": true,
+      "top5": [
+        "kasbah-oudayas:Infos pratiques:1",
+        "oualidia:Infos pratiques:3",
+        "kasbah-oudayas:Infos pratiques:2",
+        "tour-hassan:Infos pratiques:4",
+        "azemmour:Infos pratiques:6"
+      ]
+    },
+    {
+      "n": 16,
+      "question": "¿Dónde puedo ver casas pintadas de azul y blanco en Rabat?",
+      "lang": "es",
+      "rank": 1,
+      "main_card": "medina-rabat",
+      "main_ok": false,
+      "top5": [
+        "kasbah-oudayas:Faits:8",
+        "azemmour:Faits:9",
+        "medina-rabat:Infos pratiques:3",
+        "medina-rabat:Faits:6",
+        "medina-rabat:Infos pratiques:0"
+      ]
+    },
+    {
+      "n": 17,
+      "question": "How tall is the Hassan Tower?",
+      "lang": "en",
+      "rank": 2,
+      "main_card": "tour-hassan",
+      "main_ok": true,
+      "top5": [
+        "tour-hassan:Infos pratiques:2",
+        "tour-hassan:Faits:3",
+        "tour-hassan:Faits:7",
+        "tour-hassan:Infos pratiques:1",
+        "tour-hassan:Faits:0"
+      ]
+    },
+    {
+      "n": 18,
+      "question": "Qui repose dans le mausolée en face de la tour ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "mausolee-mohammed-v",
+      "main_ok": true,
+      "top5": [
+        "tour-hassan:Faits:7",
+        "mausolee-mohammed-v:Faits:5",
+        "mausolee-mohammed-v:Infos pratiques:6",
+        "mausolee-mohammed-v:Faits:8",
+        "mausolee-mohammed-v:Faits:0"
+      ]
+    },
+    {
+      "n": 19,
+      "question": "Why does the tower have ramps instead of stairs?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "tour-hassan",
+      "main_ok": true,
+      "top5": [
+        "tour-hassan:Faits:5",
+        "tour-hassan:Légendes:0",
+        "tour-hassan:Infos pratiques:1",
+        "tour-hassan:Infos pratiques:2",
+        "medersa-merinide-sale:Infos pratiques:3"
+      ]
+    },
+    {
+      "n": 20,
+      "question": "Comment doit-on s'habiller pour visiter le mausolée ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "mausolee-mohammed-v",
+      "main_ok": true,
+      "top5": [
+        "mausolee-mohammed-v:Infos pratiques:3",
+        "tour-hassan:Infos pratiques:4",
+        "chellah:Infos pratiques:1",
+        "mausolee-mohammed-v:Infos pratiques:4",
+        "mausolee-mohammed-v:Infos pratiques:5"
+      ]
+    },
+    {
+      "n": 21,
+      "question": "Quel sultan a fait bâtir l'école coranique de Salé ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "medersa-merinide-sale",
+      "main_ok": true,
+      "top5": [
+        "medersa-merinide-sale:Faits:0",
+        "medersa-merinide-sale:Faits:9",
+        "chellah:Faits:2",
+        "kasbah-oudayas:Faits:0",
+        "mausolee-mohammed-v:Faits:7"
+      ]
+    },
+    {
+      "n": 22,
+      "question": "Can you climb onto the roof of the Salé madrasa?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "medersa-merinide-sale",
+      "main_ok": true,
+      "top5": [
+        "medersa-merinide-sale:Infos pratiques:3",
+        "medersa-merinide-sale:Faits:8",
+        "medersa-merinide-sale:Infos pratiques:2",
+        "medersa-merinide-sale:Faits:1",
+        "tour-hassan:Légendes:0"
+      ]
+    },
+    {
+      "n": 23,
+      "question": "¿Dónde dormían los estudiantes en la medersa de Salé?",
+      "lang": "es",
+      "rank": 1,
+      "main_card": "medersa-merinide-sale",
+      "main_ok": true,
+      "top5": [
+        "medersa-merinide-sale:Faits:6",
+        "medersa-merinide-sale:Infos pratiques:5",
+        "medersa-merinide-sale:Faits:2",
+        "kasbah-oudayas:Faits:3",
+        "medersa-merinide-sale:Faits:1"
+      ]
+    },
+    {
+      "n": 24,
+      "question": "Qui a construit la vieille ville de Rabat ?",
+      "lang": "fr",
+      "rank": 2,
+      "main_card": "medina-rabat",
+      "main_ok": true,
+      "top5": [
+        "medina-rabat:Faits:10",
+        "medina-rabat:Faits:1",
+        "cite-portugaise-mazagan:Faits:0",
+        "medina-rabat:Faits:2",
+        "medina-rabat:Faits:6"
+      ]
+    },
+    {
+      "n": 25,
+      "question": "Why is it called Rue des Consuls?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "medina-rabat",
+      "main_ok": true,
+      "top5": [
+        "medina-rabat:Faits:6",
+        "medina-rabat:Infos pratiques:1",
+        "medina-rabat:Infos pratiques:3",
+        "medina-rabat:Infos pratiques:4",
+        "eglise-assomption:Faits:8"
+      ]
+    },
+    {
+      "n": 26,
+      "question": "Where can I watch a carpet auction in Rabat?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "medina-rabat",
+      "main_ok": true,
+      "top5": [
+        "medina-rabat:Infos pratiques:4",
+        "medina-rabat:Faits:11",
+        "medina-rabat:Infos pratiques:3",
+        "medina-rabat:Infos pratiques:5",
+        "medina-rabat:Faits:5"
+      ]
+    },
+    {
+      "n": 27,
+      "question": "Combien de temps faut-il pour visiter la médina à pied ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "azemmour",
+      "main_ok": false,
+      "top5": [
+        "medina-rabat:Infos pratiques:1",
+        "oualidia:Infos pratiques:3",
+        "tour-hassan:Infos pratiques:2",
+        "azemmour:Infos pratiques:0",
+        "azemmour:Infos pratiques:4"
+      ]
+    },
+    {
+      "n": 28,
+      "question": "Who designed the botanical garden in Rabat?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "jardin-essais-botaniques",
+      "main_ok": true,
+      "top5": [
+        "jardin-essais-botaniques:Faits:0",
+        "medina-rabat:Faits:11",
+        "jardin-essais-botaniques:Faits:6",
+        "medina-rabat:Infos pratiques:5",
+        "jardin-essais-botaniques:Faits:9"
+      ]
+    },
+    {
+      "n": 29,
+      "question": "Le jardin botanique de Rabat est-il ouvert le lundi ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "jardin-essais-botaniques",
+      "main_ok": true,
+      "top5": [
+        "jardin-essais-botaniques:Infos pratiques:0",
+        "jardin-essais-botaniques:Faits:0",
+        "jardin-essais-botaniques:Faits:9",
+        "jardin-essais-botaniques:Faits:6",
+        "jardin-essais-botaniques:Faits:7"
+      ]
+    },
+    {
+      "n": 30,
+      "question": "¿Cuánto cuesta la entrada al jardín botánico de Rabat?",
+      "lang": "es",
+      "rank": 1,
+      "main_card": "jardin-essais-botaniques",
+      "main_ok": true,
+      "top5": [
+        "jardin-essais-botaniques:Infos pratiques:1",
+        "kasbah-oudayas:Faits:1",
+        "jardin-essais-botaniques:Faits:7",
+        "medina-rabat:Faits:1",
+        "chellah:Infos pratiques:1"
+      ]
+    },
+    {
+      "n": 31,
+      "question": "Où sont partis les habitants portugais quand ils ont quitté El Jadida ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "azemmour",
+      "main_ok": false,
+      "top5": [
+        "cite-portugaise-mazagan:Faits:6",
+        "azemmour:Faits:4",
+        "azemmour:Faits:5",
+        "cite-portugaise-mazagan:Légendes:0",
+        "azemmour:Faits:3"
+      ]
+    },
+    {
+      "n": 32,
+      "question": "Is there a legend about a woman who fought the Portuguese in El Jadida?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "oualidia",
+      "main_ok": false,
+      "top5": [
+        "cite-portugaise-mazagan:Légendes:0",
+        "oualidia:Faits:0",
+        "azemmour:Légendes:0",
+        "oualidia:Infos pratiques:0",
+        "azemmour:Faits:5"
+      ]
+    },
+    {
+      "n": 33,
+      "question": "¿Cómo llego a El Jadida desde Casablanca?",
+      "lang": "es",
+      "rank": 2,
+      "main_card": "cite-portugaise-mazagan",
+      "main_ok": true,
+      "top5": [
+        "oualidia:Infos pratiques:0",
+        "cite-portugaise-mazagan:Infos pratiques:2",
+        "cite-portugaise-mazagan:Faits:11",
+        "azemmour:Faits:1",
+        "sidi-bouzid:Infos pratiques:0"
+      ]
+    },
+    {
+      "n": 34,
+      "question": "La citerne portugaise d'El Jadida est-elle ouverte en ce moment ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "citerne-portugaise",
+      "main_ok": true,
+      "top5": [
+        "citerne-portugaise:Faits:8",
+        "citerne-portugaise:Infos pratiques:0",
+        "cite-portugaise-mazagan:Légendes:0",
+        "citerne-portugaise:Infos pratiques:4",
+        "citerne-portugaise:Infos pratiques:1"
+      ]
+    },
+    {
+      "n": 35,
+      "question": "Which famous film was shot in the El Jadida cistern?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "oualidia",
+      "main_ok": false,
+      "top5": [
+        "citerne-portugaise:Faits:6",
+        "azemmour:Faits:5",
+        "oualidia:Faits:0",
+        "oualidia:Infos pratiques:0",
+        "sidi-bouzid:Faits:2"
+      ]
+    },
+    {
+      "n": 36,
+      "question": "À quoi servait la salle de la citerne avant d'être remplie d'eau ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "citerne-portugaise",
+      "main_ok": true,
+      "top5": [
+        "citerne-portugaise:Faits:0",
+        "citerne-portugaise:Faits:4",
+        "citerne-portugaise:Infos pratiques:1",
+        "chellah:Faits:5",
+        "azemmour:Faits:9"
+      ]
+    },
+    {
+      "n": 37,
+      "question": "Peut-on assister à la messe dans l'église de la cité portugaise ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "eglise-assomption",
+      "main_ok": true,
+      "top5": [
+        "eglise-assomption:Infos pratiques:3",
+        "eglise-assomption:Infos pratiques:2",
+        "citerne-portugaise:Faits:7",
+        "eglise-assomption:Infos pratiques:4",
+        "citerne-portugaise:Infos pratiques:4"
+      ]
+    },
+    {
+      "n": 38,
+      "question": "How big is the Portuguese church in El Jadida?",
+      "lang": "en",
+      "rank": 5,
+      "main_card": "oualidia",
+      "main_ok": false,
+      "top5": [
+        "oualidia:Faits:0",
+        "citerne-portugaise:Faits:2",
+        "citerne-portugaise:Faits:7",
+        "oualidia:Infos pratiques:0",
+        "eglise-assomption:Faits:2"
+      ]
+    },
+    {
+      "n": 39,
+      "question": "¿Qué se construyó frente a la iglesia de la Asunción?",
+      "lang": "es",
+      "rank": 2,
+      "main_card": "eglise-assomption",
+      "main_ok": true,
+      "top5": [
+        "eglise-assomption:Faits:8",
+        "eglise-assomption:Faits:5",
+        "medina-rabat:Faits:8",
+        "eglise-assomption:Faits:0",
+        "moulay-abdallah:Faits:0"
+      ]
+    },
+    {
+      "n": 40,
+      "question": "Who was the Moroccan slave from Azemmour who explored America?",
+      "lang": "en",
+      "rank": 2,
+      "main_card": "azemmour",
+      "main_ok": true,
+      "top5": [
+        "azemmour:Faits:0",
+        "azemmour:Faits:9",
+        "azemmour:Faits:6",
+        "azemmour:Faits:10",
+        "azemmour:Faits:2"
+      ]
+    },
+    {
+      "n": 41,
+      "question": "Quelle est la légende de Lalla Aïcha Bahria ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "chellah",
+      "main_ok": false,
+      "top5": [
+        "azemmour:Légendes:0",
+        "cite-portugaise-mazagan:Légendes:0",
+        "chellah:Légendes:0",
+        "tour-hassan:Légendes:0",
+        "chellah:Légendes:1"
+      ]
+    },
+    {
+      "n": 42,
+      "question": "Peut-on se baigner sans danger près d'Azemmour ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "azemmour",
+      "main_ok": true,
+      "top5": [
+        "azemmour:Infos pratiques:4",
+        "eglise-assomption:Infos pratiques:0",
+        "azemmour:Infos pratiques:2",
+        "azemmour:Infos pratiques:3",
+        "sidi-bouzid:Infos pratiques:1"
+      ]
+    },
+    {
+      "n": 43,
+      "question": "Is Sidi Bouzid beach good for surfing?",
+      "lang": "en",
+      "rank": 1,
+      "main_card": "sidi-bouzid",
+      "main_ok": true,
+      "top5": [
+        "sidi-bouzid:Faits:3",
+        "sidi-bouzid:Faits:0",
+        "sidi-bouzid:Faits:4",
+        "sidi-bouzid:Infos pratiques:4",
+        "sidi-bouzid:Faits:5"
+      ]
+    },
+    {
+      "n": 44,
+      "question": "Où voir un beau coucher de soleil près d'El Jadida ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "sidi-bouzid",
+      "main_ok": true,
+      "top5": [
+        "sidi-bouzid:Faits:4",
+        "sidi-bouzid:Infos pratiques:2",
+        "citerne-portugaise:Infos pratiques:3",
+        "azemmour:Infos pratiques:0",
+        "moulay-abdallah:Faits:2"
+      ]
+    },
+    {
+      "n": 45,
+      "question": "¿Es peligroso bañarse en Sidi Bouzid?",
+      "lang": "es",
+      "rank": 3,
+      "main_card": "sidi-bouzid",
+      "main_ok": true,
+      "top5": [
+        "sidi-bouzid:Infos pratiques:0",
+        "sidi-bouzid:Faits:5",
+        "sidi-bouzid:Infos pratiques:1",
+        "sidi-bouzid:Faits:0",
+        "sidi-bouzid:Infos pratiques:4"
+      ]
+    },
+    {
+      "n": 46,
+      "question": "Quand a lieu le moussem de Moulay Abdallah ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "moulay-abdallah",
+      "main_ok": true,
+      "top5": [
+        "moulay-abdallah:Infos pratiques:0",
+        "moulay-abdallah:Faits:7",
+        "moulay-abdallah:Infos pratiques:3",
+        "moulay-abdallah:Infos pratiques:1",
+        "moulay-abdallah:Faits:11"
+      ]
+    },
+    {
+      "n": 47,
+      "question": "How many horse riders take part in the Moulay Abdallah moussem?",
+      "lang": "en",
+      "rank": 2,
+      "main_card": "moulay-abdallah",
+      "main_ok": true,
+      "top5": [
+        "moulay-abdallah:Infos pratiques:3",
+        "moulay-abdallah:Faits:8",
+        "moulay-abdallah:Faits:7",
+        "moulay-abdallah:Infos pratiques:0",
+        "moulay-abdallah:Faits:11"
+      ]
+    },
+    {
+      "n": 48,
+      "question": "Qu'était le ribat de Tit ?",
+      "lang": "fr",
+      "rank": 2,
+      "main_card": "moulay-abdallah",
+      "main_ok": true,
+      "top5": [
+        "moulay-abdallah:Faits:4",
+        "moulay-abdallah:Faits:1",
+        "moulay-abdallah:Faits:2",
+        "moulay-abdallah:Faits:3",
+        "moulay-abdallah:Faits:5"
+      ]
+    },
+    {
+      "n": 49,
+      "question": "Depuis quand élève-t-on des huîtres à Oualidia ?",
+      "lang": "fr",
+      "rank": 1,
+      "main_card": "oualidia",
+      "main_ok": true,
+      "top5": [
+        "oualidia:Faits:7",
+        "oualidia:Faits:9",
+        "oualidia:Infos pratiques:1",
+        "oualidia:Faits:8",
+        "oualidia:Faits:6"
+      ]
+    },
+    {
+      "n": 50,
+      "question": "Where can I see flamingos on the coast south of El Jadida?",
+      "lang": "en",
+      "rank": 2,
+      "main_card": "oualidia",
+      "main_ok": true,
+      "top5": [
+        "oualidia:Faits:0",
+        "oualidia:Faits:6",
+        "sidi-bouzid:Faits:2",
+        "oualidia:Infos pratiques:0",
+        "sidi-bouzid:Faits:0"
+      ]
+    },
+    {
+      "n": 51,
+      "question": "¿De dónde viene el nombre de Oualidia?",
+      "lang": "es",
+      "rank": 4,
+      "main_card": "oualidia",
+      "main_ok": true,
+      "top5": [
+        "oualidia:Faits:0",
+        "oualidia:Faits:9",
+        "oualidia:Infos pratiques:0",
+        "oualidia:Faits:1",
+        "oualidia:Faits:5"
+      ]
+    }
+  ]
+}
