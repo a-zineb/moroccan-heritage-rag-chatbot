@@ -1,0 +1,4 @@
+# Prompt files are hashed (prompt SHAs in eval runs and logs): keep their bytes identical on every OS.
+backend/app/prompts/*.yaml text eol=lf
+# Eval question files are hashed too (questions_sha in routing runs).
+data/eval/*_questions.json text eol=lf
