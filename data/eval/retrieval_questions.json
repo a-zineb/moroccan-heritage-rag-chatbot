@@ -46,5 +46,8 @@
   {"question": "¿Es peligroso bañarse en Sidi Bouzid?", "lang": "es", "expected": ["sidi-bouzid:Infos pratiques:1"]},
   {"question": "Quand a lieu le moussem de Moulay Abdallah ?", "lang": "fr", "expected": ["moulay-abdallah:Infos pratiques:0", "moulay-abdallah:Faits:7"]},
   {"question": "How many horse riders take part in the Moulay Abdallah moussem?", "lang": "en", "expected": ["moulay-abdallah:Faits:8"]},
-  {"question": "Qu'était le ribat de Tit ?", "lang": "fr", "expected": ["moulay-abdallah:Faits:1", "moulay-abdallah:Faits:2"]}
+  {"question": "Qu'était le ribat de Tit ?", "lang": "fr", "expected": ["moulay-abdallah:Faits:1", "moulay-abdallah:Faits:2"]},
+  {"question": "Depuis quand élève-t-on des huîtres à Oualidia ?", "lang": "fr", "expected": ["oualidia:Faits:7"]},
+  {"question": "Where can I see flamingos on the coast south of El Jadida?", "lang": "en", "expected": ["oualidia:Faits:6"]},
+  {"question": "¿De dónde viene el nombre de Oualidia?", "lang": "es", "expected": ["oualidia:Faits:1"]}
 ]
