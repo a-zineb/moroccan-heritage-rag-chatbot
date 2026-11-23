@@ -1,0 +1,909 @@
+{
+  "name": "r3_a",
+  "date": "2026-11-23",
+  "model": "openai/gpt-oss-20b",
+  "prompt_sha": "9c365cf344",
+  "questions_sha": "689009ff65",
+  "results": {
+    "q001": {
+      "phase": "raconter",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 1.01
+    },
+    "q002": {
+      "phase": "raconter",
+      "city": "tangier",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.68
+    },
+    "q003": {
+      "phase": "raconter",
+      "city": "chefchaouen",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.73
+    },
+    "q004": {
+      "phase": "raconter",
+      "city": "fes",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.66
+    },
+    "q005": {
+      "phase": "raconter",
+      "city": "el-jadida",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.86
+    },
+    "q006": {
+      "phase": "raconter",
+      "city": "marrakech",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.71
+    },
+    "q007": {
+      "phase": "raconter",
+      "city": "tangier",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.85
+    },
+    "q008": {
+      "phase": "raconter",
+      "city": "rabat-sale",
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.84
+    },
+    "q009": {
+      "phase": "raconter",
+      "city": "rabat-sale",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 1.05
+    },
+    "q010": {
+      "phase": "raconter",
+      "city": "chefchaouen",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.7
+    },
+    "q011": {
+      "phase": "raconter",
+      "city": null,
+      "language": "en",
+      "confidence": 0.9,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.86
+    },
+    "q012": {
+      "phase": "raconter",
+      "city": "marrakech",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.69
+    },
+    "q013": {
+      "phase": "raconter",
+      "city": "tangier",
+      "language": "en",
+      "confidence": 0.9,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 1.08
+    },
+    "q014": {
+      "phase": "raconter",
+      "city": "rabat-sale",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.95
+    },
+    "q015": {
+      "phase": "raconter",
+      "city": null,
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.66
+    },
+    "q016": {
+      "phase": "verifier",
+      "city": "tangier",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.75
+    },
+    "q017": {
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.93
+    },
+    "q018": {
+      "phase": "raconter",
+      "city": "marrakech",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.89
+    },
+    "q019": {
+      "phase": "verifier",
+      "city": "rabat-sale",
+      "language": "ar",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.59
+    },
+    "q020": {
+      "phase": "raconter",
+      "city": "fes",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.68
+    },
+    "q021": {
+      "phase": "filtrer",
+      "city": "fes",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 1.01
+    },
+    "q022": {
+      "phase": "decomposer",
+      "city": "marrakech",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.66
+    },
+    "q023": {
+      "phase": "filtrer",
+      "city": "el-jadida",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.82
+    },
+    "q024": {
+      "phase": "filtrer",
+      "city": "rabat-sale",
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.67
+    },
+    "q025": {
+      "phase": "filtrer",
+      "city": "tangier",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.69
+    },
+    "q026": {
+      "phase": "filtrer",
+      "city": "rabat-sale",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.7
+    },
+    "q027": {
+      "phase": "filtrer",
+      "city": "chefchaouen",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.89
+    },
+    "q028": {
+      "phase": "filtrer",
+      "city": "marrakech",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 1.14
+    },
+    "q029": {
+      "phase": "raconter",
+      "city": "fes",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.87
+    },
+    "q030": {
+      "phase": "filtrer",
+      "city": "tangier",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.72
+    },
+    "q031": {
+      "phase": "filtrer",
+      "city": null,
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.55
+    },
+    "q032": {
+      "phase": "filtrer",
+      "city": "rabat-sale",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.72
+    },
+    "q033": {
+      "phase": "filtrer",
+      "city": "marrakech",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.86
+    },
+    "q034": {
+      "phase": "filtrer",
+      "city": "tangier",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.75
+    },
+    "q035": {
+      "phase": "filtrer",
+      "city": "chefchaouen",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 1.23
+    },
+    "q036": {
+      "phase": "filtrer",
+      "city": "fes",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.5
+    },
+    "q037": {
+      "phase": "filtrer",
+      "city": "marrakech",
+      "language": "ar",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.9
+    },
+    "q038": {
+      "phase": "filtrer",
+      "city": "tangier",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.93
+    },
+    "q039": {
+      "phase": "planifier",
+      "city": "marrakech",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.62
+    },
+    "q040": {
+      "phase": "planifier",
+      "city": "chefchaouen",
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.82
+    },
+    "q041": {
+      "phase": "planifier",
+      "city": "rabat-sale",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.62
+    },
+    "q042": {
+      "phase": "planifier",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.93
+    },
+    "q043": {
+      "phase": "planifier",
+      "city": "fes",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.66
+    },
+    "q044": {
+      "phase": "planifier",
+      "city": "el-jadida",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.61
+    },
+    "q045": {
+      "phase": "planifier",
+      "city": "tangier",
+      "language": "en",
+      "confidence": 0.9,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.79
+    },
+    "q046": {
+      "phase": "planifier",
+      "city": "marrakech",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.81
+    },
+    "q047": {
+      "phase": "planifier",
+      "city": "rabat-sale",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 1.28
+    },
+    "q048": {
+      "phase": "raconter",
+      "city": "fes",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 0.6
+    },
+    "q049": {
+      "phase": "planifier",
+      "city": null,
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.92
+    },
+    "q050": {
+      "phase": "planifier",
+      "city": "marrakech",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.82
+    },
+    "q051": {
+      "phase": "planifier",
+      "city": "tangier",
+      "language": "ar",
+      "confidence": 0.9,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.81
+    },
+    "q052": {
+      "phase": "planifier",
+      "city": "el-jadida",
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.99
+    },
+    "q053": {
+      "phase": "verifier",
+      "city": "marrakech",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.98
+    },
+    "q054": {
+      "phase": "verifier",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.8
+    },
+    "q055": {
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 1.0
+    },
+    "q056": {
+      "phase": "verifier",
+      "city": "el-jadida",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.71
+    },
+    "q057": {
+      "phase": "verifier",
+      "city": "fes",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.9
+    },
+    "q058": {
+      "phase": "verifier",
+      "city": "tangier",
+      "language": "en",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.75
+    },
+    "q059": {
+      "phase": "verifier",
+      "city": "fes",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.58
+    },
+    "q060": {
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 1.02
+    },
+    "q061": {
+      "phase": "verifier",
+      "city": "marrakech",
+      "language": "en",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.76
+    },
+    "q062": {
+      "phase": "verifier",
+      "city": null,
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.89
+    },
+    "q063": {
+      "phase": "verifier",
+      "city": null,
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.79
+    },
+    "q064": {
+      "phase": "verifier",
+      "city": "fes",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.89
+    },
+    "q065": {
+      "phase": "verifier",
+      "city": "fes",
+      "language": "ar",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "error": null,
+      "latency_s": 0.69
+    },
+    "q066": {
+      "phase": "filtrer",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 1.23
+    },
+    "q067": {
+      "phase": "comparer",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.6
+    },
+    "q068": {
+      "phase": "comparer",
+      "city": "rabat-sale",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.71
+    },
+    "q069": {
+      "phase": "comparer",
+      "city": "el-jadida",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.71
+    },
+    "q070": {
+      "phase": "raconter",
+      "city": "marrakech",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 1.03
+    },
+    "q071": {
+      "phase": "comparer",
+      "city": "marrakech",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.85
+    },
+    "q072": {
+      "phase": "comparer",
+      "city": null,
+      "language": "en",
+      "confidence": 0.9,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.88
+    },
+    "q073": {
+      "phase": "comparer",
+      "city": "marrakech",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.68
+    },
+    "q074": {
+      "phase": "comparer",
+      "city": "el-jadida",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 1.28
+    },
+    "q075": {
+      "phase": null,
+      "city": null,
+      "language": null,
+      "confidence": null,
+      "agent": null,
+      "error": "HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
+      "latency_s": 1.19
+    },
+    "q076": {
+      "phase": "filtrer",
+      "city": "marrakech",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 1.01
+    },
+    "q077": {
+      "phase": "comparer",
+      "city": "marrakech",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.6
+    },
+    "q078": {
+      "phase": "comparer",
+      "city": null,
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "error": null,
+      "latency_s": 0.76
+    },
+    "q079": {
+      "phase": "decomposer",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.65
+    },
+    "q080": {
+      "phase": "decomposer",
+      "city": "tangier",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.62
+    },
+    "q081": {
+      "phase": "decomposer",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 1.2
+    },
+    "q082": {
+      "phase": "decomposer",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 1.18
+    },
+    "q083": {
+      "phase": "decomposer",
+      "city": null,
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.68
+    },
+    "q084": {
+      "phase": "decomposer",
+      "city": null,
+      "language": "en",
+      "confidence": 0.9,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.69
+    },
+    "q085": {
+      "phase": "decomposer",
+      "city": null,
+      "language": "en",
+      "confidence": 0.7,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.72
+    },
+    "q086": {
+      "phase": "decomposer",
+      "city": null,
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.85
+    },
+    "q087": {
+      "phase": "decomposer",
+      "city": "marrakech",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.7
+    },
+    "q088": {
+      "phase": "decomposer",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "planifier",
+      "error": null,
+      "latency_s": 0.56
+    },
+    "q089": {
+      "phase": "hors_sujet",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "hors_sujet",
+      "error": null,
+      "latency_s": 0.7
+    },
+    "q090": {
+      "phase": "hors_sujet",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "hors_sujet",
+      "error": null,
+      "latency_s": 1.08
+    },
+    "q091": {
+      "phase": "raconter",
+      "city": "rabat-sale",
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "raconter",
+      "error": null,
+      "latency_s": 1.19
+    },
+    "q092": {
+      "phase": "hors_sujet",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "hors_sujet",
+      "error": null,
+      "latency_s": 0.79
+    },
+    "q093": {
+      "phase": "hors_sujet",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "hors_sujet",
+      "error": null,
+      "latency_s": 0.55
+    },
+    "q094": {
+      "phase": "hors_sujet",
+      "city": null,
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "hors_sujet",
+      "error": null,
+      "latency_s": 0.84
+    },
+    "q095": {
+      "phase": "hors_sujet",
+      "city": null,
+      "language": "en",
+      "confidence": 1.0,
+      "agent": "hors_sujet",
+      "error": null,
+      "latency_s": 0.57
+    },
+    "q096": {
+      "phase": "hors_sujet",
+      "city": null,
+      "language": "en",
+      "confidence": 1.0,
+      "agent": "hors_sujet",
+      "error": null,
+      "latency_s": 0.52
+    },
+    "q097": {
+      "phase": "hors_sujet",
+      "city": null,
+      "language": "en",
+      "confidence": 1.0,
+      "agent": "hors_sujet",
+      "error": null,
+      "latency_s": 0.65
+    },
+    "q098": {
+      "phase": "hors_sujet",
+      "city": null,
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "hors_sujet",
+      "error": null,
+      "latency_s": 0.76
+    },
+    "q099": {
+      "phase": "hors_sujet",
+      "city": null,
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "hors_sujet",
+      "error": null,
+      "latency_s": 0.8
+    },
+    "q100": {
+      "phase": "hors_sujet",
+      "city": null,
+      "language": "ar",
+      "confidence": 0.95,
+      "agent": "hors_sujet",
+      "error": null,
+      "latency_s": 0.66
+    }
+  }
+}
