@@ -38,6 +38,8 @@ def parse_card(path: Path) -> Card:
         raise ValueError(f"id '{meta.id}' must match the file name '{path.stem}'")
     if meta.city != path.parent.name:
         raise ValueError(f"city '{meta.city}' must match the folder '{path.parent.name}'")
+    if meta.leads_to == meta.id:
+        raise ValueError(f"leads_to '{meta.leads_to}' points to the card itself")
 
     return Card(meta=meta, sections=sections)
 
