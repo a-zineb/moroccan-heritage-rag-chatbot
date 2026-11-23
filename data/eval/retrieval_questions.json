@@ -49,5 +49,8 @@
   {"question": "Qu'était le ribat de Tit ?", "lang": "fr", "expected": ["moulay-abdallah:Faits:1", "moulay-abdallah:Faits:2"]},
   {"question": "Depuis quand élève-t-on des huîtres à Oualidia ?", "lang": "fr", "expected": ["oualidia:Faits:7"]},
   {"question": "Where can I see flamingos on the coast south of El Jadida?", "lang": "en", "expected": ["oualidia:Faits:6"]},
-  {"question": "¿De dónde viene el nombre de Oualidia?", "lang": "es", "expected": ["oualidia:Faits:1"]}
+  {"question": "¿De dónde viene el nombre de Oualidia?", "lang": "es", "expected": ["oualidia:Faits:1"]},
+  {"question": "Can non-Muslims go inside the Koutoubia?", "lang": "en", "expected": ["koutoubia:Infos pratiques:0"]},
+  {"question": "Pourquoi la Koutoubia s'appelle-t-elle ainsi ?", "lang": "fr", "expected": ["koutoubia:Faits:1"]},
+  {"question": "¿Qué leyenda hay sobre las bolas doradas de la Koutoubia?", "lang": "es", "expected": ["koutoubia:Légendes:0"]}
 ]

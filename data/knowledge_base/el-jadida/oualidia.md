@@ -7,6 +7,8 @@ profiles: [famille, couple, aventurier]
 latitude: 32.7333
 longitude: -9.0333
 preview: "Une lagune calme protégée de l'Atlantique, classée zone humide Ramsar, célèbre pour ses huîtres, ses flamants roses et sa kasbah saadienne."
+leads_to: koutoubia
+bridge: "Plus au sud-est, à l'intérieur des terres, un minaret almohade de 77 mètres veille sur la ville rouge."
 sources:
   - id: S1
     title: "El Jadida and around (Oualidia) — Rough Guides"
