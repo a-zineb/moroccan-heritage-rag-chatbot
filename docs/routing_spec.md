@@ -140,16 +140,8 @@ Le coordinateur renvoie toujours un objet de cette forme (validé par Pydantic) 
   "city": "rabat-sale",
   "activity": "histoire_monuments",
   "language": "fr",
-  "confidence": 0.92,
-  "query_fr": "Raconte-moi l'histoire de la Tour Hassan."
+  "confidence": 0.92
 }
 ```
-
-`query_fr` est la question réécrite en français, utilisée **uniquement pour la recherche**
-dans la base de connaissances (les fiches sont en français). Les noms de lieux et de monuments
-sont écrits sous leur forme française usuelle quand elle existe (« Hassan Tower » → « Tour Hassan »),
-sinon gardés tels quels ; aucun nom n'est inventé. Si la question est déjà en français, elle est
-recopiée telle quelle ; le darija en lettres latines est traduit. L'agent répond toujours à partir
-de la question d'origine, dans la langue détectée.
 
 Chaque décision est enregistrée dans le journal de routage (EF10) pour l'évaluation.

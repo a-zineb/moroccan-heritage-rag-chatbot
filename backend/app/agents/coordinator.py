@@ -25,7 +25,6 @@ class Routing(BaseModel):
     activity: Activity | None
     language: Language
     confidence: float = Field(ge=0, le=1)
-    query_fr: str            # the question in French, for retrieval only (never shown to the user)
 
 
 def _enum(literal, nullable: bool = False) -> dict:
@@ -49,9 +48,8 @@ RESPONSE_FORMAT = {
                 "activity": _enum(Activity, nullable=True),
                 "language": _enum(Language),
                 "confidence": {"type": ["number", "string"]},   # Groq may emit "0.95"; Pydantic coerces and checks 0..1
-                "query_fr": {"type": "string"},
             },
-            "required": ["phase", "city", "activity", "language", "confidence", "query_fr"],
+            "required": ["phase", "city", "activity", "language", "confidence"],
             "additionalProperties": False,
         },
     },
@@ -104,6 +102,4 @@ if __name__ == "__main__":
         start = time.perf_counter()
         routing = coordinator.classify(question)
         elapsed = time.perf_counter() - start
-        print(f"{elapsed:4.1f}s  {choose_agent(routing):10}  "
-              f"{routing.model_dump(exclude={'query_fr'})}  <- {question}")
-        print(f"      query_fr: {routing.query_fr}")
+        print(f"{elapsed:4.1f}s  {choose_agent(routing):10}  {routing.model_dump()}  <- {question}")
