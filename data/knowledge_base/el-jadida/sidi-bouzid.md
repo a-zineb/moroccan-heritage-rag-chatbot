@@ -8,7 +8,7 @@ latitude: 33.2275
 longitude: -8.5520
 preview: "La grande plage au sud d'El Jadida : sable doré, surf, eau fraîche et l'un des plus beaux couchers de soleil de la côte."
 leads_to: moulay-abdallah
-bridge: "Un peu plus au sud, un village de pêcheurs garde un très vieux minaret et accueille chaque été un grand moussem de cavaliers."
+bridge: "Un peu plus au sud, l'ancien ribat de Tit accueille chaque été l'un des plus grands moussems de cavaliers du Maroc."
 sources:
   - id: S1
     title: "Sidi Bouzid — Lonely Planet"
