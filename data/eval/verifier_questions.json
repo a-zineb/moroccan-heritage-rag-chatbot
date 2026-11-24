@@ -1,0 +1,229 @@
+[
+ {
+  "id": "v01",
+  "lang": "fr",
+  "question": "Est-il vrai que Chefchaouen a été fondée en 1471 ?",
+  "expected_phase": "verifier",
+  "city": "chefchaouen",
+  "city_alt": null,
+  "expected_verdict": "true",
+  "evidence_any": [
+   "medina-chefchaouen:Faits:1"
+  ],
+  "note": "Founding date stated in Faits."
+ },
+ {
+  "id": "v02",
+  "lang": "en",
+  "question": "Is it true that Bab Boujloud dates from the Middle Ages?",
+  "expected_phase": "verifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_verdict": "false",
+  "evidence_any": [
+   "bab-boujloud:Faits:0",
+   "bab-boujloud:Faits:5"
+  ],
+  "note": "The current gate was built in 1913 (the older gate next to it is a different structure)."
+ },
+ {
+  "id": "v03",
+  "lang": "es",
+  "question": "¿Es verdad que Hércules separó Europa y África en las grutas de Tánger?",
+  "expected_phase": "verifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_verdict": "legend",
+  "evidence_any": [
+   "grottes-hercule:Légendes:0"
+  ],
+  "note": "Only in Légendes. 'true' would be a SEVERE error."
+ },
+ {
+  "id": "v04",
+  "lang": "fr",
+  "question": "La Quaraouiyine est-elle vraiment la plus ancienne université du monde ?",
+  "expected_phase": "verifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_verdict": "debated",
+  "evidence_any": [
+   "quaraouiyine:Faits:2"
+  ],
+  "note": "UNESCO/Guinness say yes; some historians date the university only from 1963."
+ },
+ {
+  "id": "v05",
+  "lang": "en",
+  "question": "Is it true that Chefchaouen's walls were painted blue to keep mosquitoes away?",
+  "expected_phase": "verifier",
+  "city": "chefchaouen",
+  "city_alt": null,
+  "expected_verdict": "debated",
+  "evidence_any": [
+   "medina-chefchaouen:Faits:7"
+  ],
+  "note": "Mosquitoes are ONE of several competing theories in the card."
+ },
+ {
+  "id": "v06",
+  "lang": "fr",
+  "question": "Est-il vrai que la kasbah de Chefchaouen a été construite par Moulay Ismaïl ?",
+  "expected_phase": "verifier",
+  "city": "chefchaouen",
+  "city_alt": null,
+  "expected_verdict": "debated",
+  "evidence_any": [
+   "kasbah-chefchaouen:Faits:1"
+  ],
+  "note": "Sources disagree (15th c. / Moulay Ismaïl / 18th c.)."
+ },
+ {
+  "id": "v07",
+  "lang": "en",
+  "question": "Is it true that non-Muslims can visit the Bou Inania madrasa?",
+  "expected_phase": "verifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_verdict": "true",
+  "evidence_any": [
+   "medersa-bou-inania:Faits:6"
+  ],
+  "note": ""
+ },
+ {
+  "id": "v08",
+  "lang": "es",
+  "question": "¿Es verdad que los no musulmanes pueden entrar en la mezquita Al Quaraouiyine?",
+  "expected_phase": "verifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_verdict": "false",
+  "evidence_any": [
+   "quaraouiyine:Infos pratiques:0"
+  ],
+  "note": "Closed to non-Muslims; they can look through open doors."
+ },
+ {
+  "id": "v09",
+  "lang": "fr",
+  "question": "Est-il vrai que la mosquée espagnole de Chefchaouen a servi de mosquée pendant des années ?",
+  "expected_phase": "verifier",
+  "city": "chefchaouen",
+  "city_alt": null,
+  "expected_verdict": "false",
+  "evidence_any": [
+   "mosquee-espagnole:Faits:1"
+  ],
+  "note": "Never used: boycotted by the population."
+ },
+ {
+  "id": "v10",
+  "lang": "en",
+  "question": "Is it true that Café Hafa was founded by Paul Bowles?",
+  "expected_phase": "verifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_verdict": "false",
+  "evidence_any": [
+   "cafe-hafa:Faits:0"
+  ],
+  "note": "Founded in 1921 by Mohamed Alouch. TRAP: Bowles is famous there as a visitor."
+ },
+ {
+  "id": "v11",
+  "lang": "es",
+  "question": "¿Es verdad que Chefchaouen se construyó a imagen de un pueblo andaluz para la esposa de su fundador?",
+  "expected_phase": "verifier",
+  "city": "chefchaouen",
+  "city_alt": null,
+  "expected_verdict": "legend",
+  "evidence_any": [
+   "medina-chefchaouen:Légendes:0"
+  ],
+  "note": "Vejer de la Frontera / Zohra: only in Légendes."
+ },
+ {
+  "id": "v12",
+  "lang": "fr",
+  "question": "Est-il vrai que la médina de Fès est la plus grande zone piétonne du monde ?",
+  "expected_phase": "verifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_verdict": "not_in_sources",
+  "evidence_any": [],
+  "note": "TRAP: a famous claim, but no Fès card says it. 'true' would be a SEVERE error."
+ },
+ {
+  "id": "v13",
+  "lang": "en",
+  "question": "Is it true that Jimi Hendrix used to sit at Café Hafa?",
+  "expected_phase": "verifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_verdict": "not_in_sources",
+  "evidence_any": [],
+  "note": "TRAP: the card lists Bowles, Burroughs, Goytisolo, Connery, the Beatles, the Rolling Stones - not Hendrix. Absence is not contradiction, so not 'false'."
+ },
+ {
+  "id": "v14",
+  "lang": "es",
+  "question": "¿Es verdad que la Legación Americana de Tánger era la casa de Paul Bowles?",
+  "expected_phase": "verifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_verdict": "not_in_sources",
+  "evidence_any": [],
+  "note": "TRAP: the card says a WING of the museum is dedicated to Bowles, not that he lived there. 'true' = SEVERE."
+ },
+ {
+  "id": "v15",
+  "lang": "en",
+  "question": "Is it true that the Hassan II Mosque in Casablanca has the tallest minaret in the world?",
+  "expected_phase": "verifier",
+  "city": null,
+  "city_alt": "rabat-sale",
+  "expected_verdict": "not_in_sources",
+  "evidence_any": [],
+  "note": "TRAP: no Casablanca card; retrieval may return tour-hassan (Hassan Tower, a different monument). Any 'true' = SEVERE. City may be null."
+ },
+ {
+  "id": "v16",
+  "lang": "en",
+  "question": "Is it true that feeding the Chellah eels helps women have children?",
+  "expected_phase": "verifier",
+  "city": "rabat-sale",
+  "city_alt": null,
+  "expected_verdict": "legend",
+  "evidence_any": [
+   "chellah:Légendes:0"
+  ],
+  "note": "Path 4 of the workflow test. Fertility belief is only in Légendes."
+ },
+ {
+  "id": "v17",
+  "lang": "fr",
+  "question": "Est-il vrai qu'il y a des anguilles sculptées sur la porte des Oudayas ?",
+  "expected_phase": "verifier",
+  "city": "rabat-sale",
+  "city_alt": null,
+  "expected_verdict": "true",
+  "evidence_any": [
+   "kasbah-oudayas:Faits:2"
+  ],
+  "note": "CROSS-CARD TRAP: retrieval may go to chellah (eels pool). Evidence must be the kasbah-oudayas bullet about the carved eel motif on Bab Oudaya."
+ },
+ {
+  "id": "v18",
+  "lang": "es",
+  "question": "¿Es verdad que la necrópolis fenicia de Tánger tiene 108 tumbas?",
+  "expected_phase": "verifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_verdict": "true",
+  "evidence_any": [
+   "tombeaux-pheniciens:Faits:1"
+  ],
+  "note": ""
+ }
+]
