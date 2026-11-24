@@ -7,6 +7,8 @@ profiles: [famille, aventurier, couple]
 latitude: 35.7593
 longitude: -5.9393
 preview: "Des grottes face à l'Atlantique dont l'ouverture dessine la carte de l'Afrique, liées à la légende d'Hercule."
+leads_to: medina-chefchaouen
+bridge: "Plus au sud-est, dans les montagnes du Rif, une petite ville aux ruelles peintes en bleu fut fondée en 1471 pour résister aux Portugais."
 sources:
   - id: S1
     title: "Les grottes d'Hercule de Tanger : un site façonné par la nature — Le360"
