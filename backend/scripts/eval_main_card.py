@@ -8,7 +8,7 @@ to that subset; the sanity check still covers every row).
 """
 import argparse
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from app.agents.raconter import Raconter
 from app.kb.loader import load_cards
@@ -17,7 +17,14 @@ from scripts.eval_retrieval import QUESTIONS, RUNS, _sha, card_of
 
 
 def majority(ids: list[str]) -> str:
-    """Production rule, called through Raconter so the sanity check tests the real code."""
+    """Former production rule (frozen copy, used until 2026-11-24): the card seen most often
+    in the top 5; a tie goes to the card ranked first."""
+    counts = Counter(card_of(c) for c in ids)
+    return max(counts, key=counts.get)
+
+
+def production(ids: list[str]) -> str:
+    """Whatever Raconter._main_card does today, to check which rule production really uses."""
     hits = [Hit(chunk_id=c, text="", card_id=card_of(c), city="", section="", sources=[], score=0.0)
             for c in ids]
     return Raconter._main_card(hits)
@@ -57,12 +64,16 @@ def main():
     results = {name: [(f(r["top5"]), f(r["top5"]) in expected[i]) for i, r in enumerate(rows)]
                for name, f in RULES.items()}
 
-    # sanity check: the recomputed majority must be the saved main card on every row
-    mismatch = [r["n"] for r, (card, _) in zip(rows, results["majority"]) if card != r["main_card"]]
-    base_ok = sum(ok for _, ok in results["majority"])
-    print(f"sanity check: majority {base_ok}/{len(rows)}, rows differing from the saved run: {mismatch or 'none'}")
-    if mismatch:
-        raise SystemExit("STOP: the recomputed majority does not reproduce the saved run")
+    # sanity check 1: one of the rules must reproduce the saved main card on every row
+    # (runs saved before 2026-11-24 used the majority, later runs use V1)
+    saved = [r["main_card"] for r in rows]
+    saved_rule = next((n for n, res in results.items() if [c for c, _ in res] == saved), None)
+    # sanity check 2: which rule does production (Raconter._main_card) follow on these rows?
+    prod = [production(r["top5"]) for r in rows]
+    prod_rule = next((n for n, res in results.items() if [c for c, _ in res] == prod), None)
+    print(f"sanity check: run saved with {saved_rule}; production follows {prod_rule}")
+    if saved_rule is None or prod_rule is None:
+        raise SystemExit("STOP: no rule reproduces the saved run or the production code")
 
     # questions in scope: all, or only those whose expected cards all belong to --city
     city_of = {c.meta.id: c.meta.city for c in load_cards()[0]}
@@ -82,6 +93,13 @@ def main():
     for name, res in results.items():
         print(f"{name:10}" + "".join(f"{sum(res[i][1] for i in idx):>5}/{len(idx):<4}"
                                        for idx in groups.values()))
+
+    # guard (fixed 2026-11-24): after each new city, V1 must still beat the majority on ALL questions
+    if args.city is None:
+        v1_total = sum(ok for _, ok in results["V1 top-1"])
+        maj_total = sum(ok for _, ok in results["majority"])
+        print(f"\nGUARD: V1 {v1_total} vs majority {maj_total} -> "
+              f"{'keep V1' if v1_total > maj_total else 'REVERT to majority'}")
 
     for name in ("V1 top-1", "V2 1/rank"):
         res, base = results[name], results["majority"]

@@ -1,6 +1,5 @@
 import re
 import time
-from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -27,7 +26,7 @@ class Story:
     text: str
     answered: bool        # False = refusal: no card covers the question
     sources: list[dict]   # cited sources only, answer-local ids: [{"id": "S1", "title": ..., "url": ...}]
-    card_id: str | None   # main card (majority vote), the one the story and bridge come from; None on a refusal
+    card_id: str | None   # main card (card of the #1 hit), the one the story and bridge come from; None on a refusal
     chunk_ids: list[str]  # what the model saw (all chunks of the main card), in card order
     hit_ids: list[str]    # what the retriever returned, i.e. what decided the vote
     usage: dict
@@ -47,12 +46,9 @@ class Raconter:
 
     @staticmethod
     def _main_card(hits: list[Hit]) -> str:
-        """Card that appears most often among the hits; a tie goes to the card
-        whose first chunk is ranked higher."""
-        counts = Counter(h.card_id for h in hits)
-        # Counter keeps first-seen order (= rank order) and max() returns the
-        # first maximum it meets, which gives the tie-break.
-        return max(counts, key=counts.get)
+        """Card of the top-ranked hit (rule V1, adopted 2026-11-24 after the pre-registered
+        Chefchaouen re-test; was a majority vote over the top k). See CLAUDE.md §3.4."""
+        return hits[0].card_id
 
     def _build_context(self, chunks: list[Chunk]) -> tuple[str, list[dict]]:
         """Renumber per-card source ids (chellah:S1, tour-hassan:S1...) into
