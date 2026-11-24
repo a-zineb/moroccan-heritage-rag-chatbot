@@ -7,6 +7,8 @@ profiles: [aventurier, couple]
 latitude: 35.228377
 longitude: -5.175592
 preview: "Une arche naturelle de calcaire rouge au-dessus des gorges de l'oued Farda, à une courte randonnée d'Akchour, dans le parc de Talassemtane."
+leads_to: medina-fes
+bridge: "Au sud, au pied du Moyen Atlas, s'étend la plus ancienne médina impériale du Maroc, fondée à la fin du VIIIe siècle."
 sources:
   - id: S1
     title: "Pont de Dieu — Showcaves"
