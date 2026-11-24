@@ -4,8 +4,9 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app.llm.client import safe_error
+
 LOG_DIR = Path(__file__).resolve().parents[3] / "data" / "logs"
-MAX_ERROR_CHARS = 300   # errors can contain Groq response bodies; keep them short
 
 CREATE_TABLE = """
 CREATE TABLE IF NOT EXISTS routing_log (
@@ -56,7 +57,7 @@ def to_record(result: dict) -> dict:
         "chosen_agent": result["chosen_agent"],
         "agent": result["agent"],
         "fallbacks": result["fallbacks"],
-        "errors": [e[:MAX_ERROR_CHARS] for e in result["errors"]],
+        "errors": [safe_error(e) for e in result["errors"]],   # never a Groq body (org id)
         "answered": result["answered"],
         "card_id": result.get("card_id"),
         "card_ids": result.get("card_ids", []),                 # JSONL only (not a SQLite column)

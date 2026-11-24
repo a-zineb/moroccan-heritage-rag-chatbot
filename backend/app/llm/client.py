@@ -1,4 +1,5 @@
 import os
+import re
 import time
 from dataclasses import dataclass
 
@@ -25,6 +26,22 @@ class LLMTruncatedError(LLMError):
 
 class LLMEmptyError(LLMError):
     """The model returned no content (e.g. budget eaten by reasoning)."""
+
+
+def is_daily_limit(text: str) -> bool:
+    return "per day" in text or "TPD" in text
+
+
+def safe_error(e: str) -> str:
+    """Short form of an LLM error for logs and saved runs: never the Groq response body
+    (it contains the organization id)."""
+    if "HTTP 429" in e:
+        return "HTTP 429 (daily limit)" if is_daily_limit(e) else "HTTP 429"
+    m = re.search(r"HTTP (\d{3})", e)
+    if m:
+        return f"HTTP {m.group(1)}" + (" (json_validate_failed)" if "json_validate_failed" in e else "")
+    short = e[:80]
+    return "(error text redacted: it contained an organization id)" if "org_" in short else short
 
 
 @dataclass

@@ -30,7 +30,6 @@ import contextlib
 import hashlib
 import io
 import json
-import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -38,6 +37,7 @@ from pathlib import Path
 from app.agents.filtrer import MODEL as FILTRER_MODEL
 from app.agents.filtrer import PRACTICAL
 from app.graph.workflow import Workflow
+from app.llm.client import is_daily_limit, safe_error
 from app.rag.chunker import chunk_card
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "eval"
@@ -51,27 +51,13 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
 
 
-def _daily(text: str) -> bool:
-    return "per day" in text or "TPD" in text
-
-
 def api_error(r: dict) -> str | None:
     """'coordinator|agent, daily limit|HTTP 429' if a call ended in HTTP 429, else None."""
     errors = " ".join(r["errors"])
     if "HTTP 429" not in errors:
         return None
     where = "coordinator" if "coordinator_error" in r["fallbacks"] else "agent"
-    return f"{where}, {'daily limit' if _daily(errors) else 'HTTP 429'}"
-
-
-def safe_error(e: str) -> str:
-    """Short form of an LLM error for the saved run: never the Groq response body."""
-    if "HTTP 429" in e:
-        return "HTTP 429 (daily limit)" if _daily(e) else "HTTP 429"
-    m = re.search(r"HTTP (\d{3})", e)
-    if m:
-        return f"HTTP {m.group(1)}" + (" (json_validate_failed)" if "json_validate_failed" in e else "")
-    return e[:80]
+    return f"{where}, {'daily limit' if is_daily_limit(errors) else 'HTTP 429'}"
 
 
 def score(q: dict, r: dict) -> dict:
