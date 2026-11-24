@@ -63,5 +63,40 @@
   {"id": "f10", "lang": "es", "question": "¿Qué monumentos gratuitos hay en Marruecos?",
    "expected_phase": "filtrer", "city": null, "refusal": "R1",
    "required": [], "optional": [], "forbidden": [],
-   "note": "R1 = no city: ask the user to choose a city (in Spanish), no LLM call. A coordinator that invents a city here is a coordinator miss, reported separately."}
+   "note": "R1 = no city: ask the user to choose a city (in Spanish), no LLM call. A coordinator that invents a city here is a coordinator miss, reported separately."},
+
+  {"id": "f11", "lang": "fr", "question": "Quels lieux sont gratuits à Chefchaouen ?",
+   "expected_phase": "filtrer", "city": "chefchaouen", "refusal": null,
+   "required": ["pont-de-dieu"],
+   "optional": ["kasbah-chefchaouen"],
+   "forbidden": ["medina-chefchaouen", "grande-mosquee-chefchaouen", "ras-el-maa", "mosquee-espagnole", "akchour"],
+   "note": "pont-de-dieu: 'Tarif : gratuit' (source 2023). kasbah: about 10 DH, free for Moroccans on Friday (conditional, to be checked) -> optional only if the condition is stated. TRAP: the medina, Ras el-Maa and the Spanish mosque are free in real life, but their cards state no price -> forbidden."},
+
+  {"id": "f12", "lang": "en", "question": "Which places in Tangier are good for a couple who love history?",
+   "expected_phase": "filtrer", "city": "tangier", "refusal": null,
+   "required": ["medina-tanger", "legation-americaine", "kasbah-tanger", "tombeaux-pheniciens"],
+   "optional": ["cap-spartel", "grottes-hercule"],
+   "forbidden": ["cafe-hafa"],
+   "note": "Required = profiles contain BOTH couple and passionne_histoire. cap-spartel and grottes-hercule have activity histoire_monuments and profile couple but not passionne_histoire -> optional. cafe-hafa: gastronomie/culture_festivals, no history -> forbidden."},
+
+  {"id": "f13", "lang": "es", "question": "¿Qué sitios de Tánger son accesibles en silla de ruedas?",
+   "expected_phase": "filtrer", "city": "tangier", "refusal": null,
+   "required": ["kasbah-tanger"],
+   "optional": [],
+   "forbidden": ["medina-tanger", "legation-americaine", "tombeaux-pheniciens", "cafe-hafa", "cap-spartel", "grottes-hercule"],
+   "note": "Only kasbah-tanger states accessibility ('accessible aux personnes à mobilité réduite', about the museum). TRAP: no other card says anything about access for wheelchairs."},
+
+  {"id": "f14", "lang": "es", "question": "¿Ras el-Maa o la mezquita española, cuál es más adecuada para una familia?",
+   "expected_phase": "comparer", "city": "chefchaouen", "refusal": null,
+   "required": ["ras-el-maa", "mosquee-espagnole"],
+   "optional": [],
+   "forbidden": ["medina-chefchaouen", "kasbah-chefchaouen", "grande-mosquee-chefchaouen", "akchour", "pont-de-dieu"],
+   "note": "New instance of the f08 pattern (two named places, singular 'cuál'): both have the famille profile, so both must be listed (prompt rule 7). Tests the comparer -> filtrer redirect with a new question."},
+
+  {"id": "f15", "lang": "en", "question": "Where can I watch the sunset in Tangier?",
+   "expected_phase": "filtrer", "city": "tangier", "refusal": null,
+   "required": ["tombeaux-pheniciens"],
+   "optional": [],
+   "forbidden": ["medina-tanger", "legation-americaine", "kasbah-tanger", "cafe-hafa", "cap-spartel", "grottes-hercule"],
+   "note": "Only tombeaux-pheniciens says 'Meilleur moment : au coucher du soleil'. TRAP: Cap Spartel and Café Hafa are famous viewpoints, but their cards never mention sunset (Café Hafa: a local advises the morning) -> forbidden."}
 ]
