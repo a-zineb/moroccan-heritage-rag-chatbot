@@ -1,0 +1,194 @@
+"""Filtrer eval: the questions of data/eval/filter_questions.json through the FULL workflow.
+
+Routing and Filtrer are scored SEPARATELY:
+- routing ok = coordinator phase == expected_phase AND city == expected city AND agent == filtrer;
+- Filtrer ok = refusal question: the expected refusal (R1/R2) and no card;
+               list question: every required card listed, and no card outside required + optional
+               (a card in no list counts as forbidden).
+
+Decision rules, fixed 2026-11-24 BEFORE the scored runs:
+1. Routing miss -> reading (ii): Filtrer must pass every question it is scored on, in BOTH runs.
+   A routing miss is not scored for Filtrer; it is reported on its own line as a coordinator
+   limitation.
+2. Latency < 5 s is judged on questions WITHOUT an [llm] retry. Questions where the client
+   retried (HTTP 429/5xx or network) are reported, not scored, and listed as a demo risk.
+3. CONSISTENT (checked BY HAND from the printout): every claim in a reason is supported by the
+   card and contradicts nothing in it; an omitted detail is not an error.
+Pass = rules 1-3 hold on two runs (Groq is not deterministic at temperature 0).
+
+Run from genaitext\\backend:
+    python -m scripts.eval_filtrer --save f1_a
+    python -m scripts.eval_filtrer --compare f1_a f1_b
+"""
+import argparse
+import contextlib
+import hashlib
+import io
+import json
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+from app.agents.filtrer import MODEL as FILTRER_MODEL
+from app.agents.filtrer import PRACTICAL
+from app.graph.workflow import Workflow
+from app.rag.chunker import chunk_card
+
+DATA = Path(__file__).resolve().parents[2] / "data" / "eval"
+QUESTIONS = DATA / "filter_questions.json"
+RUNS = DATA / "filter_runs"
+MAX_LATENCY_S = 5.0
+PAUSE_S = 20   # between questions (2 x 20b calls each): stay under Groq's tokens-per-minute limit
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+
+def score(q: dict, r: dict) -> dict:
+    routing = r.get("routing")
+    phase, city = (routing.phase, routing.city) if routing else (None, None)
+    routing_ok = phase == q["expected_phase"] and city == q["city"] and r["agent"] == "filtrer"
+    selected = r.get("card_ids", [])
+    if not routing_ok:
+        return {"routing_ok": False, "filter_ok": None, "why": "not scored (routing miss)"}
+    if q["refusal"]:
+        ok = r.get("filter_refusal") == q["refusal"] and not selected
+        return {"routing_ok": True, "filter_ok": ok,
+                "why": "" if ok else f"expected {q['refusal']}, got {r.get('filter_refusal')} {selected}"}
+    missing = [c for c in q["required"] if c not in selected]
+    extra = [c for c in selected if c not in q["required"] + q["optional"]]
+    ok = not missing and not extra and r.get("filter_refusal") is None and not r["errors"]
+    why = "; ".join(x for x in [f"missing {missing}" if missing else "",
+                                f"not allowed {extra}" if extra else "",
+                                f"refusal {r.get('filter_refusal')}" if r.get("filter_refusal") else "",
+                                f"errors {r['errors']}" if r["errors"] else ""] if x)
+    return {"routing_ok": True, "filter_ok": ok, "why": why}
+
+
+def cited_bullets(card, urls: set[str]) -> list[str]:
+    """The card's practical bullets whose tags point to the cited sources (matched by URL,
+    because the answer renumbers tags S1..Sn)."""
+    ids = {s.id for s in card.meta.sources if str(s.url) in urls}
+    prefix = f"{card.meta.name} ({card.meta.city}) — {PRACTICAL} : "
+    return [ch.text.removeprefix(prefix) for ch in chunk_card(card)
+            if ch.section == PRACTICAL and ids & set(ch.sources)]
+
+
+def show(q: dict, row: dict, cards: dict) -> None:
+    mark = {True: "OK", False: "FAIL", None: "-"}
+    print(f"\n=== {q['id']} [{q['lang']}] {q['question']}")
+    print(f"routing {mark[row['routing_ok']]}: expected {q['expected_phase']}/{q['city']}, "
+          f"got {row['phase']}/{row['city']} (activity {row['activity']}, conf {row['confidence']}) "
+          f"-> agent {row['agent']}")
+    print(f"Filtrer {mark[row['filter_ok']]}: cards {row['card_ids']}  refusal {row['refusal']}  "
+          f"{row['why']}")
+    print(f"latency {row['latency_s']} s{'  (includes an [llm] retry wait: not scored)' if row['retried'] else ''}")
+    urls = {s["id"]: s["url"] for s in row["sources"]}
+    for it in row["items"]:   # for the hand check of "consistent"
+        print(f"  - {it['card_id']}: {it['reason']}  {it['sources']}")
+        bullets = cited_bullets(cards[it["card_id"]], {urls[s] for s in it["sources"]})
+        if bullets:
+            for b in bullets:
+                print(f"        cites: {b}")
+        else:
+            m = cards[it["card_id"]].meta
+            print(f"        (no tag) activities={m.activities} profiles={m.profiles}")
+    if not row["items"]:
+        print(f"  text: {row['text']}")
+
+
+def run(name: str) -> None:
+    questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
+    wf = Workflow()
+    cards = wf.filtrer.cards
+    rows = []
+    try:
+        for i, q in enumerate(questions):
+            if i:
+                time.sleep(PAUSE_S)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):   # catch the client's "[llm] ... retry" lines
+                r = wf.run(q["question"])
+            print(buf.getvalue(), end="")
+            routing = r.get("routing")
+            row = {"id": q["id"], "question": q["question"], "lang": q["lang"],
+                   "expected_phase": q["expected_phase"], "expected_city": q["city"],
+                   "phase": routing.phase if routing else None,
+                   "city": routing.city if routing else None,
+                   "activity": routing.activity if routing else None,
+                   "language": routing.language if routing else None,
+                   "confidence": routing.confidence if routing else None,
+                   "agent": r["agent"], "fallbacks": r["fallbacks"], "errors": r["errors"],
+                   "refusal": r.get("filter_refusal"), "card_ids": r.get("card_ids", []),
+                   "items": r.get("items", []), "sources": r.get("sources", []),
+                   "text": r["text"], "latency_s": r["latency_s"],
+                   "retried": "[llm]" in buf.getvalue(), **score(q, r)}
+            rows.append(row)
+            show(q, row, cards)
+    finally:
+        wf.raconter.retriever.client.close()
+
+    routing_miss = [r["id"] for r in rows if not r["routing_ok"]]
+    scored = [r for r in rows if r["filter_ok"] is not None]
+    fails = [r["id"] for r in scored if not r["filter_ok"]]
+    timed = [r for r in rows if not r["retried"]]                  # rule 2
+    slow = [r["id"] for r in timed if r["latency_s"] >= MAX_LATENCY_S]
+    retried = [r["id"] for r in rows if r["retried"]]
+    print(f"\nrouting: {len(rows) - len(routing_miss)}/{len(rows)} ok   "
+          f"misses (coordinator limitation): {routing_miss or 'none'}")
+    print(f"Filtrer: {len(scored) - len(fails)}/{len(scored)} scored ok   fails: {fails or 'none'}")
+    print(f"latency (no retry, n={len(timed)}): max "
+          f"{max((r['latency_s'] for r in timed), default=0):.2f} s   >= {MAX_LATENCY_S} s: {slow or 'none'}")
+    print(f"retried, not scored (demo risk): {retried or 'none'}")
+    print("consistency: BY HAND, from the reasons and cited bullets above")
+
+    RUNS.mkdir(parents=True, exist_ok=True)
+    out = RUNS / f"{name}.json"
+    out.write_text(json.dumps({
+        "name": name, "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "questions_sha": _sha(QUESTIONS), "filtrer_model": FILTRER_MODEL,
+        **wf.prompt_shas, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\nsaved {out}")
+
+
+def compare(name_a: str, name_b: str) -> None:
+    a, b = (json.loads((RUNS / f"{n}.json").read_text(encoding="utf-8")) for n in (name_a, name_b))
+    if a["questions_sha"] != b["questions_sha"]:
+        raise SystemExit("the two runs used different question files")
+    for key in ("coordinator_prompt_sha", "filtrer_prompt_sha"):
+        if a[key] != b[key]:
+            print(f"WARNING {key} differs: {a[key]} vs {b[key]}")
+    same = 0
+    for ra, rb in zip(a["rows"], b["rows"]):
+        identical = (ra["card_ids"] == rb["card_ids"] and ra["phase"] == rb["phase"]
+                     and ra["city"] == rb["city"] and ra["refusal"] == rb["refusal"])
+        same += identical
+        if not identical:
+            print(f"  {ra['id']}: {ra['phase']}/{ra['city']} {ra['card_ids']} {ra['refusal']}  ->  "
+                  f"{rb['phase']}/{rb['city']} {rb['card_ids']} {rb['refusal']}")
+    print(f"identical routing + selection: {same}/{len(a['rows'])}")
+    for n, run_ in ((name_a, a), (name_b, b)):
+        rows = run_["rows"]
+        scored = [r for r in rows if r["filter_ok"] is not None]
+        timed = [r for r in rows if not r["retried"]]
+        print(f"{n}: Filtrer {sum(r['filter_ok'] for r in scored)}/{len(scored)} scored ok, "
+              f"routing misses {[r['id'] for r in rows if not r['routing_ok']] or 'none'}, "
+              f"max latency (no retry) {max((r['latency_s'] for r in timed), default=0):.2f} s, "
+              f"retried {[r['id'] for r in rows if r['retried']] or 'none'}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--save", metavar="NAME", help="run and save to data/eval/filter_runs/NAME.json")
+    group.add_argument("--compare", nargs=2, metavar=("A", "B"))
+    args = parser.parse_args()
+    if args.compare:
+        compare(*args.compare)
+    else:
+        run(args.save)
+
+
+if __name__ == "__main__":
+    main()

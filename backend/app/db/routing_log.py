@@ -59,9 +59,11 @@ def to_record(result: dict) -> dict:
         "errors": [e[:MAX_ERROR_CHARS] for e in result["errors"]],
         "answered": result["answered"],
         "card_id": result.get("card_id"),
+        "card_ids": result.get("card_ids", []),                 # JSONL only (not a SQLite column)
         "latency_s": result["latency_s"],
         "coordinator_prompt_sha": result["coordinator_prompt_sha"],
         "raconter_prompt_sha": result["raconter_prompt_sha"],
+        "filtrer_prompt_sha": result.get("filtrer_prompt_sha"),  # JSONL only
     }
 
 
