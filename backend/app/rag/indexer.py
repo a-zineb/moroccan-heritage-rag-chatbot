@@ -29,7 +29,7 @@ def build_index(chunks: list[Chunk], embedder: Embedder, client: QdrantClient) -
     bm25 = SparseTextEmbedding(SPARSE_MODEL, cache_dir=str(CACHE_DIR))
     sparse = list(bm25.embed(texts))
 
-    # start from a clean collection every time
+    # recreate the collection (on Windows this alone keeps old points: scripts/build_index.py deletes data/index/ first)
     if client.collection_exists(COLLECTION):
         client.delete_collection(COLLECTION)
     client.create_collection(
