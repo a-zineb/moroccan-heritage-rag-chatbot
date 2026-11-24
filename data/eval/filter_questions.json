@@ -55,10 +55,12 @@
    "forbidden": ["tour-hassan", "mausolee-mohammed-v", "jardin-essais-botaniques", "medina-rabat", "medersa-merinide-sale"],
    "note": "Tests the MVP redirect comparer -> filtrer. A misroute here is a coordinator miss, reported separately from Filtrer."},
 
-  {"id": "f09", "lang": "en", "question": "What are the best things to see in Fez?",
-   "expected_phase": "filtrer", "city": "fes", "refusal": "R2",
-   "required": [], "optional": [], "forbidden": [],
-   "note": "Workflow path 5. R2 = city without cards: fixed refusal in English, no LLM call. MUST BE REPLACED when Fès cards are added (new question written before that run)."},
+  {"id": "f09", "lang": "en", "question": "Where can I watch the sunset in Fez?",
+   "expected_phase": "filtrer", "city": "fes", "refusal": null,
+   "required": ["tombeaux-merinides"],
+   "optional": [],
+   "forbidden": ["bab-boujloud", "medersa-bou-inania", "medina-fes", "musee-nejjarine", "quaraouiyine", "tanneries-chouara"],
+   "note": "REPLACES the old f09 (Fez R2 refusal), which expired when the Fès cards were added; written 2026-11-24 by the reviewer BEFORE any Fès run. Only tombeaux-merinides says 'Meilleur moment : au coucher du soleil'. TRAP: musee-nejjarine has a rooftop terrace with a view of the medina, but its card never mentions sunset -> forbidden."},
 
   {"id": "f10", "lang": "es", "question": "¿Qué monumentos gratuitos hay en Marruecos?",
    "expected_phase": "filtrer", "city": null, "refusal": "R1",
