@@ -55,5 +55,20 @@
   {"question": "¿Qué leyenda hay sobre las bolas doradas de la Koutoubia?", "lang": "es", "expected": ["koutoubia:Légendes:0"]},
   {"question": "Pourquoi la place Jemaa el-Fna est-elle classée par l'UNESCO ?", "lang": "fr", "expected": ["jemaa-el-fna:Faits:5"]},
   {"question": "Do I have to pay to take photos of the snake charmers?", "lang": "en", "expected": ["jemaa-el-fna:Infos pratiques:1"]},
-  {"question": "¿Qué significa el nombre Jemaa el-Fna?", "lang": "es", "expected": ["jemaa-el-fna:Légendes:0", "jemaa-el-fna:Faits:2"]}
+  {"question": "¿Qué significa el nombre Jemaa el-Fna?", "lang": "es", "expected": ["jemaa-el-fna:Légendes:0", "jemaa-el-fna:Faits:2"]},
+  {"question": "Combien d'étudiants vivaient à la médersa Ben Youssef ?", "lang": "fr", "expected": ["medersa-ben-youssef:Faits:3"]},
+  {"question": "When did the Ben Youssef madrasa close?", "lang": "en", "expected": ["medersa-ben-youssef:Faits:5"]},
+  {"question": "¿Quién construyó la madrasa Ben Youssef?", "lang": "es", "expected": ["medersa-ben-youssef:Faits:1"]},
+  {"question": "Qui a fait construire le palais de la Bahia ?", "lang": "fr", "expected": ["palais-bahia:Faits:0", "palais-bahia:Faits:2"]},
+  {"question": "How much is the ticket for Bahia Palace?", "lang": "en", "expected": ["palais-bahia:Infos pratiques:1"]},
+  {"question": "¿Qué pasó con el palacio Bahía cuando murió Ba Ahmed?", "lang": "es", "expected": ["palais-bahia:Faits:4"]},
+  {"question": "Quand les tombeaux saadiens ont-ils été redécouverts ?", "lang": "fr", "expected": ["tombeaux-saadiens:Faits:7"]},
+  {"question": "Who is buried in the Hall of Twelve Columns?", "lang": "en", "expected": ["tombeaux-saadiens:Faits:4"]},
+  {"question": "¿Hay que hacer cola en las tumbas saadíes?", "lang": "es", "expected": ["tombeaux-saadiens:Infos pratiques:1"]},
+  {"question": "Le jardin de la Ménara est-il gratuit ?", "lang": "fr", "expected": ["menara:Infos pratiques:0"]},
+  {"question": "What legend is told about the Menara basin?", "lang": "en", "expected": ["menara:Légendes:0"]},
+  {"question": "¿Quién creó los jardines de la Menara?", "lang": "es", "expected": ["menara:Faits:1"]},
+  {"question": "Qui a sauvé le jardin Majorelle ?", "lang": "fr", "expected": ["jardin-majorelle:Faits:3"]},
+  {"question": "Where can I buy official tickets for Jardin Majorelle?", "lang": "en", "expected": ["jardin-majorelle:Infos pratiques:0"]},
+  {"question": "¿Qué hay en el museo bereber del jardín Majorelle?", "lang": "es", "expected": ["jardin-majorelle:Faits:5"]}
 ]
