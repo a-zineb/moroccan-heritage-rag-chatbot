@@ -1,0 +1,819 @@
+{
+  "name": "f2_a",
+  "timestamp": "2026-11-24T15:55:48+00:00",
+  "questions_sha": "9ff0aca83e",
+  "filtrer_model": "openai/gpt-oss-20b",
+  "coordinator_prompt_sha": "1d19a3e1a7",
+  "raconter_prompt_sha": "a6b2fe0b6f",
+  "filtrer_prompt_sha": "02dc8122ed",
+  "rows": [
+    {
+      "id": "f01",
+      "question": "Quels monuments sont gratuits à Rabat ?",
+      "lang": "fr",
+      "expected_phase": "filtrer",
+      "expected_city": "rabat-sale",
+      "phase": "filtrer",
+      "city": "rabat-sale",
+      "activity": "histoire_monuments",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "kasbah-oudayas",
+        "mausolee-mohammed-v",
+        "tour-hassan"
+      ],
+      "items": [
+        {
+          "card_id": "kasbah-oudayas",
+          "name": "Kasbah des Oudayas",
+          "city": "rabat-sale",
+          "reason": "L’accès à la kasbah et au jardin andalou est gratuit.",
+          "sources": [
+            "S1"
+          ]
+        },
+        {
+          "card_id": "mausolee-mohammed-v",
+          "name": "Mausolée Mohammed V",
+          "city": "rabat-sale",
+          "reason": "L’entrée du mausolée est gratuite.",
+          "sources": [
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "card_id": "tour-hassan",
+          "name": "Tour Hassan",
+          "city": "rabat-sale",
+          "reason": "L’esplanade et le mausolée de la Tour Hassan sont gratuits.",
+          "sources": [
+            "S4",
+            "S5"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Top Tourist Attractions in Morocco (Ticket & Entrance Fee) — Online Booking Travel",
+          "url": "https://onlinebooking.travel/blog/morocco-attractions-ticket-entrance-fee/"
+        },
+        {
+          "id": "S2",
+          "title": "Mausoleum of Mohammed V (visitor information) — Barceló",
+          "url": "https://www.barcelo.com/guia-turismo/en/morocco/rabat/things-to-do/mausoleo-de-mohamed-v/"
+        },
+        {
+          "id": "S3",
+          "title": "Mausoleum of Mohammed V — Hertz Maroc",
+          "url": "https://en.hertz.ma/morocco/discover-morocco/heritage/mohammed-v-mausoleum"
+        },
+        {
+          "id": "S4",
+          "title": "Visiter Tour Hassan — Le Routard",
+          "url": "https://www.routard.com/fr/guide/afrique/maroc/cote-atlantique/rabat/tour-hassan"
+        },
+        {
+          "id": "S5",
+          "title": "La Tour Hassan, Rabat : guide pratique — Voyage Maroc",
+          "url": "https://www.voyage-maroc.com/guide-maroc/attraction/tour-hassan"
+        }
+      ],
+      "text": "Voici les lieux de mon guide à Rabat-Salé qui correspondent à votre demande :\n- **Kasbah des Oudayas** — L’accès à la kasbah et au jardin andalou est gratuit. [S1]\n- **Mausolée Mohammed V** — L’entrée du mausolée est gratuite. [S2, S3]\n- **Tour Hassan** — L’esplanade et le mausolée de la Tour Hassan sont gratuits. [S4, S5]",
+      "latency_s": 2.48,
+      "retried": false,
+      "routing_ok": true,
+      "filter_ok": true,
+      "why": ""
+    },
+    {
+      "id": "f02",
+      "question": "Which places are free to visit in Marrakech?",
+      "lang": "en",
+      "expected_phase": "filtrer",
+      "expected_city": "marrakech",
+      "phase": "filtrer",
+      "city": "marrakech",
+      "activity": "histoire_monuments",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "koutoubia",
+        "menara",
+        "jemaa-el-fna"
+      ],
+      "items": [
+        {
+          "card_id": "koutoubia",
+          "name": "Mosquée de la Koutoubia",
+          "city": "marrakech",
+          "reason": "The gardens and esplanade of the Koutoubia mosque are free to visit.",
+          "sources": [
+            "S1"
+          ]
+        },
+        {
+          "card_id": "menara",
+          "name": "Jardins de la Ménara",
+          "city": "marrakech",
+          "reason": "Entry to the Menara Gardens is free.",
+          "sources": [
+            "S2"
+          ]
+        },
+        {
+          "card_id": "jemaa-el-fna",
+          "name": "Place Jemaa el-Fna",
+          "city": "marrakech",
+          "reason": "The Place Jemaa el-Fna has no entrance fee.",
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Kutubiyya Mosque — TravelDojo",
+          "url": "https://www.traveldojo.com/kutubiyya-mosque"
+        },
+        {
+          "id": "S2",
+          "title": "Jardin de la Ménara à Marrakech — Vanupied",
+          "url": "https://www.vanupied.com/marrakech/parcs-marrakech/jardin-de-la-menara-a-marrakech-carte-postale-a-eviter-ouest.html"
+        }
+      ],
+      "text": "Here are the places in my guide in Marrakesh that match your request:\n- **Mosquée de la Koutoubia** — The gardens and esplanade of the Koutoubia mosque are free to visit. [S1]\n- **Jardins de la Ménara** — Entry to the Menara Gardens is free. [S2]\n- **Place Jemaa el-Fna** — The Place Jemaa el-Fna has no entrance fee.",
+      "latency_s": 1.58,
+      "retried": false,
+      "routing_ok": true,
+      "filter_ok": false,
+      "why": "not allowed ['jemaa-el-fna']"
+    },
+    {
+      "id": "f03",
+      "question": "¿Qué actividades de naturaleza hay en Chefchaouen para una familia?",
+      "lang": "es",
+      "expected_phase": "filtrer",
+      "expected_city": "chefchaouen",
+      "phase": "filtrer",
+      "city": "chefchaouen",
+      "activity": "nature",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "akchour",
+        "mosquee-espagnole",
+        "ras-el-maa"
+      ],
+      "items": [
+        {
+          "card_id": "akchour",
+          "name": "Cascades d'Akchour (parc national de Talassemtane)",
+          "city": "chefchaouen",
+          "reason": "Activités nature, adapté aux familles",
+          "sources": []
+        },
+        {
+          "card_id": "mosquee-espagnole",
+          "name": "Mosquée espagnole (mosquée Bouzaafar)",
+          "city": "chefchaouen",
+          "reason": "Activités nature, adapté aux familles",
+          "sources": []
+        },
+        {
+          "card_id": "ras-el-maa",
+          "name": "Source et cascade de Ras el-Maa",
+          "city": "chefchaouen",
+          "reason": "Activités nature, adapté aux familles",
+          "sources": []
+        }
+      ],
+      "sources": [],
+      "text": "Estos son los lugares de mi guía en Chefchaouen que corresponden a tu pregunta:\n- **Cascades d'Akchour (parc national de Talassemtane)** — Activités nature, adapté aux familles\n- **Mosquée espagnole (mosquée Bouzaafar)** — Activités nature, adapté aux familles\n- **Source et cascade de Ras el-Maa** — Activités nature, adapté aux familles",
+      "latency_s": 1.88,
+      "retried": false,
+      "routing_ok": true,
+      "filter_ok": true,
+      "why": ""
+    },
+    {
+      "id": "f04",
+      "question": "Que faire en famille à El Jadida ?",
+      "lang": "fr",
+      "expected_phase": "filtrer",
+      "expected_city": "el-jadida",
+      "phase": "filtrer",
+      "city": "el-jadida",
+      "activity": null,
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "cite-portugaise-mazagan",
+        "sidi-bouzid"
+      ],
+      "items": [
+        {
+          "card_id": "cite-portugaise-mazagan",
+          "name": "Cité portugaise de Mazagan",
+          "city": "el-jadida",
+          "reason": "La Cité portugaise de Mazagan est adaptée aux familles, avec des remparts à explorer et une promenade libre, sans frais d’entrée pour la balade dans les ruelles.",
+          "sources": []
+        },
+        {
+          "card_id": "sidi-bouzid",
+          "name": "Plage de Sidi Bouzid",
+          "city": "el-jadida",
+          "reason": "La plage de Sidi Bouzid est adaptée aux familles, avec un accès facile depuis El Jadida et des restaurants de fruits de mer à proximité.",
+          "sources": []
+        }
+      ],
+      "sources": [],
+      "text": "Voici les lieux de mon guide à El Jadida qui correspondent à votre demande :\n- **Cité portugaise de Mazagan** — La Cité portugaise de Mazagan est adaptée aux familles, avec des remparts à explorer et une promenade libre, sans frais d’entrée pour la balade dans les ruelles.\n- **Plage de Sidi Bouzid** — La plage de Sidi Bouzid est adaptée aux familles, avec un accès facile depuis El Jadida et des restaurants de fruits de mer à proximité.",
+      "latency_s": 1.67,
+      "retried": false,
+      "routing_ok": true,
+      "filter_ok": false,
+      "why": "missing ['moulay-abdallah', 'oualidia']"
+    },
+    {
+      "id": "f05",
+      "question": "Where can I try local food in El Jadida?",
+      "lang": "en",
+      "expected_phase": "filtrer",
+      "expected_city": "el-jadida",
+      "phase": "filtrer",
+      "city": "el-jadida",
+      "activity": "gastronomie",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "oualidia",
+        "sidi-bouzid"
+      ],
+      "items": [
+        {
+          "card_id": "oualidia",
+          "name": "Lagune d'Oualidia",
+          "city": "el-jadida",
+          "reason": "Manger: on the corniche, small blue awning huts sell oysters and seafood at low prices.",
+          "sources": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "card_id": "sidi-bouzid",
+          "name": "Plage de Sidi Bouzid",
+          "city": "el-jadida",
+          "reason": "Manger: several fish and seafood restaurants line the beach, such as Requin Bleu, also serving breakfast.",
+          "sources": [
+            "S3",
+            "S4"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Oualidia — Bewildered in Morocco (2025)",
+          "url": "https://bewilderedinmorocco.com/?p=6063"
+        },
+        {
+          "id": "S2",
+          "title": "The Moroccan oyster destination you've never heard of — National Geographic (2024)",
+          "url": "https://www.nationalgeographic.com/travel/article/oualidia-moroccan-oyster-destination"
+        },
+        {
+          "id": "S3",
+          "title": "El Jadida, beaches — Visit Morocco (ONMT)",
+          "url": "https://visitmorocco.com/en/viagem/el-jadida/praia"
+        },
+        {
+          "id": "S4",
+          "title": "Requin Bleu — Fodor's",
+          "url": "https://fodors.fodors.com/world/africa-and-middle-east/morocco/the-northern-atlantic-coast/restaurants/reviews/requin-blue-4655716"
+        }
+      ],
+      "text": "Here are the places in my guide in El Jadida that match your request:\n- **Lagune d'Oualidia** — Manger: on the corniche, small blue awning huts sell oysters and seafood at low prices. [S1, S2]\n- **Plage de Sidi Bouzid** — Manger: several fish and seafood restaurants line the beach, such as Requin Bleu, also serving breakfast. [S3, S4]",
+      "latency_s": 1.78,
+      "retried": false,
+      "routing_ok": true,
+      "filter_ok": true,
+      "why": ""
+    },
+    {
+      "id": "f06",
+      "question": "¿Qué sitios de naturaleza puedo visitar en Tánger?",
+      "lang": "es",
+      "expected_phase": "filtrer",
+      "expected_city": "tangier",
+      "phase": "filtrer",
+      "city": "tangier",
+      "activity": "nature",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "cap-spartel",
+        "grottes-hercule",
+        "tombeaux-pheniciens"
+      ],
+      "items": [
+        {
+          "card_id": "cap-spartel",
+          "name": "Cap Spartel et son phare",
+          "city": "tangier",
+          "reason": "El Cap Spartel ofrece actividades de naturaleza y es accesible para familias, parejas y aventureros.",
+          "sources": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "card_id": "grottes-hercule",
+          "name": "Grottes d'Hercule",
+          "city": "tangier",
+          "reason": "Las Grottes d'Hercule son un sitio de naturaleza con horarios de 8h hasta el crepúsculo y entrada paga.",
+          "sources": [
+            "S5",
+            "S6",
+            "S7"
+          ]
+        },
+        {
+          "card_id": "tombeaux-pheniciens",
+          "name": "Tombeaux phéniciens (nécropole de Hafa)",
+          "city": "tangier",
+          "reason": "Los Tombeaux phéniciens son un sitio de naturaleza abierto al público y accesible libremente.",
+          "sources": [
+            "S8",
+            "S9"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Cap Spartel à Tanger — Vanupied",
+          "url": "https://www.vanupied.com/maroc/guide-tanger/cap-spartel-a-tanger.html"
+        },
+        {
+          "id": "S2",
+          "title": "À Tanger, le phare du cap Spartel est réhabilité : un musée y ouvre ses portes — Le360 (2021)",
+          "url": "https://fr.le360.ma/culture/video-a-tanger-vieux-dun-siecle-et-demi-le-phare-du-cap-spartel-est-rehabilite-un-musee-y-ouvre-ses-241094"
+        },
+        {
+          "id": "S3",
+          "title": "Le phare de cap Spartel, candidat au prix du phare patrimonial 2022 — Le360",
+          "url": "https://fr.le360.ma/societe/le-phare-de-cap-spartel-candidat-pour-le-prix-du-phare-patrimonial-de-lannee-2022-255945/"
+        },
+        {
+          "id": "S4",
+          "title": "Cap Spartel, Tanger — Cityzeum",
+          "url": "https://www.cityzeum.com/cap-spartel"
+        },
+        {
+          "id": "S5",
+          "title": "Grotte d'Hercule à Tanger — Vanupied",
+          "url": "https://www.vanupied.com/maroc/guide-tanger/grotte-d-hercule-a-tanger.html"
+        },
+        {
+          "id": "S6",
+          "title": "Grottes d'Hercule (entrée) — Barceló",
+          "url": "https://www.barcelo.com/guia-turismo/fr/maroc/tanger/a-voir-et-a-faire/grottes-hercule/"
+        },
+        {
+          "id": "S7",
+          "title": "Grottes d'Hercule — Lonely Planet (FR)",
+          "url": "https://www.lonelyplanet.fr/poi/maroc-cotemediterraneenneetrifmaroccg-grottes-dhercule"
+        },
+        {
+          "id": "S8",
+          "title": "Nécropole punico-romaine de Hafa à Tanger — Vanupied",
+          "url": "https://www.vanupied.com/maroc/guide-tanger/necropole-punico-romaine-de-hafa-a-tanger-plus-belle-vue-sur-le-detroit-de-gibraltar.html"
+        },
+        {
+          "id": "S9",
+          "title": "À Tanger, des tombes millénaires sont transformées en dépotoir — Le360",
+          "url": "https://fr.le360.ma/societe/a-tanger-des-tombes-millenaires-sont-transformees-en-depotoir_HCQKJW3E7VCH5NSOGEI4PPL33I/"
+        }
+      ],
+      "text": "Estos son los lugares de mi guía en Tánger que corresponden a tu pregunta:\n- **Cap Spartel et son phare** — El Cap Spartel ofrece actividades de naturaleza y es accesible para familias, parejas y aventureros. [S1, S2, S3, S4]\n- **Grottes d'Hercule** — Las Grottes d'Hercule son un sitio de naturaleza con horarios de 8h hasta el crepúsculo y entrada paga. [S5, S6, S7]\n- **Tombeaux phéniciens (nécropole de Hafa)** — Los Tombeaux phéniciens son un sitio de naturaleza abierto al público y accesible libremente. [S8, S9]",
+      "latency_s": 4.06,
+      "retried": true,
+      "routing_ok": true,
+      "filter_ok": true,
+      "why": ""
+    },
+    {
+      "id": "f07",
+      "question": "Quels lieux sont fermés le mardi à Tanger ?",
+      "lang": "fr",
+      "expected_phase": "filtrer",
+      "expected_city": "tangier",
+      "phase": "filtrer",
+      "city": "tangier",
+      "activity": null,
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "kasbah-tanger"
+      ],
+      "items": [
+        {
+          "card_id": "kasbah-tanger",
+          "name": "Kasbah de Tanger et musée Dar el-Makhzen",
+          "city": "tangier",
+          "reason": "Le musée Dar el-Makhzen est fermé le mardi",
+          "sources": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Musée de la Kasbah des cultures méditerranéennes — Lonely Planet (FR)",
+          "url": "https://www.lonelyplanet.fr/poi/musee-de-la-kasbah-des-cultures-mediterraneennes"
+        }
+      ],
+      "text": "Voici les lieux de mon guide à Tanger qui correspondent à votre demande :\n- **Kasbah de Tanger et musée Dar el-Makhzen** — Le musée Dar el-Makhzen est fermé le mardi [S1]",
+      "latency_s": 7.96,
+      "retried": true,
+      "routing_ok": true,
+      "filter_ok": true,
+      "why": ""
+    },
+    {
+      "id": "f08",
+      "question": "Chellah ou Kasbah des Oudayas, laquelle est la plus adaptée à une famille ?",
+      "lang": "fr",
+      "expected_phase": "comparer",
+      "expected_city": "rabat-sale",
+      "phase": "comparer",
+      "city": "rabat-sale",
+      "activity": "histoire_monuments",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "chellah",
+        "kasbah-oudayas"
+      ],
+      "items": [
+        {
+          "card_id": "chellah",
+          "name": "Chellah",
+          "city": "rabat-sale",
+          "reason": "Chellah est adapté aux familles, car il est gratuit pour les moins de 12 ans et possède le profil famille.",
+          "sources": [
+            "S1"
+          ]
+        },
+        {
+          "card_id": "kasbah-oudayas",
+          "name": "Kasbah des Oudayas",
+          "city": "rabat-sale",
+          "reason": "La Kasbah des Oudayas est adaptée aux familles, car l’accès à la kasbah et au jardin andalou est gratuit et elle possède le profil famille.",
+          "sources": [
+            "S2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Chellah Rabat: Photos, Access & Tips 2026 — MaJourneys",
+          "url": "https://majourneys.com/en/rabat/locations/chellah"
+        },
+        {
+          "id": "S2",
+          "title": "Top Tourist Attractions in Morocco (Ticket & Entrance Fee) — Online Booking Travel",
+          "url": "https://onlinebooking.travel/blog/morocco-attractions-ticket-entrance-fee/"
+        }
+      ],
+      "text": "Voici les lieux de mon guide à Rabat-Salé qui correspondent à votre demande :\n- **Chellah** — Chellah est adapté aux familles, car il est gratuit pour les moins de 12 ans et possède le profil famille. [S1]\n- **Kasbah des Oudayas** — La Kasbah des Oudayas est adaptée aux familles, car l’accès à la kasbah et au jardin andalou est gratuit et elle possède le profil famille. [S2]",
+      "latency_s": 11.72,
+      "retried": true,
+      "routing_ok": true,
+      "filter_ok": true,
+      "why": ""
+    },
+    {
+      "id": "f09",
+      "question": "What are the best things to see in Fez?",
+      "lang": "en",
+      "expected_phase": "filtrer",
+      "expected_city": "fes",
+      "phase": "filtrer",
+      "city": "fes",
+      "activity": "histoire_monuments",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": "R2",
+      "card_ids": [],
+      "items": [],
+      "sources": [],
+      "text": "I don't have verified places in Fez in my guide yet, and I'd rather not make anything up.",
+      "latency_s": 0.71,
+      "retried": false,
+      "routing_ok": true,
+      "filter_ok": true,
+      "why": ""
+    },
+    {
+      "id": "f10",
+      "question": "¿Qué monumentos gratuitos hay en Marruecos?",
+      "lang": "es",
+      "expected_phase": "filtrer",
+      "expected_city": null,
+      "phase": "filtrer",
+      "city": null,
+      "activity": "histoire_monuments",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": "R1",
+      "card_ids": [],
+      "items": [],
+      "sources": [],
+      "text": "Para darte una lista, necesito una ciudad. Por ahora mi guía cubre: Tánger, Chefchaouen, Rabat-Salé, El Jadida, Marrakech. ¿Cuál te interesa?",
+      "latency_s": 0.94,
+      "retried": false,
+      "routing_ok": true,
+      "filter_ok": true,
+      "why": ""
+    },
+    {
+      "id": "f11",
+      "question": "Quels lieux sont gratuits à Chefchaouen ?",
+      "lang": "fr",
+      "expected_phase": "filtrer",
+      "expected_city": "chefchaouen",
+      "phase": "filtrer",
+      "city": "chefchaouen",
+      "activity": "histoire_monuments",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "pont-de-dieu"
+      ],
+      "items": [
+        {
+          "card_id": "pont-de-dieu",
+          "name": "Pont de Dieu (Akchour)",
+          "city": "chefchaouen",
+          "reason": "Le Pont de Dieu est gratuit et sans restriction d'accès.",
+          "sources": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Pont de Dieu — Showcaves",
+          "url": "https://showcaves.com/english/ma/karst/PontDeDieu.html"
+        }
+      ],
+      "text": "Voici les lieux de mon guide à Chefchaouen qui correspondent à votre demande :\n- **Pont de Dieu (Akchour)** — Le Pont de Dieu est gratuit et sans restriction d'accès. [S1]",
+      "latency_s": 1.8,
+      "retried": false,
+      "routing_ok": true,
+      "filter_ok": true,
+      "why": ""
+    },
+    {
+      "id": "f12",
+      "question": "Which places in Tangier are good for a couple who love history?",
+      "lang": "en",
+      "expected_phase": "filtrer",
+      "expected_city": "tangier",
+      "phase": "filtrer",
+      "city": "tangier",
+      "activity": "histoire_monuments",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "kasbah-tanger",
+        "legation-americaine",
+        "medina-tanger"
+      ],
+      "items": [
+        {
+          "card_id": "kasbah-tanger",
+          "name": "Kasbah de Tanger et musée Dar el-Makhzen",
+          "city": "tangier",
+          "reason": "The Kasbah de Tanger offers a museum and historic palace, suitable for couples who love history.",
+          "sources": [
+            "S1"
+          ]
+        },
+        {
+          "card_id": "legation-americaine",
+          "name": "Légation américaine de Tanger",
+          "city": "tangier",
+          "reason": "The Légation américaine de Tanger is a historic palace turned museum, ideal for couples interested in history.",
+          "sources": [
+            "S2"
+          ]
+        },
+        {
+          "card_id": "medina-tanger",
+          "name": "Médina de Tanger (Grand et Petit Socco)",
+          "city": "tangier",
+          "reason": "The Médina de Tanger is a historic area with museums and historic sites, fitting for couples who love history.",
+          "sources": [
+            "S3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Musée de la Kasbah des cultures méditerranéennes — Lonely Planet (FR)",
+          "url": "https://www.lonelyplanet.fr/poi/musee-de-la-kasbah-des-cultures-mediterraneennes"
+        },
+        {
+          "id": "S2",
+          "title": "Tangier American Legation — Barceló",
+          "url": "https://www.barcelo.com/guia-turismo/en/?p=610853"
+        },
+        {
+          "id": "S3",
+          "title": "Médina de Tanger (durée de visite) — Barceló",
+          "url": "https://www.barcelo.com/guia-turismo/fr/?p=650642"
+        }
+      ],
+      "text": "Here are the places in my guide in Tangier that match your request:\n- **Kasbah de Tanger et musée Dar el-Makhzen** — The Kasbah de Tanger offers a museum and historic palace, suitable for couples who love history. [S1]\n- **Légation américaine de Tanger** — The Légation américaine de Tanger is a historic palace turned museum, ideal for couples interested in history. [S2]\n- **Médina de Tanger (Grand et Petit Socco)** — The Médina de Tanger is a historic area with museums and historic sites, fitting for couples who love history. [S3]",
+      "latency_s": 1.56,
+      "retried": false,
+      "routing_ok": true,
+      "filter_ok": false,
+      "why": "missing ['tombeaux-pheniciens']"
+    },
+    {
+      "id": "f13",
+      "question": "¿Qué sitios de Tánger son accesibles en silla de ruedas?",
+      "lang": "es",
+      "expected_phase": "filtrer",
+      "expected_city": "tangier",
+      "phase": "filtrer",
+      "city": "tangier",
+      "activity": null,
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "kasbah-tanger"
+      ],
+      "items": [
+        {
+          "card_id": "kasbah-tanger",
+          "name": "Kasbah de Tanger et musée Dar el-Makhzen",
+          "city": "tangier",
+          "reason": "El museo es accesible a personas con movilidad reducida.",
+          "sources": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Musée de la Kasbah des cultures méditerranéennes — Lonely Planet (FR)",
+          "url": "https://www.lonelyplanet.fr/poi/musee-de-la-kasbah-des-cultures-mediterraneennes"
+        }
+      ],
+      "text": "Estos son los lugares de mi guía en Tánger que corresponden a tu pregunta:\n- **Kasbah de Tanger et musée Dar el-Makhzen** — El museo es accesible a personas con movilidad reducida. [S1]",
+      "latency_s": 2.65,
+      "retried": false,
+      "routing_ok": true,
+      "filter_ok": true,
+      "why": ""
+    },
+    {
+      "id": "f14",
+      "question": "¿Ras el-Maa o la mezquita española, cuál es más adecuada para una familia?",
+      "lang": "es",
+      "expected_phase": "comparer",
+      "expected_city": "chefchaouen",
+      "phase": "comparer",
+      "city": null,
+      "activity": "histoire_monuments",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": "R1",
+      "card_ids": [],
+      "items": [],
+      "sources": [],
+      "text": "Para darte una lista, necesito una ciudad. Por ahora mi guía cubre: Tánger, Chefchaouen, Rabat-Salé, El Jadida, Marrakech. ¿Cuál te interesa?",
+      "latency_s": 1.33,
+      "retried": false,
+      "routing_ok": false,
+      "filter_ok": null,
+      "why": "not scored (routing miss)"
+    },
+    {
+      "id": "f15",
+      "question": "Where can I watch the sunset in Tangier?",
+      "lang": "en",
+      "expected_phase": "filtrer",
+      "expected_city": "tangier",
+      "phase": "filtrer",
+      "city": "tangier",
+      "activity": "nature",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "filtrer",
+      "fallbacks": [],
+      "errors": [],
+      "refusal": null,
+      "card_ids": [
+        "tombeaux-pheniciens"
+      ],
+      "items": [
+        {
+          "card_id": "tombeaux-pheniciens",
+          "name": "Tombeaux phéniciens (nécropole de Hafa)",
+          "city": "tangier",
+          "reason": "Best moment is at sunset for a view of the Strait of Gibraltar.",
+          "sources": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Nécropole punico-romaine de Hafa à Tanger — Vanupied",
+          "url": "https://www.vanupied.com/maroc/guide-tanger/necropole-punico-romaine-de-hafa-a-tanger-plus-belle-vue-sur-le-detroit-de-gibraltar.html"
+        },
+        {
+          "id": "S2",
+          "title": "Phoenician tombs — Communes Maroc",
+          "url": "https://www.communesmaroc.com/en/commune/tanger/spot/view/les-tombes-pheniciennes"
+        }
+      ],
+      "text": "Here are the places in my guide in Tangier that match your request:\n- **Tombeaux phéniciens (nécropole de Hafa)** — Best moment is at sunset for a view of the Strait of Gibraltar. [S1, S2]",
+      "latency_s": 2.64,
+      "retried": false,
+      "routing_ok": true,
+      "filter_ok": true,
+      "why": ""
+    }
+  ]
+}
