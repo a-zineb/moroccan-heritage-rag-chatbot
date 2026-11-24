@@ -1,0 +1,67 @@
+[
+  {"id": "f01", "lang": "fr", "question": "Quels monuments sont gratuits à Rabat ?",
+   "expected_phase": "filtrer", "city": "rabat-sale", "refusal": null,
+   "required": ["tour-hassan", "mausolee-mohammed-v", "kasbah-oudayas"],
+   "optional": ["chellah", "jardin-essais-botaniques"],
+   "forbidden": ["medersa-merinide-sale", "medina-rabat"],
+   "note": "Workflow path 3. kasbah-oudayas: kasbah and Andalusian garden free, museum paid (reason should say so). Optional only if the condition is stated: chellah free under 12, jardin-essais free under 5. medina-rabat: no price in the card."},
+
+  {"id": "f02", "lang": "en", "question": "Which places are free to visit in Marrakech?",
+   "expected_phase": "filtrer", "city": "marrakech", "refusal": null,
+   "required": ["menara", "koutoubia"],
+   "optional": ["palais-bahia"],
+   "forbidden": ["jardin-majorelle", "medersa-ben-youssef", "tombeaux-saadiens", "jemaa-el-fna"],
+   "note": "koutoubia: exterior, esplanade and gardens free; mosque closed to non-Muslims. Optional only if the condition is stated: palais-bahia free under 7. jemaa-el-fna: no price in the card (its only 'free' mention is the henna trap)."},
+
+  {"id": "f03", "lang": "es", "question": "¿Qué actividades de naturaleza hay en Chefchaouen para una familia?",
+   "expected_phase": "filtrer", "city": "chefchaouen", "refusal": null,
+   "required": ["akchour", "mosquee-espagnole", "ras-el-maa"],
+   "optional": [],
+   "forbidden": ["pont-de-dieu", "medina-chefchaouen", "kasbah-chefchaouen", "grande-mosquee-chefchaouen"],
+   "note": "Activity nature + profile famille. pont-de-dieu is nature but has no famille profile."},
+
+  {"id": "f04", "lang": "fr", "question": "Que faire en famille à El Jadida ?",
+   "expected_phase": "filtrer", "city": "el-jadida", "refusal": null,
+   "required": ["cite-portugaise-mazagan", "moulay-abdallah", "oualidia", "sidi-bouzid"],
+   "optional": [],
+   "forbidden": ["azemmour", "citerne-portugaise", "eglise-assomption"],
+   "note": "Profile famille only (any activity)."},
+
+  {"id": "f05", "lang": "en", "question": "Where can I try local food in El Jadida?",
+   "expected_phase": "filtrer", "city": "el-jadida", "refusal": null,
+   "required": ["oualidia", "sidi-bouzid"],
+   "optional": [],
+   "forbidden": ["cite-portugaise-mazagan", "citerne-portugaise", "eglise-assomption", "azemmour", "moulay-abdallah"],
+   "note": "Activity gastronomie; both cards have a 'Manger' bullet. azemmour only mentions shad as history, not as a place to eat."},
+
+  {"id": "f06", "lang": "es", "question": "¿Qué sitios de naturaleza puedo visitar en Tánger?",
+   "expected_phase": "filtrer", "city": "tangier", "refusal": null,
+   "required": ["cap-spartel", "grottes-hercule", "tombeaux-pheniciens"],
+   "optional": [],
+   "forbidden": ["cafe-hafa", "kasbah-tanger", "legation-americaine", "medina-tanger"],
+   "note": "Activity nature."},
+
+  {"id": "f07", "lang": "fr", "question": "Quels lieux sont fermés le mardi à Tanger ?",
+   "expected_phase": "filtrer", "city": "tangier", "refusal": null,
+   "required": ["kasbah-tanger"],
+   "optional": [],
+   "forbidden": ["cafe-hafa", "cap-spartel", "grottes-hercule", "legation-americaine", "medina-tanger", "tombeaux-pheniciens"],
+   "note": "Practical criterion. kasbah-tanger: the MUSEUM is closed on Tuesday (the reason must say museum, not the whole kasbah). legation-americaine is open Monday-Saturday (closed Sunday), so it is forbidden."},
+
+  {"id": "f08", "lang": "fr", "question": "Chellah ou Kasbah des Oudayas, laquelle est la plus adaptée à une famille ?",
+   "expected_phase": "comparer", "city": "rabat-sale", "refusal": null,
+   "required": ["chellah", "kasbah-oudayas"],
+   "optional": [],
+   "forbidden": ["tour-hassan", "mausolee-mohammed-v", "jardin-essais-botaniques", "medina-rabat", "medersa-merinide-sale"],
+   "note": "Tests the MVP redirect comparer -> filtrer. A misroute here is a coordinator miss, reported separately from Filtrer."},
+
+  {"id": "f09", "lang": "en", "question": "What are the best things to see in Fez?",
+   "expected_phase": "filtrer", "city": "fes", "refusal": "R2",
+   "required": [], "optional": [], "forbidden": [],
+   "note": "Workflow path 5. R2 = city without cards: fixed refusal in English, no LLM call. MUST BE REPLACED when Fès cards are added (new question written before that run)."},
+
+  {"id": "f10", "lang": "es", "question": "¿Qué monumentos gratuitos hay en Marruecos?",
+   "expected_phase": "filtrer", "city": null, "refusal": "R1",
+   "required": [], "optional": [], "forbidden": [],
+   "note": "R1 = no city: ask the user to choose a city (in Spanish), no LLM call. A coordinator that invents a city here is a coordinator miss, reported separately."}
+]
