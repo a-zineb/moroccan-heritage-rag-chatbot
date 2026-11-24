@@ -82,4 +82,4 @@ last_verified: 2026-11-22
 - Accès : dans la médina de Salé, à côté de l'entrée de la Grande Mosquée. [S4, S6]
 - À voir : depuis l'étage, on peut monter sur le toit plat, avec une vue sur Salé et sur Rabat ; l'usage est de laisser un petit pourboire au gardien. [S6, S7]
 - Meilleure période : le matin en semaine, quand il y a moins de monde. [S10]
-- Étiquette : la médersa jouxte une mosquée en activité ; tenue correcte et discrétion recommandées.
+- Bon à savoir : la médersa est juste à côté de la Grande Mosquée, dont l'accès est réservé aux fidèles ; selon un reportage de 2025, la mosquée était alors fermée pour rénovation depuis trois ans (à vérifier). [S3, S14]

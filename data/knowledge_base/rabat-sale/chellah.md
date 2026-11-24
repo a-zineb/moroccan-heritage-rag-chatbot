@@ -68,4 +68,3 @@ last_verified: 2026-11-15
 - Tarif : environ 70 MAD pour un adulte ; moitié prix pour les Marocains et les résidents ; gratuit pour les moins de 12 ans ; visite audioguidée environ 120 MAD. Paiement en espèces. [S7, S8]
 - Accès : au sud-est du centre, à environ 25 minutes à pied de la Tour Hassan, ou en petit taxi. [S9]
 - Meilleure période : le printemps (mars-mai) pour les cigognes ; tôt le matin ou en fin d'après-midi. Prévoir 1h30 à 2h. [S7, S8]
-- Étiquette : site funéraire et lieu de dévotion populaire, rester discret près des tombes et du bassin.

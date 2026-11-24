@@ -58,6 +58,9 @@ sources:
   - id: S15
     title: "National Museum of Jewelry, Oudaya — Rabat Roots"
     url: "https://rabatroots.com/en/experiences/culturelle/national-museum-of-jewelry-oudaya-693d4fbe87fdddd409af7abe"
+  - id: S16
+    title: "Kasbah des Oudayas : préparer sa visite à Rabat — City Voyager Hub"
+    url: "https://cityvoyagerhub.com/fr/culture-locale/kasbah-oudayas-rabat-visite/"
 last_verified: 2026-11-15
 ---
 
@@ -80,5 +83,5 @@ last_verified: 2026-11-15
 - Tarif de la kasbah : l'accès à la kasbah et au jardin andalou est gratuit. [S9]
 - Tarif du Musée national de la Parure : environ 60 MAD pour un adulte, 15 MAD pour un mineur, moitié prix pour les Marocains et les résidents ; billets uniquement sur place. [S13, S15]
 - Accès : adresse avenue Hassan II, sur le promontoire au-dessus de l'embouchure du Bouregreg. [S1, S9]
-- Meilleure période : tôt le matin, quand les ruelles sont calmes.
-- Étiquette : la kasbah est un quartier habité ; respecter la tranquillité des habitants et demander avant de photographier quelqu'un.
+- Durée : prévoir une vraie matinée ou un après-midi pour voir plus que la porte (ruelles, jardin andalou, vue sur l'estuaire). [S16]
+- Bon à savoir : la kasbah est un quartier habité, avec des logements autant que des lieux de visite ; respecter la tranquillité des habitants. [S16]
