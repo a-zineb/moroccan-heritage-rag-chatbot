@@ -138,6 +138,7 @@ def show(q: dict, row: dict) -> None:
     print(f"verifier {mark[row['verifier_ok']]}: expected {q['expected_verdict']} {q['evidence_any']}, "
           f"got {row['verdict']} {row['evidence']} (model {row['model_verdict']} {row['model_evidence']})"
           f"  {row['why']}")
+    print(f"checked card: {row.get('checked_card_id')}")
     print(f"latency {row['latency_s']} s{'  (includes an [llm] retry wait: not scored)' if row['retried'] else ''}")
     print("--- answer (hand check: explanation vs quoted bullets) ---")
     print(row["text"])
@@ -164,6 +165,7 @@ def _ask(wf, q: dict) -> dict:
            "verdict": r.get("verdict"), "model_verdict": r.get("model_verdict"),
            "evidence": r.get("evidence", []), "model_evidence": r.get("model_evidence", []),
            "verifier_flags": r.get("verifier_flags", []), "card_ids": r.get("card_ids", []),
+           "checked_card_id": r.get("checked_card_id"),   # the card checked, also on not_in_sources
            "text": r["text"], "latency_s": r["latency_s"],
            "retried": "[llm]" in buf.getvalue(), **score(q, r)}
     show(q, row)
