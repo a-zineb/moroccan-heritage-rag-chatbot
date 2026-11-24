@@ -4,10 +4,12 @@ import yaml
 from pydantic import ValidationError
 
 from app.kb.schema import Card, CardMeta
+from app.rag.chunker import SOURCE_TAGS
 
 # genaitext/data/knowledge_base, found from this file's own location
 KB_DIR = Path(__file__).resolve().parents[3] / "data" / "knowledge_base"
 REQUIRED_SECTIONS = {"Faits", "Infos pratiques"}
+NO_LEGEND = "(aucune légende vérifiée pour ce lieu)"   # placeholder bullet: has no source by design
 
 
 def parse_card(path: Path) -> Card:
@@ -55,6 +57,30 @@ def load_cards(kb_dir: Path = KB_DIR) -> tuple[list[Card], list[tuple[Path, Exce
     return cards, errors
 
 
+def _bullets(card: Card) -> list[tuple[str, str]]:
+    """(section, bullet text) for every "- " line, read the same way as the chunker."""
+    return [(section, line[2:].strip())
+            for section, body in card.sections.items()
+            for line in body.splitlines() if line.startswith("- ")]
+
+
+def untagged_bullets(card: Card) -> list[tuple[str, str]]:
+    """(section, bullet) for every bullet with no [S…] tag (the placeholder legend line excepted)."""
+    return [(s, b) for s, b in _bullets(card) if b != NO_LEGEND and not SOURCE_TAGS.search(b)]
+
+
+def invalid_tags(card: Card) -> list[tuple[str, str, list[str]]]:
+    """(section, bullet, bad tags) for every bullet citing a tag that is not in the card's sources."""
+    known = {s.id for s in card.meta.sources}
+    out = []
+    for s, b in _bullets(card):
+        tags = [t.strip() for group in SOURCE_TAGS.findall(b) for t in group.split(",")]
+        bad = [t for t in tags if t not in known]
+        if bad:
+            out.append((s, b, bad))
+    return out
+
+
 if __name__ == "__main__":
     cards, errors = load_cards()
     print(f"{len(cards)} cards loaded, {len(errors)} errors")
@@ -67,3 +93,15 @@ if __name__ == "__main__":
     for c in cards:
         if c.meta.leads_to and c.meta.leads_to not in ids:
             print(f"\nWARNING {c.meta.id}: leads_to '{c.meta.leads_to}' is not a card yet")
+
+    # every bullet should cite a source (warning only: the card still loads and is indexed)
+    untagged = [(c.meta.id, s, b) for c in cards for s, b in untagged_bullets(c)]
+    for card_id, section, bullet in untagged:
+        print(f"\nWARNING {card_id} [{section}]: bullet without a source tag: {bullet}")
+    print(f"\n{len(untagged)} bullet(s) without a source tag")
+
+    # every tag must be one of the card's sources (warning only)
+    invalid = [(c.meta.id, s, b, bad) for c in cards for s, b, bad in invalid_tags(c)]
+    for card_id, section, bullet, bad in invalid:
+        print(f"\nWARNING {card_id} [{section}]: tag(s) {bad} not in the card's sources: {bullet}")
+    print(f"\n{len(invalid)} bullet(s) with a tag not in the card's sources")
