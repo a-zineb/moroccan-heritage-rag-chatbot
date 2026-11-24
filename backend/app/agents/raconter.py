@@ -83,8 +83,8 @@ class Raconter:
                      context=context, bridge=bridge, raw_text=raw_text)
 
     def run(self, question: str, language: str = "fr",
-            city: str | None = None, k: int = 5) -> Story:
-        hits = self.retriever.search(question, k=k, city=city)
+            city: str | None = None, k: int = 5, bm25_weight: float = 1.0) -> Story:
+        hits = self.retriever.search(question, k=k, city=city, bm25_weight=bm25_weight)
         if not hits:
             return self._refusal(language, chunk_ids=[], hit_ids=[], usage={},
                                  context="", bridge=None, raw_text="")

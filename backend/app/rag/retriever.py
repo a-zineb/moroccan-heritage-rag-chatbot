@@ -6,6 +6,13 @@ from qdrant_client import QdrantClient, models
 from app.rag.embedder import CACHE_DIR, Embedder
 from app.rag.indexer import COLLECTION, SPARSE_MODEL, get_client
 
+NON_FR_BM25_WEIGHT = 0.5   # variant (e): BM25 counts half for non-French questions (cards are French)
+
+
+def bm25_weight_for(language: str | None) -> float:
+    """BM25 weight for a question language; None (language unknown) keeps plain RRF."""
+    return 1.0 if language in (None, "fr") else NON_FR_BM25_WEIGHT
+
 
 @dataclass
 class Hit:

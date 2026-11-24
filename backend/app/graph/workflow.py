@@ -4,7 +4,6 @@ from pathlib import Path
 from typing import TypedDict
 
 import yaml
-from langgraph.graph import END, START, StateGraph
 
 from app.agents.coordinator import PROMPT_PATH as COORDINATOR_PROMPT
 from app.agents.coordinator import CONFIDENCE_THRESHOLD, Coordinator, Routing, choose_agent
@@ -12,10 +11,19 @@ from app.agents.raconter import PROMPT_PATH as RACONTER_PROMPT
 from app.agents.raconter import Raconter
 from app.db.routing_log import RoutingLogger
 from app.llm.client import LLMError
+from app.rag.retriever import bm25_weight_for
 
 MESSAGES_PATH = Path(__file__).resolve().parents[1] / "prompts" / "messages.yaml"
 BUILT_AGENTS = {"raconter"}   # agents that exist today; any other agent falls back to raconter
 DEFAULT_LANGUAGE = "fr"       # only used when the coordinator fails; the API will pass the UI language
+
+# The flow, for the report (was drawn by LangGraph's draw_mermaid before it was blocked).
+MERMAID = """graph TD;
+    __start__ --> coordinator;
+    coordinator -.-> raconter;
+    coordinator -.-> hors_sujet;
+    raconter --> __end__;
+    hors_sujet --> __end__;"""
 
 
 class State(TypedDict, total=False):
@@ -30,6 +38,7 @@ class State(TypedDict, total=False):
     answered: bool
     sources: list[dict]
     card_id: str | None
+    bm25_weight: float        # retrieval weight used by raconter (1.0 = plain RRF)
 
 
 def _sha(path: Path) -> str:
@@ -46,16 +55,8 @@ class Workflow:
         self.prompt_shas = {"coordinator_prompt_sha": _sha(COORDINATOR_PROMPT),
                             "raconter_prompt_sha": _sha(RACONTER_PROMPT)}
         self.messages = yaml.safe_load(MESSAGES_PATH.read_text(encoding="utf-8"))
-
-        graph = StateGraph(State)
-        graph.add_node("coordinator", self._coordinate)
-        graph.add_node("raconter", self._raconter)
-        graph.add_node("hors_sujet", self._off_topic)
-        graph.add_edge(START, "coordinator")
-        graph.add_conditional_edges("coordinator", lambda s: s["agent"], ["raconter", "hors_sujet"])
-        graph.add_edge("raconter", END)
-        graph.add_edge("hors_sujet", END)
-        self.graph = graph.compile()
+        # agent name -> node; the coordinator node always runs first
+        self.nodes = {"raconter": self._raconter, "hors_sujet": self._off_topic}
 
     def _language(self, state: State) -> str:
         routing = state.get("routing")
@@ -82,16 +83,21 @@ class Workflow:
     def _raconter(self, state: State) -> dict:
         routing = state.get("routing")
         language = self._language(state)
+        # weight from the DETECTED language only; coordinator error -> None -> plain RRF
+        bm25_weight = bm25_weight_for(routing.language if routing else None)
         try:
             story = self.raconter.run(state["question"], language=language,
-                                      city=routing.city if routing else None)
+                                      city=routing.city if routing else None,
+                                      bm25_weight=bm25_weight)
         except LLMError as e:
             return {"text": self.messages["unavailable"][language], "answered": False,
                     "sources": [], "card_id": None,
+                    "bm25_weight": bm25_weight,
                     "fallbacks": state["fallbacks"] + ["agent_error"],
                     "errors": state["errors"] + [str(e)]}
         return {"text": story.text, "answered": story.answered,
-                "sources": story.sources, "card_id": story.card_id}
+                "sources": story.sources, "card_id": story.card_id,
+                "bm25_weight": bm25_weight}
 
     def _off_topic(self, state: State) -> dict:
         return {"text": self.messages["off_topic"][self._language(state)], "answered": False,
@@ -99,8 +105,10 @@ class Workflow:
 
     def run(self, question: str, default_language: str = DEFAULT_LANGUAGE) -> dict:
         start = time.perf_counter()
-        result = self.graph.invoke({"question": question, "default_language": default_language,
-                                    "fallbacks": [], "errors": []})
+        result: State = {"question": question, "default_language": default_language,
+                         "fallbacks": [], "errors": []}
+        result.update(self._coordinate(result))              # coordinator node
+        result.update(self.nodes[result["agent"]](result))   # conditional edge -> agent node
         result["latency_s"] = round(time.perf_counter() - start, 2)
         result.update(self.prompt_shas)
         try:
@@ -116,7 +124,7 @@ if __name__ == "__main__":
             raise LLMError("simulated coordinator failure")
 
     workflow = Workflow()
-    print(workflow.graph.get_graph().draw_mermaid())   # diagram for the report
+    print(MERMAID)   # diagram for the report
 
     broken = Workflow(coordinator=_BrokenCoordinator(), raconter=workflow.raconter,
                       logger=workflow.logger)  # reuse: one Qdrant client, one log
@@ -137,7 +145,8 @@ if __name__ == "__main__":
         routing = r["routing"].model_dump() if r["routing"] else None
         print(f"\n=== {question}")
         print(f"agent={r['agent']}  chosen={r['chosen_agent']}  fallbacks={r['fallbacks']}  "
-              f"answered={r['answered']}  card={r['card_id']}  {r['latency_s']}s")
+              f"answered={r['answered']}  card={r['card_id']}  "
+              f"bm25_weight={r.get('bm25_weight', '-')}  {r['latency_s']}s")
         print(f"routing={routing}")
         if r["errors"]:
             print(f"errors={r['errors']}")

@@ -7,15 +7,15 @@ from pathlib import Path
 from app.agents.raconter import Raconter
 from app.kb.loader import load_cards
 from app.rag.chunker import chunk_cards
-from app.rag.retriever import Retriever
+from app.rag.retriever import NON_FR_BM25_WEIGHT, Retriever
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "eval"
 QUESTIONS = DATA / "retrieval_questions.json"
 RUNS = DATA / "retrieval_runs"
 K = 5
-NON_FR_BM25_WEIGHT = {"a": 1.0,    # current hybrid for every question
-                      "d": 0.0,    # dense only when lang != fr
-                      "e": 0.5}    # weighted RRF, BM25 weight 0.5, when lang != fr
+VARIANT_WEIGHT = {"a": 1.0,                  # current hybrid for every question
+                  "d": 0.0,                  # dense only when lang != fr
+                  "e": NON_FR_BM25_WEIGHT}   # production rule (0.5) when lang != fr
 
 
 def _sha(path: Path) -> str:
@@ -31,7 +31,7 @@ def run_variant(variant: str, questions: list) -> list[dict]:
     rows = []
     try:
         for i, q in enumerate(questions, start=1):
-            weight = 1.0 if q["lang"] == "fr" else NON_FR_BM25_WEIGHT[variant]
+            weight = 1.0 if q["lang"] == "fr" else VARIANT_WEIGHT[variant]
             hits = retriever.search(q["question"], k=K, bm25_weight=weight)
             ids = [h.chunk_id for h in hits]
             rank = next((r for r, cid in enumerate(ids, start=1) if cid in q["expected"]), None)
@@ -90,7 +90,7 @@ def compare(name_a: str, name_b: str) -> None:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--variant", choices=sorted(NON_FR_BM25_WEIGHT), default="a")
+    parser.add_argument("--variant", choices=sorted(VARIANT_WEIGHT), default="a")
     parser.add_argument("--save", metavar="NAME", help="save the run to data/eval/retrieval_runs/NAME.json")
     parser.add_argument("--compare", nargs=2, metavar=("A", "B"), help="compare two saved runs")
     args = parser.parse_args()
@@ -111,7 +111,7 @@ def main():
         raise SystemExit(1)
 
     # 2. ask every question, find the rank of the first expected chunk and the main card
-    print(f"variant {args.variant}: BM25 weight {NON_FR_BM25_WEIGHT[args.variant]} when lang != fr\n")
+    print(f"variant {args.variant}: BM25 weight {VARIANT_WEIGHT[args.variant]} when lang != fr\n")
     rows = run_variant(args.variant, questions)
 
     # 3. scores
@@ -120,7 +120,7 @@ def main():
         RUNS.mkdir(parents=True, exist_ok=True)
         out = RUNS / f"{args.save}.json"
         out.write_text(json.dumps({"name": args.save, "variant": args.variant,
-                                   "non_fr_bm25_weight": NON_FR_BM25_WEIGHT[args.variant],
+                                   "non_fr_bm25_weight": VARIANT_WEIGHT[args.variant],
                                    "questions_sha": _sha(QUESTIONS), "k": K, "rows": rows},
                                   ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"\nsaved {out}")
