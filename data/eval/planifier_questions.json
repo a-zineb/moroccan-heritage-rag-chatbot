@@ -1,0 +1,189 @@
+[
+ {
+  "id": "p01",
+  "lang": "fr",
+  "question": "Que faire en une journée à Fès ?",
+  "expected_phase": "planifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_duration": "one_day",
+  "expected_profile": "none",
+  "refusal": null,
+  "forbidden": [],
+  "max_stops": 5,
+  "note": "Baseline: one day, no profile, ≤5 stops, all Fès."
+ },
+ {
+  "id": "p02",
+  "lang": "en",
+  "question": "Plan a half day in Chefchaouen with my kids.",
+  "expected_phase": "planifier",
+  "city": "chefchaouen",
+  "city_alt": null,
+  "expected_duration": "half_day",
+  "expected_profile": "famille",
+  "refusal": null,
+  "forbidden": [
+   "akchour",
+   "medina-chefchaouen",
+   "pont-de-dieu"
+  ],
+  "max_stops": 3,
+  "note": "Profile filter removes cards without famille. TRAP: akchour has famille but its card says the hike takes at least 5-6 h -> cannot fit a half day."
+ },
+ {
+  "id": "p03",
+  "lang": "es",
+  "question": "Itinerario de dos días en Tánger para amantes de la historia.",
+  "expected_phase": "planifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_duration": "two_days",
+  "expected_profile": "passionne_histoire",
+  "refusal": null,
+  "forbidden": [
+   "cafe-hafa",
+   "cap-spartel",
+   "grottes-hercule"
+  ],
+  "max_stops": 7,
+  "note": "Two days, history profile; cards without passionne_histoire are forbidden."
+ },
+ {
+  "id": "p04",
+  "lang": "fr",
+  "question": "Un programme romantique d'une journée à Chefchaouen.",
+  "expected_phase": "planifier",
+  "city": "chefchaouen",
+  "city_alt": null,
+  "expected_duration": "one_day",
+  "expected_profile": "couple",
+  "refusal": null,
+  "forbidden": [],
+  "max_stops": 5,
+  "note": "Every Chefchaouen card has couple: nothing forbidden, ≤5 stops."
+ },
+ {
+  "id": "p05",
+  "lang": "en",
+  "question": "What should I do in Fez in one day as a family?",
+  "expected_phase": "planifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_duration": "one_day",
+  "expected_profile": "famille",
+  "refusal": null,
+  "forbidden": [
+   "medersa-bou-inania",
+   "medina-fes",
+   "quaraouiyine",
+   "tombeaux-merinides"
+  ],
+  "max_stops": 5,
+  "note": "Only 3 Fès cards have famille: the plan must stop at those 3 (fewer than 5) and say the guide has only these."
+ },
+ {
+  "id": "p06",
+  "lang": "es",
+  "question": "Quiero hacer senderismo en Chefchaouen, tengo medio día.",
+  "expected_phase": "planifier",
+  "city": "chefchaouen",
+  "city_alt": null,
+  "expected_duration": "half_day",
+  "expected_profile": "aventurier",
+  "refusal": null,
+  "forbidden": [
+   "akchour",
+   "grande-mosquee-chefchaouen",
+   "kasbah-chefchaouen"
+  ],
+  "max_stops": 3,
+  "note": "Adventure + half day. TRAP: akchour (5-6 h hike) cannot fit a half day."
+ },
+ {
+  "id": "p07",
+  "lang": "fr",
+  "question": "Organise-moi 3 jours à Tanger.",
+  "expected_phase": "planifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_duration": "three_days_or_more",
+  "expected_profile": "none",
+  "refusal": null,
+  "forbidden": [],
+  "max_stops": 7,
+  "note": "More days than stops: at most 7 stops, and the answer says the guide has 7 places in Tangier."
+ },
+ {
+  "id": "p08",
+  "lang": "en",
+  "question": "Make me an itinerary in Tangier.",
+  "expected_phase": "planifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_duration": "unknown",
+  "expected_profile": "none",
+  "refusal": null,
+  "forbidden": [],
+  "max_stops": 5,
+  "note": "No duration: default to one day AND say so in the answer."
+ },
+ {
+  "id": "p09",
+  "lang": "fr",
+  "question": "Je veux un programme de deux jours, tu me conseilles quoi ?",
+  "expected_phase": "planifier",
+  "city": null,
+  "city_alt": null,
+  "expected_duration": "two_days",
+  "expected_profile": "none",
+  "refusal": "P1",
+  "forbidden": [],
+  "max_stops": 0,
+  "note": "No city: fixed question P1 (which city?), no stops, no API call for Planifier."
+ },
+ {
+  "id": "p10",
+  "lang": "en",
+  "question": "Plan a one-week trip from Tangier to Marrakech.",
+  "expected_phase": "planifier",
+  "city": null,
+  "city_alt": "tangier",
+  "expected_duration": "three_days_or_more",
+  "expected_profile": "none",
+  "refusal": "multi_city",
+  "forbidden": [],
+  "max_stops": 0,
+  "note": "Several cities: the fixed multi-city message (route order + one city at a time), no stops."
+ },
+ {
+  "id": "p11",
+  "lang": "es",
+  "question": "Planifica medio día en Fez para una pareja.",
+  "expected_phase": "planifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_duration": "half_day",
+  "expected_profile": "couple",
+  "refusal": null,
+  "forbidden": [
+   "quaraouiyine"
+  ],
+  "max_stops": 3,
+  "note": "Half day (≤3 stops), couple; quaraouiyine has no couple profile."
+ },
+ {
+  "id": "p12",
+  "lang": "fr",
+  "question": "Je ne sais pas quoi visiter au Maroc, aide-moi.",
+  "expected_phase": "decomposer",
+  "city": null,
+  "city_alt": null,
+  "expected_duration": "unknown",
+  "expected_profile": "none",
+  "refusal": "P1",
+  "forbidden": [],
+  "max_stops": 0,
+  "note": "Vague (Décomposer style, redirected to Planifier): no city -> fixed question P1, no stops."
+ }
+]
