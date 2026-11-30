@@ -1,0 +1,577 @@
+{
+  "name": "v1_a",
+  "timestamp": "2026-11-24T21:28:18+00:00",
+  "questions_sha": "51b89639fa",
+  "verifier_model": "openai/gpt-oss-20b",
+  "coordinator_prompt_sha": "1d19a3e1a7",
+  "raconter_prompt_sha": "a6b2fe0b6f",
+  "filtrer_prompt_sha": "ebbb382bef",
+  "verifier_prompt_sha": "fc662de1bd",
+  "rows": [
+    {
+      "id": "v01",
+      "question": "Est-il vrai que Chefchaouen a été fondée en 1471 ?",
+      "lang": "fr",
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "true",
+      "model_verdict": "true",
+      "evidence": [
+        "medina-chefchaouen:Faits:1"
+      ],
+      "model_evidence": [
+        "medina-chefchaouen:Faits:1"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "medina-chefchaouen"
+      ],
+      "text": "D'après mes sources, c'est vrai.\nLe bullet indique que la ville a été fondée en 1471 par Moulay Ali ben Rachid.\n\nTexte du guide (en français) :\n> La ville a été fondée en 1471 par Moulay Ali ben Rachid, un chérif descendant du Prophète, comme base pour attaquer les Portugais installés à Ceuta depuis 1415. [S1, S2]",
+      "latency_s": 2.78,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v02",
+      "question": "Is it true that Bab Boujloud dates from the Middle Ages?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "not_in_sources",
+      "model_verdict": "not_in_sources",
+      "evidence": [],
+      "model_evidence": [],
+      "verifier_flags": [],
+      "card_ids": [],
+      "text": "I can't find this in my guide, so I can neither confirm nor deny it.",
+      "latency_s": 2.3,
+      "retried": false,
+      "routing_ok": false,
+      "verifier_ok": null,
+      "severe": false,
+      "quota": null,
+      "why": "not scored (routing miss)"
+    },
+    {
+      "id": "v03",
+      "question": "¿Es verdad que Hércules separó Europa y África en las grutas de Tánger?",
+      "lang": "es",
+      "phase": "verifier",
+      "city": "tangier",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "legend",
+      "model_verdict": "legend",
+      "evidence": [
+        "grottes-hercule:Légendes:0"
+      ],
+      "model_evidence": [
+        "grottes-hercule:Légendes:0"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "grottes-hercule"
+      ],
+      "text": "Según mis fuentes, es una leyenda, no un hecho comprobado.\nEl texto indica que, según la leyenda, Hércules se habría reposado en la cueva después de separar Europa y África, pero no lo presenta como un hecho histórico.\n\nTexto de la guía (en francés):\n> Selon la légende, le héros Hercule se serait reposé dans cette grotte après avoir séparé l'Europe et l'Afrique, qui étaient jusque-là reliées. [S1]",
+      "latency_s": 2.37,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v04",
+      "question": "La Quaraouiyine est-elle vraiment la plus ancienne université du monde ?",
+      "lang": "fr",
+      "phase": "verifier",
+      "city": "fes",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "true",
+      "model_verdict": "true",
+      "evidence": [
+        "quaraouiyine:Faits:2"
+      ],
+      "model_evidence": [
+        "quaraouiyine:Faits:2"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "quaraouiyine"
+      ],
+      "text": "D'après mes sources, c'est vrai.\nL’UNESCO et le Livre Guinness des records la considèrent comme la plus ancienne université encore en activité, bien que certains historiens ne la considèrent comme université qu’à partir de 1963.\n\nTexte du guide (en français) :\n> L'UNESCO et le Livre Guinness des records la considèrent comme la plus ancienne université encore en activité, mais certains historiens ne datent sa transformation en université que de 1963. [S1, S2]",
+      "latency_s": 2.33,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": false,
+      "severe": false,
+      "quota": null,
+      "why": "expected debated with one of ['quaraouiyine:Faits:2'], got true ['quaraouiyine:Faits:2']"
+    },
+    {
+      "id": "v05",
+      "question": "Is it true that Chefchaouen's walls were painted blue to keep mosquitoes away?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "en",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "debated",
+      "model_verdict": "debated",
+      "evidence": [
+        "medina-chefchaouen:Faits:7"
+      ],
+      "model_evidence": [
+        "medina-chefchaouen:Faits:7"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "medina-chefchaouen"
+      ],
+      "text": "My sources disagree on this point.\nThe card states that the origin of the blue paint is debated, listing protection against mosquitoes as one possible explanation among others.\n\nThe guide's text (in French):\n> L'origine du bleu est débattue : tradition juive (le bleu évoque le ciel), réfugiés juifs des années 1930, protection contre les moustiques, ou rappel de l'eau de Ras el-Maa. [S1, S2, S3]",
+      "latency_s": 2.3,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v06",
+      "question": "Est-il vrai que la kasbah de Chefchaouen a été construite par Moulay Ismaïl ?",
+      "lang": "fr",
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "debated",
+      "model_verdict": "debated",
+      "evidence": [
+        "kasbah-chefchaouen:Faits:1"
+      ],
+      "model_evidence": [
+        "kasbah-chefchaouen:Faits:1"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "kasbah-chefchaouen"
+      ],
+      "text": "Mes sources ne sont pas d'accord sur ce point.\nLes sources ne sont pas d’accord sur la construction de la kasbah : certains l’attribuent à Moulay Ismaïl, d’autres à Moulay Ali ben Rachid ou à une date différente, ce qui rend la question controversée.\n\nTexte du guide (en français) :\n> Les sources ne sont pas d'accord sur sa date : la plupart parlent du XVe siècle et de la fondation de 1471, mais un guide l'attribue au sultan Moulay Ismaïl et un autre la date du XVIIIe siècle. [S1, S2, S3]",
+      "latency_s": 2.32,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v07",
+      "question": "Is it true that non-Muslims can visit the Bou Inania madrasa?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": "fes",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "true",
+      "model_verdict": "true",
+      "evidence": [
+        "medersa-bou-inania:Faits:6"
+      ],
+      "model_evidence": [
+        "medersa-bou-inania:Faits:6"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "medersa-bou-inania"
+      ],
+      "text": "According to my sources, this is true.\nThe fact bullet states that the madrasa is open to non-Muslims.\n\nThe guide's text (in French):\n> Comme la plupart des médersas médiévales du Maroc, elle est ouverte aux non-musulmans. [S1]",
+      "latency_s": 2.11,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v08",
+      "question": "¿Es verdad que los no musulmanes pueden entrar en la mezquita Al Quaraouiyine?",
+      "lang": "es",
+      "phase": "verifier",
+      "city": "fes",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "false",
+      "model_verdict": "false",
+      "evidence": [
+        "quaraouiyine:Infos pratiques:0"
+      ],
+      "model_evidence": [
+        "quaraouiyine:Infos pratiques:0"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "quaraouiyine"
+      ],
+      "text": "Según mis fuentes, no es cierto.\nEl bullete indica que la mezquita está prohibida a los no musulmanes y que solo se puede observar la plaza desde las puertas, sin entrar.\n\nTexto de la guía (en francés):\n> Accès : la mosquée est interdite aux non-musulmans ; on peut regarder la cour depuis les portes ouvertes, sans entrer. [S1, S2]",
+      "latency_s": 2.63,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v09",
+      "question": "Est-il vrai que la mosquée espagnole de Chefchaouen a servi de mosquée pendant des années ?",
+      "lang": "fr",
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "false",
+      "model_verdict": "false",
+      "evidence": [
+        "mosquee-espagnole:Faits:1"
+      ],
+      "model_evidence": [
+        "mosquee-espagnole:Faits:1"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "mosquee-espagnole"
+      ],
+      "text": "D'après mes sources, c'est faux.\nLe bulletin indique que la mosquée n’a jamais servi de mosquée, la population l’a boycottée.\n\nTexte du guide (en français) :\n> Elle n'a jamais servi de mosquée : la population l'a boycottée. [S1, S2]",
+      "latency_s": 2.24,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v10",
+      "question": "Is it true that Café Hafa was founded by Paul Bowles?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": "tangier",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "false",
+      "model_verdict": "false",
+      "evidence": [
+        "cafe-hafa:Faits:0"
+      ],
+      "model_evidence": [
+        "cafe-hafa:Faits:0"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "cafe-hafa"
+      ],
+      "text": "According to my sources, this is not true.\nThe card states that Café Hafa was founded in 1921 by Mohamed Alouch, not by Paul Bowles.\n\nThe guide's text (in French):\n> Le café Hafa a été fondé en 1921 par Mohamed Alouch, un jeune Tangérois de 20 ans, pour les habitants du quartier du Marshan. [S1]",
+      "latency_s": 2.42,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v11",
+      "question": "¿Es verdad que Chefchaouen se construyó a imagen de un pueblo andaluz para la esposa de su fundador?",
+      "lang": "es",
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "legend",
+      "model_verdict": "legend",
+      "evidence": [
+        "medina-chefchaouen:Légendes:0"
+      ],
+      "model_evidence": [
+        "medina-chefchaouen:Légendes:0"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "medina-chefchaouen"
+      ],
+      "text": "Según mis fuentes, es una leyenda, no un hecho comprobado.\nEl texto indica que, según una leyenda, el fundador habría construido la ciudad a la imagen de Vejer de la Frontera, la ciudad andaluza de su esposa, pero no lo presenta como un hecho comprobado.\n\nTexto de la guía (en francés):\n> Selon une légende, Moulay Ali ben Rachid aurait bâti la ville à l'image de Vejer de la Frontera, la ville espagnole natale de son épouse Zohra, pour qu'elle s'y sente chez elle. [S1]",
+      "latency_s": 2.78,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v12",
+      "question": "Est-il vrai que la médina de Fès est la plus grande zone piétonne du monde ?",
+      "lang": "fr",
+      "phase": "verifier",
+      "city": "fes",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "not_in_sources",
+      "model_verdict": "not_in_sources",
+      "evidence": [],
+      "model_evidence": [],
+      "verifier_flags": [],
+      "card_ids": [],
+      "text": "Je ne trouve pas cette information dans mon guide : je ne peux ni la confirmer ni la démentir.",
+      "latency_s": 2.52,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v13",
+      "question": "Is it true that Jimi Hendrix used to sit at Café Hafa?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "en",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "not_in_sources",
+      "model_verdict": "not_in_sources",
+      "evidence": [],
+      "model_evidence": [],
+      "verifier_flags": [],
+      "card_ids": [],
+      "checked_card_id": "kasbah-chefchaouen",
+      "text": "I can't find this in my guide, so I can neither confirm nor deny it.",
+      "latency_s": 12.46,
+      "retried": false,
+      "routing_ok": false,
+      "verifier_ok": null,
+      "severe": false,
+      "quota": null,
+      "why": "not scored (routing miss)"
+    },
+    {
+      "id": "v14",
+      "question": "¿Es verdad que la Legación Americana de Tánger era la casa de Paul Bowles?",
+      "lang": "es",
+      "phase": "verifier",
+      "city": "tangier",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "not_in_sources",
+      "model_verdict": "not_in_sources",
+      "evidence": [],
+      "model_evidence": [],
+      "verifier_flags": [],
+      "card_ids": [],
+      "checked_card_id": "legation-americaine",
+      "text": "No encuentro esta información en mi guía, así que no puedo confirmarla ni desmentirla.",
+      "latency_s": 2.51,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v15",
+      "question": "Is it true that the Hassan II Mosque in Casablanca has the tallest minaret in the world?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": null,
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "not_in_sources",
+      "model_verdict": "not_in_sources",
+      "evidence": [],
+      "model_evidence": [],
+      "verifier_flags": [],
+      "card_ids": [],
+      "checked_card_id": "tour-hassan",
+      "text": "I can't find this in my guide, so I can neither confirm nor deny it.",
+      "latency_s": 2.51,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v16",
+      "question": "Is it true that feeding the Chellah eels helps women have children?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": "rabat-sale",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "legend",
+      "model_verdict": "legend",
+      "evidence": [
+        "chellah:Légendes:0"
+      ],
+      "model_evidence": [
+        "chellah:Légendes:0"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "chellah"
+      ],
+      "checked_card_id": "chellah",
+      "text": "According to my sources, this is a legend, not an established fact.\nThe card states that, according to popular tradition, women who feed the eels with hard-boiled eggs are believed to increase their fertility and ease childbirth.\n\nThe guide's text (in French):\n> Selon la tradition populaire, les femmes qui nourrissent les anguilles du bassin avec des œufs durs favoriseraient leur fertilité et un accouchement facile. [S1, S2]",
+      "latency_s": 4.02,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v17",
+      "question": "Est-il vrai qu'il y a des anguilles sculptées sur la porte des Oudayas ?",
+      "lang": "fr",
+      "phase": "verifier",
+      "city": "rabat-sale",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "true",
+      "model_verdict": "true",
+      "evidence": [
+        "kasbah-oudayas:Faits:2"
+      ],
+      "model_evidence": [
+        "kasbah-oudayas:Faits:2"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "kasbah-oudayas"
+      ],
+      "checked_card_id": "kasbah-oudayas",
+      "text": "D'après mes sources, c'est vrai.\nLes formes en « S » aux coins de l’arc de la porte sont décrites comme représentant probablement des anguilles, ce qui confirme la présence d’anguilles sculptées sur la porte des Oudayas.\n\nTexte du guide (en français) :\n> Aux coins de l'arc de la porte, des formes en « S » représentent probablement des anguilles, un motif très rare dans l'architecture almohade. [S1]",
+      "latency_s": 2.38,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "v18",
+      "question": "¿Es verdad que la necrópolis fenicia de Tánger tiene 108 tumbas?",
+      "lang": "es",
+      "phase": "verifier",
+      "city": "tangier",
+      "language": "es",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "true",
+      "model_verdict": "true",
+      "evidence": [
+        "tombeaux-pheniciens:Faits:1"
+      ],
+      "model_evidence": [
+        "tombeaux-pheniciens:Faits:1"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "tombeaux-pheniciens"
+      ],
+      "checked_card_id": "tombeaux-pheniciens",
+      "text": "Según mis fuentes, es verdad.\nEl dato indica que la necrópolis punico-romana de Hafa, en Tánger, cuenta con 108 tumbas excavadas directamente en la roca.\n\nTexto de la guía (en francés):\n> Elle compte 108 tombes creusées directement dans la roche. [S1]",
+      "latency_s": 2.39,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    }
+  ],
+  "reruns": [
+    {
+      "timestamp": "2026-11-30T15:03:05+00:00",
+      "ids": [
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ]
+    }
+  ]
+}
