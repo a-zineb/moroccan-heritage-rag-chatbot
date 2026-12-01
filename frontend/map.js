@@ -3,7 +3,7 @@
 // City page (map.html?city=fes): zoom on that city and list its cards in leads_to order.
 // Every text from the API goes through textContent: popups are DOM elements, never HTML strings.
 
-const API_URL = "http://localhost:8000";
+const API_URL = "";   // same origin: the API serves this page, so "/cards" goes to that server (any port)
 
 // The 6 MVP cities in journey order, with a display name and a marker colour.
 const CITIES = {

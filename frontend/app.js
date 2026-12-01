@@ -1,10 +1,11 @@
 // GenAItext chat page logic. Plain JavaScript, no framework.
 // Flow: the user types a question -> POST /chat -> show the answer, the agent used and the sources.
 
-// The API address. The page is normally served BY the API (http://localhost:8000/), so this is the
-// same origin. CORS on the API only allows localhost pages, so opening index.html as a file:// page
-// does not work (its origin is "null"): see frontend/README.md.
-const API_URL = "http://localhost:8000";
+// The API address: "" = SAME ORIGIN. The page is served BY the API, so fetch("/chat") goes to the
+// server that sent the page, whatever its port (8000, 8001...). No hard-coded host or port.
+// Consequence: the page only works when the API serves it (not as a file:// page, not from another
+// server): see frontend/README.md.
+const API_URL = "";
 
 // Interface labels per language (the answers themselves come from the guide).
 const LABELS = {

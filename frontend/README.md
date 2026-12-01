@@ -18,14 +18,15 @@ libraries only from a CDN with a pinned version and an SRI hash.
 
 2. Open **http://localhost:8000/** in the browser. The API serves this page itself.
 
-Opening `index.html` by double-click (a `file://` page) does **not** work: the browser sends
-`Origin: null`, and the API only accepts pages from `localhost`. If you want to serve the page from
-another port (e.g. while editing it), run `python -m http.server 5173` from `genaitext\frontend` and
-open http://localhost:5173/ — CORS allows any `localhost` port.
+The pages call the API with **relative URLs** (`/chat`, `/feedback`, `/cards`: same origin), so they work
+on whatever port uvicorn uses (e.g. `--port 8001` → http://localhost:8001/), but **only when the API
+serves them**: opening `index.html` by double-click (`file://`) or from another server (e.g.
+`python -m http.server`) sends the requests to the wrong place. Edit the files and reload: the API
+serves them from disk, no restart needed.
 
 ## What the page does
 
-- Sends `POST /chat` with `{"question": ..., "language": ...}` to `http://localhost:8000`.
+- Sends `POST /chat` with `{"question": ..., "language": ...}` to the same server (relative URL).
 - Shows the answer, the agent that answered (raconter, filtrer, verifier, planifier, hors_sujet) and
   the city, and lists the sources as links (`[S1] title`), opened in a new tab.
 - Language selector fr / en / es / ar: changes the interface labels; Arabic turns the page
