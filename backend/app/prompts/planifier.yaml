@@ -1,5 +1,9 @@
 # Planifier prompt. Placeholders: {question}, {city}, {candidates} in user only.
 # Messages use {city}, {cities}, {duration}, {n}, {days}, {places}. No other braces (str.format).
+# 2026-12-01, AFTER the p1 runs (fixed text only, the model instructions are unchanged):
+#   all_places counts the stops shown (not the city's cards); only_n, all_places and days_count have
+#   real plural forms, chosen in code by plural_form() (CLDR): fr/en/es one / other;
+#   ar one / two / few (3-10) / many (11-99) / other (100+); a missing form falls back to "other".
 system: |
   You are the trip planner of GenAItext, a guide to Moroccan heritage for tourists.
   You receive a QUESTION, the CITY, and the CANDIDATES: every place of the guide in that city.
@@ -51,17 +55,45 @@ default_duration:
   es: "No indicaste cuánto tiempo tienes: te propongo un día."
   ar: "لم تحدد المدة، لذلك أقترح يوماً واحداً."
 
-only_n:
-  fr: "Mon guide n'a que {n} lieu(x) adapté(s) à ce profil à {city}."
-  en: "My guide has only {n} place(s) suited to this profile in {city}."
-  es: "Mi guía solo tiene {n} lugar(es) adecuado(s) para este perfil en {city}."
-  ar: "لا يضم دليلي سوى {n} من الأماكن المناسبة لهذا الملف في {city}."
+only_n:       # {n} = places of the city that fit the profile
+  fr:
+    one: "Mon guide n'a qu'un lieu adapté à ce profil à {city}."
+    other: "Mon guide n'a que {n} lieux adaptés à ce profil à {city}."
+  en:
+    one: "My guide has only one place suited to this profile in {city}."
+    other: "My guide has only {n} places suited to this profile in {city}."
+  es:
+    one: "Mi guía solo tiene un lugar adecuado para este perfil en {city}."
+    other: "Mi guía solo tiene {n} lugares adecuados para este perfil en {city}."
+  ar:
+    one: "لا يضم دليلي سوى مكان واحد مناسب لهذا الملف في {city}."
+    two: "لا يضم دليلي سوى مكانين مناسبين لهذا الملف في {city}."
+    few: "لا يضم دليلي سوى {n} أماكن مناسبة لهذا الملف في {city}."
+    many: "لا يضم دليلي سوى {n} مكانًا مناسبًا لهذا الملف في {city}."
+    other: "لا يضم دليلي سوى {n} مكان مناسب لهذا الملف في {city}."
 
-all_places:
-  fr: "Mon guide a {n} lieux à {city} : je les répartis sur {days} jours."
-  en: "My guide has {n} places in {city}: I spread them over {days} days."
-  es: "Mi guía tiene {n} lugares en {city}: los reparto en {days} días."
-  ar: "يضم دليلي {n} أماكن في {city}: أوزعها على {days} أيام."
+all_places:   # {n} = stops SHOWN in the plan; {days} = a days_count phrase
+  fr:
+    one: "Je vous propose un lieu de mon guide à {city}, sur {days}."
+    other: "Je vous propose {n} lieux de mon guide à {city}, répartis sur {days}."
+  en:
+    one: "I suggest one place from my guide in {city}, over {days}."
+    other: "I suggest {n} places from my guide in {city}, spread over {days}."
+  es:
+    one: "Te propongo un lugar de mi guía en {city}, en {days}."
+    other: "Te propongo {n} lugares de mi guía en {city}, repartidos en {days}."
+  ar:
+    one: "أقترح عليك مكانًا واحدًا من دليلي في {city}، على {days}."
+    two: "أقترح عليك مكانين من دليلي في {city}، موزعين على {days}."
+    few: "أقترح عليك {n} أماكن من دليلي في {city}، موزعة على {days}."
+    many: "أقترح عليك {n} مكانًا من دليلي في {city}، موزعة على {days}."
+    other: "أقترح عليك {n} مكان من دليلي في {city}، موزعة على {days}."
+
+days_count:   # {n} = number of days in the plan
+  fr: {one: "une journée", other: "{n} jours"}
+  en: {one: "one day", other: "{n} days"}
+  es: {one: "un día", other: "{n} días"}
+  ar: {one: "يوم واحد", two: "يومين", few: "{n} أيام", many: "{n} يومًا", other: "{n} يوم"}
 
 guide_text:
   fr: "Descriptions et infos pratiques : texte de mon guide (en français)."

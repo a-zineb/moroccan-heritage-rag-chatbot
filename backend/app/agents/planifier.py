@@ -82,6 +82,20 @@ def leads_to_chain(cards: list[Card]) -> list[str]:
     return order + missing
 
 
+def plural_form(n: int, language: str) -> str:
+    """Which plural form of a fixed sentence to use (CLDR categories, integers only).
+    fr / en / es: "one" for 1, else "other".
+    ar: "zero" (0), "one" (1), "two" (2), "few" (n % 100 in 3-10, plural noun),
+        "many" (n % 100 in 11-99, singular accusative noun), "other" (100, 101, 102, 200...)."""
+    if language == "ar":
+        if n in (0, 1, 2):
+            return {0: "zero", 1: "one", 2: "two"}[n]
+        if 3 <= n % 100 <= 10:
+            return "few"
+        return "many" if 11 <= n % 100 <= 99 else "other"
+    return "one" if n == 1 else "other"
+
+
 def split_days(stops: list[str], n_days: int) -> list[list[str]]:
     """Consecutive slices whose sizes differ by at most 1, earlier days first: 7 over 3 days -> 3 + 2 + 2."""
     if not stops:
@@ -208,23 +222,32 @@ class Planifier:
         days = split_days(stops, DAYS[plan.duration])
         if flags:
             print(f"[planifier] {flags}: model {model_stops} -> {stops}")
-        text, sources = self._render(language, city, plan, stops, days, len(allowed), len(chain))
+        text, sources = self._render(language, city, plan, stops, days, len(allowed))
         return PlanResult(text=text, answered=True, refusal=None, duration=plan.duration,
                           duration_defaulted=plan.duration == "unknown", profile=plan.profile,
                           multi_city=False, stops=stops, days=days, model_stops=model_stops, flags=flags,
                           sources=sources, usage=r.usage, finish_reason=r.finish_reason,
                           context=context, raw_text=r.text)
 
-    def _render(self, language, city, plan, stops, days, n_allowed, n_city) -> tuple[str, list[dict]]:
+    def _plural(self, key: str, n: int, language: str) -> str:
+        """The fixed sentence `key` in the right plural form for n (see plural_form). A sentence without
+        that form uses "other" (ar "zero" is never needed: stops, places and days are always >= 1)."""
+        forms = self.prompt[key][language]
+        return forms.get(plural_form(n, language), forms["other"])
+
+    def _render(self, language, city, plan, stops, days, n_allowed) -> tuple[str, list[dict]]:
         T, name = self.prompt, self._city(city, language)
         dur = "one_day" if plan.duration == "unknown" else plan.duration
         lines = [T["intro"][language].format(duration=T["duration_labels"][dur][language], city=name)]
         if plan.duration == "unknown":
             lines.append(T["default_duration"][language])
         if plan.profile != "none" and n_allowed < MAX_STOPS[plan.duration]:
-            lines.append(T["only_n"][language].format(n=n_allowed, city=name))
+            lines.append(self._plural("only_n", n_allowed, language).format(n=n_allowed, city=name))
         if plan.duration == "three_days_or_more":
-            lines.append(T["all_places"][language].format(n=n_city, city=name, days=len(days)))
+            # counts the stops SHOWN (fix after p1_b p07: it used to count the city's cards)
+            days_phrase = self._plural("days_count", len(days), language).format(n=len(days))
+            lines.append(self._plural("all_places", len(stops), language).format(
+                n=len(stops), city=name, days=days_phrase))
         lines += ["", T["guide_text"][language]]
 
         tags: dict[tuple[str, str], str] = {}
@@ -288,6 +311,35 @@ if __name__ == "__main__":
         print(f"\n=== {city} {plan.duration}/{plan.profile} multi={plan.multi_city} model={plan.stops}")
         print(f"refusal={p.refusal} stops={p.stops} days={p.days} flags={p.flags}")
         print(p.text)
+    # fixes made AFTER the p1 runs (2026-12-01): real plurals, and the multi-day sentence counts the stops shown
+    print()
+    checks = []
+    want = {("fr", 1): "one", ("fr", 2): "other", ("en", 7): "other", ("es", 1): "one",
+            ("ar", 0): "zero", ("ar", 1): "one", ("ar", 2): "two", ("ar", 3): "few", ("ar", 10): "few",
+            ("ar", 11): "many", ("ar", 99): "many", ("ar", 100): "other", ("ar", 102): "other",
+            ("ar", 103): "few", ("ar", 111): "many"}
+    checks.append(("plural_form table", all(plural_form(n, l) == f for (l, n), f in want.items())))
+    for lang in ("fr", "en", "es", "ar"):
+        for n in (1, 2, 3, 6, 11, 100):
+            texts = [agent._plural("only_n", n, lang).format(n=n, city="X"),
+                     agent._plural("days_count", n, lang).format(n=n),
+                     agent._plural("all_places", n, lang).format(n=n, city="X", days="D")]
+            bad = [t for t in texts if any(s in t for s in ("(s)", "(x)", "(es)", "{", "}"))]
+            checks.append((f"plurals {lang} n={n}", not bad))
+    tangier = leads_to_chain([k for k in agent.cards.values() if k.meta.city == "tangier"])
+    six = [c for c in tangier if c != "legation-americaine"]          # the p1_b p07 case: 6 of 7 cards
+    for lang, want_txt, not_txt in [("fr", "Je vous propose 6 lieux", "7"), ("en", "I suggest 6 places", "7"),
+                                    ("es", "Te propongo 6 lugares", "7"), ("ar", "6 أماكن", "7")]:
+        p = agent.finish(lang, "tangier", tangier,
+                         _Plan(duration="three_days_or_more", profile="none", multi_city=False, stops=six),
+                         fake_r, "")
+        line = next(l for l in p.text.splitlines() if want_txt in l or not_txt in l.split("،")[0])
+        checks.append((f"multi-day sentence counts stops shown ({lang}): {line}",
+                       len(p.stops) == 6 and want_txt in line and not_txt not in line))
+    for label, ok in checks:
+        print(f"{'OK  ' if ok else 'FAIL'} {label}")
+    print(f"{sum(ok for _, ok in checks)}/{len(checks)} OK")
+
     if not args.offline:
         for q, lang, city in [("Organise-moi une demi-journée à Rabat.", "fr", "rabat-sale")]:   # dev question
             p = agent.run(q, lang, city)
