@@ -1,4 +1,4 @@
-# Fixed user-facing messages used by the workflow (not model prompts).
+# Fixed user-facing messages used by the workflow and the Verifier (not model prompts).
 off_topic:
   fr: "Je suis un guide du patrimoine marocain : je ne peux répondre qu'aux questions sur les villes, les monuments, les histoires et les traditions du Maroc. Que souhaitez-vous découvrir ?"
   en: "I'm a guide to Moroccan heritage, so I can only answer questions about Morocco's cities, monuments, stories and traditions. What would you like to discover?"
@@ -9,3 +9,35 @@ unavailable:
   en: "The guide is temporarily unavailable. Please try again in a moment."
   es: "La guía no está disponible en este momento. Inténtalo de nuevo en unos instantes."
   ar: "الدليل غير متاح مؤقتًا. يرجى المحاولة مرة أخرى بعد قليل."
+# Verifier v2: the whole answer is built by code from these sentences + quoted bullets.
+verdicts:
+  "true":
+    fr: "D'après mes sources, c'est vrai."
+    en: "According to my sources, this is true."
+    es: "Según mis fuentes, es verdad."
+    ar: "حسب مصادري، هذا صحيح."
+  "false":
+    fr: "D'après mes sources, c'est faux."
+    en: "According to my sources, this is not true."
+    es: "Según mis fuentes, no es cierto."
+    ar: "حسب مصادري، هذا غير صحيح."
+  legend:
+    fr: "D'après mes sources, c'est une légende, pas un fait établi."
+    en: "According to my sources, this is a legend, not an established fact."
+    es: "Según mis fuentes, es una leyenda, no un hecho comprobado."
+    ar: "حسب مصادري، هذه أسطورة وليست حقيقة ثابتة."
+  debated:
+    fr: "Mes sources ne sont pas d'accord sur ce point."
+    en: "My sources disagree on this point."
+    es: "Mis fuentes no se ponen de acuerdo sobre este punto."
+    ar: "مصادري غير متفقة حول هذه النقطة."
+  not_in_sources:
+    fr: "Je ne trouve pas cette information dans mon guide : je ne peux ni la confirmer ni la démentir."
+    en: "I can't find this in my guide, so I can neither confirm nor deny it."
+    es: "No encuentro esta información en mi guía, así que no puedo confirmarla ni desmentirla."
+    ar: "لا أجد هذه المعلومة في دليلي، لذلك لا أستطيع تأكيدها أو نفيها."
+guide_text:
+  fr: "Texte du guide (en français) :"
+  en: "The guide's text (in French):"
+  es: "Texto de la guía (en francés):"
+  ar: "نص الدليل (بالفرنسية):"

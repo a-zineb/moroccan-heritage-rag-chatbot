@@ -7,8 +7,10 @@ Step 2 (one gpt-oss-20b call, strict json_schema): a verdict + the ids of the bu
         that support it. evidence is an enum of the card's chunk ids: the model can't cite a bullet
         that doesn't exist.
 Step 3 (code): a verdict must be backed by bullets of the right section (check_verdict), otherwise
-        it is downgraded to not_in_sources and flagged inconsistent_verdict. The answer is built by
-        code; evidence bullets are quoted word for word (the guide's French text).
+        it is downgraded to not_in_sources and flagged inconsistent_verdict.
+Step 4 (code, v2): the WHOLE answer is built by code (build_answer): a fixed verdict sentence
+        (messages.yaml) + the evidence bullets quoted word for word in French. No model text reaches
+        the answer (v1_a: the free explanation changed the card's words, v08 / v11).
 """
 import argparse
 from dataclasses import dataclass
@@ -20,10 +22,11 @@ from pydantic import BaseModel, ValidationError
 from app.agents.raconter import LANGUAGES, Raconter
 from app.kb.loader import load_cards
 from app.llm.client import MODEL_COORDINATOR, LLMError, chat
-from app.rag.chunker import SOURCE_TAGS, Chunk, chunk_card
+from app.rag.chunker import Chunk, chunk_card
 from app.rag.retriever import Retriever
 
 PROMPT_PATH = Path(__file__).resolve().parents[1] / "prompts" / "verifier.yaml"
+MESSAGES_PATH = PROMPT_PATH.with_name("messages.yaml")   # not imported from workflow: circular import
 MODEL = MODEL_COORDINATOR      # gpt-oss-20b first (decision 5); documented alternative: the 120b storyteller
 TEMPERATURE = 0.0
 MAX_COMPLETION_TOKENS = 2048   # short JSON + low reasoning
@@ -37,7 +40,6 @@ FACT_SECTIONS = {"Faits", "Infos pratiques"}
 class _Answer(BaseModel):        # what the model must return
     verdict: str
     evidence: list[str]
-    explanation: str
 
 
 @dataclass
@@ -57,6 +59,15 @@ class VerifyResult:
     finish_reason: str | None
     context: str                 # exactly what the model saw
     raw_text: str
+
+
+def build_answer(verdict: str, language: str, quoted: list[str], messages: dict) -> str:
+    """The whole answer text, from fixed sentences and card bullets only (v2).
+    not_in_sources: its fixed message, no bullets."""
+    if verdict == "not_in_sources":
+        return messages["verdicts"]["not_in_sources"][language]
+    return "\n".join([messages["verdicts"][verdict][language], "",
+                      messages["guide_text"][language], *quoted])
 
 
 def check_verdict(verdict: str, evidence: list[str],
@@ -92,9 +103,10 @@ class Verifier:
         # Qdrant local allows ONE client per index: the workflow will pass Raconter's retriever
         self.retriever = retriever or Retriever()
         self.prompt = yaml.safe_load(PROMPT_PATH.read_text(encoding="utf-8"))
+        self.messages = yaml.safe_load(MESSAGES_PATH.read_text(encoding="utf-8"))
 
     def _lang(self, language: str) -> str:
-        return language if language in self.prompt["verdicts"]["true"] else FALLBACK_LANGUAGE
+        return language if language in self.messages["verdicts"]["true"] else FALLBACK_LANGUAGE
 
     def _bullet(self, ch: Chunk) -> str:
         m = self.cards[ch.card_id].meta
@@ -116,12 +128,12 @@ class Verifier:
                     "properties": {
                         "verdict": {"type": "string", "enum": VERDICTS},
                         "evidence": {"type": "array", "items": {"type": "string", "enum": chunk_ids}},
-                        "explanation": {"type": "string"}},
-                    "required": ["verdict", "evidence", "explanation"],
+                    },
+                    "required": ["verdict", "evidence"],
                     "additionalProperties": False}}}
 
     def _not_in_sources(self, language: str, **kw) -> VerifyResult:
-        return VerifyResult(text=self.prompt["verdicts"]["not_in_sources"][language], answered=False,
+        return VerifyResult(text=build_answer("not_in_sources", language, [], self.messages), answered=False,
                             verdict="not_in_sources", evidence=[], sources=[], **kw)
 
     def run(self, question: str, language: str = "fr", city: str | None = None,
@@ -161,6 +173,7 @@ class Verifier:
         if final == "not_in_sources":
             # fixed text only: the explanation of a not_in_sources answer is where own knowledge
             # would slip in ("in fact, Hendrix came in 1969..."), and there is no bullet to quote
+            # (v2: no explanation at all)
             return self._not_in_sources(language, **common)
 
         # quote the evidence bullets word for word; renumber their source tags S1..Sn
@@ -174,9 +187,7 @@ class Verifier:
             quoted.append(f"> {self._bullet(ch)}" + (f" [{', '.join(tags)}]" if tags else ""))
         sources = [{"id": new, "title": card_sources[old].title, "url": str(card_sources[old].url)}
                    for old, new in new_id.items()]
-        explanation = SOURCE_TAGS.sub("", a.explanation).strip()      # tags come only from the quotes
-        text = "\n".join([self.prompt["verdicts"][final][language], explanation, "",
-                          self.prompt["guide_text"][language], *quoted])
+        text = build_answer(final, language, quoted, self.messages)   # no model text (v2)
         return VerifyResult(text=text, answered=True, verdict=final, evidence=evidence,
                             sources=sources, **common)
 
@@ -205,6 +216,17 @@ if __name__ == "__main__":
         ok = "OK  " if (got, quoted) == (want, want_q) else "FAIL"
         print(f"{ok} check_verdict({verdict}, {ev}) -> {got} quote={quoted} why={why}")
 
+    # v2: build_answer, 5 verdicts x 3 languages, fixed text + card bullets only
+    msgs = yaml.safe_load(MESSAGES_PATH.read_text(encoding="utf-8"))
+    q = ["> bullet A [S1]"]
+    for verdict in VERDICTS:
+        for lang in ("fr", "en", "es"):
+            text = build_answer(verdict, lang, q, msgs)
+            ok = text.startswith(msgs["verdicts"][verdict][lang]) and (
+                text == msgs["verdicts"][verdict][lang] if verdict == "not_in_sources"
+                else text.endswith(q[0]) and msgs["guide_text"][lang] in text)
+            print(f"{'OK  ' if ok else 'FAIL'} build_answer({verdict}, {lang})")
+
     agent = Verifier()
     tests = [   # dev questions, none from verifier_questions.json
         ("Est-il vrai que la Tour Hassan n'a jamais été terminée ?", "fr", "rabat-sale"),
@@ -221,4 +243,26 @@ if __name__ == "__main__":
         print(f"verdict={v.verdict} (model {v.model_verdict}) evidence={v.evidence} flags={v.flags} "
               f"finish_reason={v.finish_reason} usage={v.usage}\n--- raw ---\n{v.raw_text}\n"
               f"--- answer ---\n{v.text}")
+
+    if args.offline:
+        # v2: no model string reaches the answer. Fake chat (no API call) puts a canary in an extra
+        # "explanation" field AND in evidence; the answer must not contain it.
+        import json
+        from types import SimpleNamespace
+        CANARY = "CANARY-model-text-7f3a"
+        question, _, city = tests[0]
+        for verdict in VERDICTS:
+            def fake_chat(messages, verdict=verdict, **kw):
+                ids = kw["response_format"]["json_schema"]["schema"]["properties"]["evidence"]["items"]["enum"]
+                want = LEGEND if verdict == "legend" else "Faits"
+                ev = [] if verdict == "not_in_sources" else [i for i in ids if f":{want}:" in i][:1]
+                body = json.dumps({"verdict": verdict, "evidence": ev + [CANARY], "explanation": CANARY})
+                return SimpleNamespace(text=body, usage={}, finish_reason="stop")
+            chat = fake_chat          # module level in __main__: run() uses this one
+            for lang in ("fr", "en", "es"):
+                v = agent.run(question, language=lang, city=city)
+                ok = (CANARY not in v.text and v.verdict == verdict
+                      and v.text.startswith(msgs["verdicts"][verdict][lang]))
+                print(f"{'OK  ' if ok else 'FAIL'} no model text: {verdict}/{lang} -> verdict={v.verdict} "
+                      f"evidence={v.evidence} canary_in_answer={CANARY in v.text}")
     agent.retriever.client.close()
