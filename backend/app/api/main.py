@@ -1,7 +1,8 @@
 """GenAItext HTTP API (Phase 6): the workflow behind two routes, plus the static frontend.
 
     POST /chat   {"question": "...", "language": "fr"|"en"|"es"|"ar" (optional)}
-                 -> {"answer", "agent", "city", "sources": [{"id", "title", "url"}], "question_id"}
+                 -> {"answer", "agent", "city", "sources": [{"id", "title", "url"}], "question_id",
+                     "next": {"id", "name", "bridge"} | null}
     POST /feedback {"question_id": "...", "rating": 1-5, "comment": "..." (optional, <= 1000 chars)}
                  -> {"status": "ok"} | 404 if question_id was never issued by /chat
     GET  /cards  -> [{"id", "name", "city", "lat", "lon", "preview", "leads_to"}] for every card (the map)
@@ -22,6 +23,9 @@ Design choices (to defend):
 - Feedback: every /chat answer gets a random question_id (uuid4), recorded in data/logs/feedback.db
   with the agent and city only (no question text, no IP). /feedback stores the rating for that id
   (app/db/feedback.py). If recording the id fails, the user still gets the answer (rating then 404s).
+- next ("continue the journey"): after an answered Raconter story, the workflow gives the main card's
+  bridge (the guide's sentence, word for word) and its leads_to card; null otherwise and after the last
+  card. The page shows the bridge and a button that PREFILLS the next question (never sends it).
 - /cards reads the card files (front matter only is sent; no Groq, no index), once, then keeps them in
   memory. The map draws the journey by following leads_to, so the order of the list does not matter.
 - Errors: an unexpected exception returns a generic 500 message; the raw error (which could contain a
@@ -58,12 +62,19 @@ class Source(BaseModel):
     url: str
 
 
+class NextStep(BaseModel):
+    id: str
+    name: str
+    bridge: str       # French, the card's own sentence
+
+
 class ChatResponse(BaseModel):
     answer: str
     agent: str
     city: str | None
     sources: list[Source]
     question_id: str
+    next: NextStep | None = None
 
 
 class CardOut(BaseModel):
@@ -140,7 +151,9 @@ def create_app(workflow=None, serve_frontend: bool = True, feedback_db: Path = D
         return ChatResponse(answer=r["text"], agent=r["agent"], city=city,
                             sources=[Source(id=s["id"], title=s["title"], url=s["url"])
                                      for s in r.get("sources", [])],
-                            question_id=question_id)
+                            question_id=question_id,
+                            next=(NextStep(id=r["next"]["id"], name=r["next"]["name"], bridge=r["bridge"])
+                                  if r.get("next") and r.get("bridge") else None))
 
     @app.post("/feedback")
     def feedback(req: FeedbackRequest) -> dict:

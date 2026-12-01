@@ -9,25 +9,29 @@ const API_URL = "";
 
 // Interface labels per language (the answers themselves come from the guide).
 const LABELS = {
-  fr: { map: "Carte", rate: "Cette réponse vous a-t-elle aidé ?", star: "étoile(s)", comment: "Commentaire (facultatif)",
+  fr: { journey: "Continuer le voyage →", nextStep: "Prochaine étape :", askNext: (name) => `Raconte-moi ${name}`,
+        map: "Carte", rate: "Cette réponse vous a-t-elle aidé ?", star: "étoile(s)", comment: "Commentaire (facultatif)",
         sendRating: "Envoyer l'avis", thanks: "Merci pour votre avis !", ratingError: "Avis non envoyé. Réessayez.",
         subtitle: "Guide du patrimoine marocain", language: "Langue", send: "Envoyer",
         placeholder: "Posez une question sur une ville, un monument, une légende…",
         agent: "Agent", city: "Ville", sources: "Sources", thinking: "Le guide réfléchit…",
         error: "Le guide est momentanément indisponible. Réessayez dans un instant." },
-  en: { map: "Map", rate: "Was this answer helpful?", star: "star(s)", comment: "Comment (optional)",
+  en: { journey: "Continue the journey →", nextStep: "Next stop:", askNext: (name) => `Tell me about ${name}`,
+        map: "Map", rate: "Was this answer helpful?", star: "star(s)", comment: "Comment (optional)",
         sendRating: "Send feedback", thanks: "Thank you for your feedback!", ratingError: "Feedback not sent. Please try again.",
         subtitle: "Guide to Moroccan heritage", language: "Language", send: "Send",
         placeholder: "Ask about a city, a monument, a legend…",
         agent: "Agent", city: "City", sources: "Sources", thinking: "The guide is thinking…",
         error: "The guide is temporarily unavailable. Please try again in a moment." },
-  es: { map: "Mapa", rate: "¿Te ha sido útil esta respuesta?", star: "estrella(s)", comment: "Comentario (opcional)",
+  es: { journey: "Continuar el viaje →", nextStep: "Próxima etapa:", askNext: (name) => `Cuéntame sobre ${name}`,
+        map: "Mapa", rate: "¿Te ha sido útil esta respuesta?", star: "estrella(s)", comment: "Comentario (opcional)",
         sendRating: "Enviar opinión", thanks: "¡Gracias por tu opinión!", ratingError: "Opinión no enviada. Inténtalo de nuevo.",
         subtitle: "Guía del patrimonio marroquí", language: "Idioma", send: "Enviar",
         placeholder: "Pregunta sobre una ciudad, un monumento, una leyenda…",
         agent: "Agente", city: "Ciudad", sources: "Fuentes", thinking: "La guía está pensando…",
         error: "La guía no está disponible en este momento. Inténtalo de nuevo." },
-  ar: { map: "الخريطة", rate: "هل كانت هذه الإجابة مفيدة؟", star: "نجوم", comment: "تعليق (اختياري)",
+  ar: { journey: "واصل الرحلة ←", nextStep: "المحطة التالية:", askNext: (name) => `احكِ لي عن ${name}`,
+        map: "الخريطة", rate: "هل كانت هذه الإجابة مفيدة؟", star: "نجوم", comment: "تعليق (اختياري)",
         sendRating: "إرسال التقييم", thanks: "شكرًا على تقييمك!", ratingError: "لم يتم إرسال التقييم. حاول مرة أخرى.",
         subtitle: "دليل التراث المغربي", language: "اللغة", send: "إرسال",
         placeholder: "اسأل عن مدينة أو معلم أو أسطورة…",
@@ -112,6 +116,30 @@ function addDetails(bubble, data) {
     }
     bubble.appendChild(list);
   }
+}
+
+// "Continue the journey": after a story, the guide's bridge sentence (French, word for word, from the
+// card) and a button that PREFILLS the question about the next stop. It never sends it: the tourist
+// reads it and presses Send (no API call by surprise). All texts via textContent.
+function addJourney(bubble, next) {
+  const t = LABELS[currentLanguage()];
+  const box = document.createElement("div");
+  box.className = "journey";
+  const bridge = document.createElement("p");
+  bridge.className = "journey-bridge";
+  bridge.lang = "fr";                      // the bridge is the card's French text
+  bridge.textContent = next.bridge;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "journey-button";
+  button.textContent = t.journey;
+  button.setAttribute("aria-label", `${t.nextStep} ${next.name}`);
+  button.addEventListener("click", () => {
+    input.value = LABELS[currentLanguage()].askNext(next.name);
+    input.focus();
+  });
+  box.append(bridge, button);
+  bubble.appendChild(box);
 }
 
 // Under each answer: 1-5 stars + optional comment -> POST /feedback {question_id, rating, comment}.
@@ -213,6 +241,7 @@ async function ask(question) {
     const data = await response.json();
     pending.textContent = data.answer;
     addDetails(pending, data);
+    if (data.next) addJourney(pending, data.next);
     if (data.question_id) addRating(pending, data.question_id);
   } catch (err) {
     // network error, API down, or a 4xx/5xx: one friendly message, details only in the console

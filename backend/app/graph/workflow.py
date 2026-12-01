@@ -20,6 +20,7 @@ from app.agents.raconter import Raconter
 from app.agents.verifier import PROMPT_PATH as VERIFIER_PROMPT
 from app.agents.verifier import Verifier
 from app.db.routing_log import RoutingLogger
+from app.kb.loader import load_cards
 from app.llm.client import LLMError
 from app.rag.retriever import bm25_weight_for
 
@@ -78,6 +79,8 @@ class State(TypedDict, total=False):
     aspect_missing: list[str]       # comparer only: cards that got the fixed "no <aspect>" sentence
     comparer_flags: list[str]       # comparer only: unknown_card, duplicate_card, profile_none
     bm25_weight: float        # retrieval weight used by raconter (1.0 = plain RRF)
+    bridge: str | None        # "continue the journey": the main card's bridge, word for word (raconter answered)
+    next: dict | None         # {"id", "name"} of the main card's leads_to card (None: last card, or not raconter)
 
 
 def _sha(path: Path) -> str:
@@ -98,6 +101,7 @@ class Workflow:
         self.comparer = comparer or Comparer()      # reads the cards only: no retriever, no index
         self.logger = logger or RoutingLogger()
         self.city_lookup = CityLookup()   # card name -> city (routing fix, added after the v1_a / v2 runs)
+        self.cards = {c.meta.id: c for c in load_cards()[0]}   # front matter for "continue the journey"
         # read right after the agents loaded their prompts, so they describe what is running
         self.prompt_shas = {"coordinator_prompt_sha": _sha(COORDINATOR_PROMPT),
                             "raconter_prompt_sha": _sha(RACONTER_PROMPT),
@@ -238,12 +242,25 @@ class Workflow:
         return {"text": self.messages["off_topic"][self._language(state)], "answered": False,
                 "sources": [], "card_id": None, "card_ids": []}
 
+    def _journey(self, state: State) -> dict:
+        """"Continue the journey": after an ANSWERED Raconter story, the main card's bridge (the guide's own
+        sentence, word for word) and the next card on the route (its leads_to). Not inside Raconter.run, so
+        the story text and the faithfulness eval are unchanged. Nothing for the last card (jardin-majorelle)."""
+        card = self.cards.get(state.get("card_id") or "")
+        if state["agent"] != "raconter" or not state.get("answered") or card is None:
+            return {"bridge": None, "next": None}
+        nxt = self.cards.get(card.meta.leads_to or "")
+        if nxt is None:
+            return {"bridge": None, "next": None}
+        return {"bridge": card.meta.bridge, "next": {"id": nxt.meta.id, "name": nxt.meta.name}}
+
     def run(self, question: str, default_language: str = DEFAULT_LANGUAGE) -> dict:
         start = time.perf_counter()
         result: State = {"question": question, "default_language": default_language,
                          "fallbacks": [], "errors": []}
         result.update(self._coordinate(result))              # coordinator node
         result.update(self.nodes[result["agent"]](result))   # conditional edge -> agent node
+        result.update(self._journey(result))                 # added AFTER the agent: Raconter.run unchanged
         result["latency_s"] = round(time.perf_counter() - start, 2)
         result.update(self.prompt_shas)
         try:
@@ -335,6 +352,23 @@ def offline_router_test() -> None:
         ok = r["agent"] == want_agent and check(r)
         print(f"{'OK  ' if ok else 'FAIL'} {label}: agent={r['agent']} fallbacks={r['fallbacks']} "
               f"refusal={r.get('plan_refusal', '-')} stops={r.get('stops', '-')}")
+    # "continue the journey" (added by the workflow after Raconter)
+    coord.next = routing("raconter", "rabat-sale")
+    r = wf.run("question de test")
+    chellah = wf.cards["chellah"].meta
+    ok = (r["next"] == {"id": chellah.leads_to, "name": wf.cards[chellah.leads_to].meta.name}
+          and r["bridge"] == chellah.bridge and r["text"] == "story")
+    print(f"{'OK  ' if ok else 'FAIL'} journey after raconter: next={r['next']} (text unchanged)")
+    for label, card, answered, rt, want_none in [
+            ("last card jardin-majorelle -> no next", "jardin-majorelle", True, routing("raconter", "marrakech"), True),
+            ("raconter not answered -> no next", "chellah", False, routing("raconter", "rabat-sale"), True),
+            ("filtrer -> no next", "chellah", True, routing("filtrer", "rabat-sale"), True),
+            ("coordinator error -> raconter: next given", "chellah", True, None, False)]:
+        story.card_id, story.answered, coord.next = card, answered, rt
+        r = wf.run("question de test")
+        ok = (r["next"] is None and r["bridge"] is None) if want_none else r["next"] is not None
+        print(f"{'OK  ' if ok else 'FAIL'} journey {label}: next={r['next']}")
+    story.card_id, story.answered = "chellah", True
     print("prompt SHAs logged:", sorted(wf.prompt_shas))
     rec = json.loads(wf.logger.jsonl_path.read_text(encoding="utf-8").splitlines()[2])   # case 3: comparer
     ok = (rec["agent"] == "comparer" and rec["compare_refusal"] is None and rec["aspect"] == "price"

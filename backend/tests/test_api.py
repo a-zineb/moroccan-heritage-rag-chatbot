@@ -21,8 +21,9 @@ def create_app(workflow, serve_frontend=True, db_name="feedback.db"):
 
 class FakeWorkflow:
     """Records what the API passed, returns a fixed workflow result."""
-    def __init__(self, fail: bool = False, routing=True):
+    def __init__(self, fail: bool = False, routing=True, journey=None):
         self.calls, self.fail, self.routing = [], fail, routing
+        self.journey = journey or {}      # {"bridge": ..., "next": {...}} as the real workflow adds them
 
     def run(self, question, default_language="fr"):
         self.calls.append((question, default_language))
@@ -30,7 +31,8 @@ class FakeWorkflow:
             raise RuntimeError("Groq HTTP 500 org_SECRET raw body")   # must never reach the client
         return {"text": "Réponse de test", "agent": "raconter",
                 "routing": SimpleNamespace(city="rabat-sale") if self.routing else None,
-                "sources": [{"id": "S1", "title": "Source", "url": "https://example.org/a"}]}
+                "sources": [{"id": "S1", "title": "Source", "url": "https://example.org/a"}],
+                "bridge": None, "next": None, **self.journey}
 
 
 def check(label: str, ok: bool, detail="") -> bool:
@@ -49,7 +51,7 @@ def main() -> None:
     r = client.post("/chat", json={"question": "Raconte-moi le Chellah", "language": "es"})
     body = r.json()
     results.append(check("POST /chat 200 + fields", r.status_code == 200 and
-                         set(body) == {"answer", "agent", "city", "sources", "question_id"}, body))
+                         set(body) == {"answer", "agent", "city", "sources", "question_id", "next"}, body))
     results.append(check("answer/agent/city", (body["answer"], body["agent"], body["city"]) ==
                          ("Réponse de test", "raconter", "rabat-sale")))
     results.append(check("sources as links", body["sources"] == [
@@ -90,7 +92,33 @@ def main() -> None:
 
     results += feedback_tests()
     results += cards_tests()
+    results += journey_tests()
     print(f"\n{sum(results)}/{len(results)} OK")
+
+
+def journey_tests() -> list[bool]:
+    """'Continue the journey': /chat returns next = {id, name, bridge} when the workflow gives one."""
+    results = []
+    bridge = "Au bout de la médina, une porte ouvre sur l'océan."
+    with_next = TestClient(create_app(FakeWorkflow(journey={
+        "bridge": bridge, "next": {"id": "medina-rabat", "name": "Médina de Rabat"}}), serve_frontend=False))
+    body = with_next.post("/chat", json={"question": "Raconte-moi le Chellah"}).json()
+    results.append(check("next = {id, name, bridge} word for word",
+                         body["next"] == {"id": "medina-rabat", "name": "Médina de Rabat", "bridge": bridge},
+                         body["next"]))
+    results.append(check("answer text unchanged by the journey", body["answer"] == "Réponse de test"))
+    last = TestClient(create_app(FakeWorkflow(journey={"bridge": None, "next": None}), serve_frontend=False))
+    body = last.post("/chat", json={"question": "Raconte-moi le jardin Majorelle"}).json()
+    results.append(check("last card (no next) -> next null", "next" in body and body["next"] is None, body["next"]))
+    half = TestClient(create_app(FakeWorkflow(journey={"bridge": None,
+                                                       "next": {"id": "x", "name": "X"}}), serve_frontend=False))
+    body = half.post("/chat", json={"question": "x"}).json()
+    results.append(check("next without a bridge -> null (never half a step)", body["next"] is None))
+    with_ui = TestClient(create_app(FakeWorkflow()))
+    js = with_ui.get("/app.js").text + with_ui.get("/map.js").text
+    results.append(check("frontend: journey button + next-stop popup, no innerHTML",
+                         "addJourney" in js and "nextStop" in js and "innerHTML =" not in js))
+    return results
 
 
 # Morocco's bounding box (Western Sahara included): lon -17.1..-1.0, lat 21.4..35.95.

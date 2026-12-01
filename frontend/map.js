@@ -16,19 +16,19 @@ const CITIES = {
 };
 
 const LABELS = {
-  fr: { subtitle: "Carte du voyage", language: "Langue", chat: "Chat", cities: "Les villes du voyage",
+  fr: { nextStop: "Prochaine étape :", subtitle: "Carte du voyage", language: "Langue", chat: "Chat", cities: "Les villes du voyage",
         allCities: "← Toutes les villes", ask: "Poser une question", loading: "Chargement de la carte…",
         error: "Impossible de charger les monuments. L'API est-elle lancée ?",
         question: (name) => `Raconte-moi l'histoire de : ${name}`, journey: "Le voyage" },
-  en: { subtitle: "Journey map", language: "Language", chat: "Chat", cities: "Cities on the journey",
+  en: { nextStop: "Next stop:", subtitle: "Journey map", language: "Language", chat: "Chat", cities: "Cities on the journey",
         allCities: "← All cities", ask: "Ask about it", loading: "Loading the map…",
         error: "Could not load the monuments. Is the API running?",
         question: (name) => `Tell me the story of ${name}`, journey: "The journey" },
-  es: { subtitle: "Mapa del viaje", language: "Idioma", chat: "Chat", cities: "Ciudades del viaje",
+  es: { nextStop: "Próxima etapa:", subtitle: "Mapa del viaje", language: "Idioma", chat: "Chat", cities: "Ciudades del viaje",
         allCities: "← Todas las ciudades", ask: "Preguntar", loading: "Cargando el mapa…",
         error: "No se pudieron cargar los monumentos. ¿Está la API en marcha?",
         question: (name) => `Cuéntame la historia de ${name}`, journey: "El viaje" },
-  ar: { subtitle: "خريطة الرحلة", language: "اللغة", chat: "المحادثة", cities: "مدن الرحلة",
+  ar: { nextStop: "المحطة التالية:", subtitle: "خريطة الرحلة", language: "اللغة", chat: "المحادثة", cities: "مدن الرحلة",
         allCities: "← كل المدن", ask: "اسأل عنه", loading: "جارٍ تحميل الخريطة…",
         error: "تعذر تحميل المعالم. هل الخادم يعمل؟",
         question: (name) => `احكِ لي قصة ${name}`, journey: "الرحلة" },
@@ -81,7 +81,13 @@ function chainOrder(cards) {
   return order;
 }
 
-// Popup = name + French preview + "Ask about it" link to the chat with a prefilled question.
+// Popup = name + French preview + "Ask about it" link to the chat with a prefilled question
+// + "Next stop: <name>" (its leads_to card): a button that moves the map to that card and opens its popup.
+// byId and markers are filled in main() before any popup can be opened.
+const byId = new Map();
+const markers = new Map();
+let leafletMap = null;   // the Leaflet map, set in main()
+
 function popupContent(card) {
   const box = document.createElement("div");
   box.className = "popup";
@@ -97,6 +103,19 @@ function popupContent(card) {
   ask.href = pageUrl("index.html", { q: t.question(card.name) });
   ask.textContent = t.ask;
   box.append(title, city, preview, ask);
+  const next = byId.get(card.leads_to);
+  if (next) {                              // none for the last card (jardin-majorelle)
+    const nextStop = document.createElement("button");
+    nextStop.type = "button";
+    nextStop.className = "popup-next";
+    nextStop.textContent = `${t.nextStop} ${next.name}`;
+    nextStop.addEventListener("click", () => {
+      const m = markers.get(next.id);
+      leafletMap.setView(m.getLatLng(), Math.max(leafletMap.getZoom(), 14));
+      m.openPopup();
+    });
+    box.append(nextStop);
+  }
   return box;
 }
 
@@ -150,6 +169,7 @@ async function main() {
     return;
   }
   const map = L.map("map");
+  leafletMap = map;
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -176,7 +196,7 @@ async function main() {
 
   // One layer group per city: the layer control can show / hide a whole city.
   const groups = {};
-  const markers = new Map();
+  for (const card of cards) byId.set(card.id, card);
   for (const card of cards) {
     const city = CITIES[card.city] || { name: card.city, color: "#555" };
     if (!groups[card.city]) groups[card.city] = L.layerGroup().addTo(map);
