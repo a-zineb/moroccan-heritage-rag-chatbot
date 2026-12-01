@@ -6,6 +6,7 @@ from typing import TypedDict
 
 import yaml
 
+from app.agents.city_lookup import CityLookup
 from app.agents.coordinator import PROMPT_PATH as COORDINATOR_PROMPT
 from app.agents.coordinator import CONFIDENCE_THRESHOLD, Coordinator, Routing, choose_agent
 from app.agents.filtrer import PROMPT_PATH as FILTRER_PROMPT
@@ -42,7 +43,8 @@ MERMAID = """graph TD;
 class State(TypedDict, total=False):
     question: str
     default_language: str
-    routing: Routing | None   # None when the coordinator failed
+    routing: Routing | None   # None when the coordinator failed (city already corrected by city_lookup)
+    city_override: dict | None  # {"from", "to", "cards"} when a card name in the question changed the city
     chosen_agent: str         # what choose_agent() asked for (C2PCT phase + MVP redirects)
     agent: str                # what actually ran
     fallbacks: list[str]      # low_confidence, agent_not_built, coordinator_error, agent_error
@@ -84,6 +86,7 @@ class Workflow:
         self.verifier = verifier or Verifier(retriever=self.raconter.retriever)
         self.planifier = planifier or Planifier()   # reads the cards only: no retriever, no index
         self.logger = logger or RoutingLogger()
+        self.city_lookup = CityLookup()   # card name -> city (routing fix, added after the v1_a / v2 runs)
         # read right after the agents loaded their prompts, so they describe what is running
         self.prompt_shas = {"coordinator_prompt_sha": _sha(COORDINATOR_PROMPT),
                             "raconter_prompt_sha": _sha(RACONTER_PROMPT),
@@ -108,6 +111,13 @@ class Workflow:
                     "fallbacks": state["fallbacks"] + ["coordinator_error"],
                     "errors": state["errors"] + [str(e)]}
 
+        # a card named in the question decides the city (all named cards in one city), not the model
+        override = None
+        found, cards = self.city_lookup.find(state["question"])
+        if found and found != routing.city and routing.phase != "hors_sujet":
+            override = {"from": routing.city, "to": found, "cards": cards}
+            routing = routing.model_copy(update={"city": found})
+
         fallbacks = list(state["fallbacks"])
         if routing.confidence < CONFIDENCE_THRESHOLD:
             fallbacks.append("low_confidence")
@@ -116,7 +126,8 @@ class Workflow:
         if chosen != "hors_sujet" and chosen not in BUILT_AGENTS:
             agent = "raconter"
             fallbacks.append("agent_not_built")
-        return {"routing": routing, "chosen_agent": chosen, "agent": agent, "fallbacks": fallbacks}
+        return {"routing": routing, "chosen_agent": chosen, "agent": agent, "fallbacks": fallbacks,
+                "city_override": override}
 
     def _raconter(self, state: State) -> dict:
         routing = state.get("routing")
@@ -278,6 +289,26 @@ def offline_router_test() -> None:
         print(f"{'OK  ' if ok else 'FAIL'} {label}: agent={r['agent']} fallbacks={r['fallbacks']} "
               f"refusal={r.get('plan_refusal', '-')} stops={r.get('stops', '-')}")
     print("prompt SHAs logged:", sorted(wf.prompt_shas))
+
+    # routing fix: a card named in the question overrides the coordinator's city (fake coordinator outputs)
+    v02 = "Is it true that Bab Boujloud dates from the Middle Ages?"   # v1_a: coordinator said chefchaouen
+    v13 = "Is it true that Jimi Hendrix used to sit at Café Hafa?"    # v1_a: coordinator said chefchaouen
+    override_cases = [   # (label, question, fake routing, expected final city, override expected)
+        ("v02 chefchaouen -> fes", v02, routing("verifier", "chefchaouen"), "fes", True),
+        ("v13 chefchaouen -> tangier", v13, routing("verifier", "chefchaouen"), "tangier", True),
+        ("coordinator already right: no override", v02, routing("verifier", "fes"), "fes", False),
+        ("coordinator city null -> tangier", v13, routing("verifier", None), "tangier", True),
+        ("two cities named: coordinator kept", "Jardin Majorelle ou Café Hafa ?",
+         routing("comparer", "marrakech"), "marrakech", False),
+        ("hors_sujet: never overridden", v13, routing("hors_sujet", None), None, False),
+    ]
+    planifier_module.chat = plan_chat
+    for label, question, rt, want_city, want_override in override_cases:
+        coord.next = rt
+        r = wf.run(question)
+        ok = r["routing"].city == want_city and bool(r["city_override"]) == want_override
+        print(f"{'OK  ' if ok else 'FAIL'} override {label}: city={r['routing'].city} "
+              f"override={r['city_override']} agent={r['agent']}")
 
 
 if __name__ == "__main__":

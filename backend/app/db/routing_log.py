@@ -50,7 +50,8 @@ def to_record(result: dict) -> dict:
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "question": result["question"],
         "phase": routing.phase if routing else None,
-        "city": routing.city if routing else None,
+        "city": routing.city if routing else None,              # after the city_lookup override
+        "city_override": result.get("city_override"),           # JSONL only: {"from", "to", "cards"}
         "activity": routing.activity if routing else None,
         "language": routing.language if routing else None,
         "confidence": routing.confidence if routing else None,
