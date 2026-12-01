@@ -8,19 +8,27 @@ const API_URL = "http://localhost:8000";
 
 // Interface labels per language (the answers themselves come from the guide).
 const LABELS = {
-  fr: { subtitle: "Guide du patrimoine marocain", language: "Langue", send: "Envoyer",
+  fr: { rate: "Cette réponse vous a-t-elle aidé ?", star: "étoile(s)", comment: "Commentaire (facultatif)",
+        sendRating: "Envoyer l'avis", thanks: "Merci pour votre avis !", ratingError: "Avis non envoyé. Réessayez.",
+        subtitle: "Guide du patrimoine marocain", language: "Langue", send: "Envoyer",
         placeholder: "Posez une question sur une ville, un monument, une légende…",
         agent: "Agent", city: "Ville", sources: "Sources", thinking: "Le guide réfléchit…",
         error: "Le guide est momentanément indisponible. Réessayez dans un instant." },
-  en: { subtitle: "Guide to Moroccan heritage", language: "Language", send: "Send",
+  en: { rate: "Was this answer helpful?", star: "star(s)", comment: "Comment (optional)",
+        sendRating: "Send feedback", thanks: "Thank you for your feedback!", ratingError: "Feedback not sent. Please try again.",
+        subtitle: "Guide to Moroccan heritage", language: "Language", send: "Send",
         placeholder: "Ask about a city, a monument, a legend…",
         agent: "Agent", city: "City", sources: "Sources", thinking: "The guide is thinking…",
         error: "The guide is temporarily unavailable. Please try again in a moment." },
-  es: { subtitle: "Guía del patrimonio marroquí", language: "Idioma", send: "Enviar",
+  es: { rate: "¿Te ha sido útil esta respuesta?", star: "estrella(s)", comment: "Comentario (opcional)",
+        sendRating: "Enviar opinión", thanks: "¡Gracias por tu opinión!", ratingError: "Opinión no enviada. Inténtalo de nuevo.",
+        subtitle: "Guía del patrimonio marroquí", language: "Idioma", send: "Enviar",
         placeholder: "Pregunta sobre una ciudad, un monumento, una leyenda…",
         agent: "Agente", city: "Ciudad", sources: "Fuentes", thinking: "La guía está pensando…",
         error: "La guía no está disponible en este momento. Inténtalo de nuevo." },
-  ar: { subtitle: "دليل التراث المغربي", language: "اللغة", send: "إرسال",
+  ar: { rate: "هل كانت هذه الإجابة مفيدة؟", star: "نجوم", comment: "تعليق (اختياري)",
+        sendRating: "إرسال التقييم", thanks: "شكرًا على تقييمك!", ratingError: "لم يتم إرسال التقييم. حاول مرة أخرى.",
+        subtitle: "دليل التراث المغربي", language: "اللغة", send: "إرسال",
         placeholder: "اسأل عن مدينة أو معلم أو أسطورة…",
         agent: "الوكيل", city: "المدينة", sources: "المصادر", thinking: "الدليل يفكر…",
         error: "الدليل غير متاح مؤقتًا. يرجى المحاولة بعد قليل." },
@@ -102,6 +110,89 @@ function addDetails(bubble, data) {
   }
 }
 
+// Under each answer: 1-5 stars + optional comment -> POST /feedback {question_id, rating, comment}.
+// Clicking a star only selects it; the "send" button sends. After success the widget is replaced by a
+// "thanks" line. All texts via textContent.
+function addRating(bubble, questionId) {
+  const t = LABELS[currentLanguage()];
+  const box = document.createElement("div");
+  box.className = "rating";
+
+  const prompt = document.createElement("div");
+  prompt.className = "rating-prompt";
+  prompt.textContent = t.rate;
+  box.appendChild(prompt);
+
+  const stars = document.createElement("div");
+  stars.className = "stars";
+  stars.setAttribute("role", "radiogroup");
+  stars.setAttribute("aria-label", t.rate);
+  let rating = 0;
+  const buttons = [];
+  for (let value = 1; value <= 5; value++) {
+    const star = document.createElement("button");
+    star.type = "button";
+    star.className = "star";
+    star.textContent = "★";
+    star.setAttribute("role", "radio");
+    star.setAttribute("aria-checked", "false");
+    star.setAttribute("aria-label", `${value} ${t.star}`);
+    star.addEventListener("click", () => {
+      rating = value;
+      buttons.forEach((b, i) => {
+        b.classList.toggle("on", i < value);                  // fill the stars up to the chosen one
+        b.setAttribute("aria-checked", String(i + 1 === value));
+      });
+      send.disabled = false;
+    });
+    buttons.push(star);
+    stars.appendChild(star);
+  }
+  box.appendChild(stars);
+
+  const comment = document.createElement("textarea");
+  comment.className = "rating-comment";
+  comment.rows = 2;
+  comment.maxLength = 1000;                // same limit as the API (422 above it)
+  comment.placeholder = t.comment;
+  comment.setAttribute("aria-label", t.comment);
+  box.appendChild(comment);
+
+  const send = document.createElement("button");
+  send.type = "button";
+  send.className = "rating-send";
+  send.textContent = t.sendRating;
+  send.disabled = true;                    // enabled once a star is chosen
+  box.appendChild(send);
+
+  const status = document.createElement("div");
+  status.className = "rating-status";
+  box.appendChild(status);
+
+  send.addEventListener("click", async () => {
+    send.disabled = true;
+    try {
+      const response = await fetch(`${API_URL}/feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question_id: questionId, rating, comment: comment.value.trim() || null }),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      box.replaceChildren();               // remove the stars and the comment box
+      const thanks = document.createElement("div");
+      thanks.className = "rating-thanks";
+      thanks.textContent = t.thanks;
+      box.appendChild(thanks);
+    } catch (err) {
+      console.error("GenAItext /feedback failed:", err);
+      status.textContent = t.ratingError;
+      send.disabled = false;               // let the user try again
+    }
+  });
+
+  bubble.appendChild(box);
+}
+
 // Send the question to the API and show the answer.
 async function ask(question) {
   const t = LABELS[currentLanguage()];
@@ -118,6 +209,7 @@ async function ask(question) {
     const data = await response.json();
     pending.textContent = data.answer;
     addDetails(pending, data);
+    if (data.question_id) addRating(pending, data.question_id);
   } catch (err) {
     // network error, API down, or a 4xx/5xx: one friendly message, details only in the console
     console.error("GenAItext /chat failed:", err);
