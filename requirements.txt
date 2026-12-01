@@ -3,3 +3,5 @@ python-dotenv
 numpy
 pyyaml
 qdrant-client[fastembed]
+fastapi
+uvicorn
