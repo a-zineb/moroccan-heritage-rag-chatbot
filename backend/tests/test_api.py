@@ -2,11 +2,21 @@
 
 Run from genaitext\\backend:   python -m tests.test_api
 """
+import sqlite3
+import tempfile
+from pathlib import Path
 from types import SimpleNamespace
 
 from fastapi.testclient import TestClient
 
-from app.api.main import create_app
+from app.api.main import create_app as _create_app
+
+TMP = Path(tempfile.mkdtemp(prefix="test_api_"))
+
+
+def create_app(workflow, serve_frontend=True, db_name="feedback.db"):
+    """Every test app writes its feedback to a temp folder, never to data/logs/feedback.db."""
+    return _create_app(workflow, serve_frontend=serve_frontend, feedback_db=TMP / db_name)
 
 
 class FakeWorkflow:
@@ -39,7 +49,7 @@ def main() -> None:
     r = client.post("/chat", json={"question": "Raconte-moi le Chellah", "language": "es"})
     body = r.json()
     results.append(check("POST /chat 200 + fields", r.status_code == 200 and
-                         set(body) == {"answer", "agent", "city", "sources"}, body))
+                         set(body) == {"answer", "agent", "city", "sources", "question_id"}, body))
     results.append(check("answer/agent/city", (body["answer"], body["agent"], body["city"]) ==
                          ("Réponse de test", "raconter", "rabat-sale")))
     results.append(check("sources as links", body["sources"] == [
@@ -78,7 +88,56 @@ def main() -> None:
     r = with_ui.post("/chat", json={"question": "x"})
     results.append(check("/chat still works with the frontend mounted", r.status_code == 200))
 
+    results += feedback_tests()
     print(f"\n{sum(results)}/{len(results)} OK")
+
+
+def feedback_tests() -> list[bool]:
+    results = []
+    db = TMP / "fb.db"
+    client = TestClient(create_app(FakeWorkflow(), serve_frontend=False, db_name="fb.db"))
+    q1 = client.post("/chat", json={"question": "Raconte-moi le Chellah"}).json()["question_id"]
+    q2 = client.post("/chat", json={"question": "Et la Tour Hassan ?"}).json()["question_id"]
+    results.append(check("question_id = 32 hex, unique per answer",
+                         len(q1) == 32 and all(c in "0123456789abcdef" for c in q1) and q1 != q2, (q1, q2)))
+
+    r = client.post("/feedback", json={"question_id": q1, "rating": 5, "comment": "Très beau récit"})
+    results.append(check("POST /feedback 200", r.status_code == 200 and r.json() == {"status": "ok"}, r.text))
+    r = client.post("/feedback", json={"question_id": q2, "rating": 2})
+    results.append(check("comment optional", r.status_code == 200, r.text))
+    r = client.post("/feedback", json={"question_id": q1, "rating": 4, "comment": "   "})
+    results.append(check("second rating of q1 accepted (replaces)", r.status_code == 200, r.text))
+
+    r = client.post("/feedback", json={"question_id": "0" * 32, "rating": 3})
+    results.append(check("404 unknown question_id", r.status_code == 404, r.status_code))
+    for label, payload in [("rating 0", {"question_id": q1, "rating": 0}),
+                           ("rating 6", {"question_id": q1, "rating": 6}),
+                           ("rating 4.5", {"question_id": q1, "rating": 4.5}),
+                           ("missing rating", {"question_id": q1}),
+                           ("bad id format", {"question_id": "'; DROP TABLE feedback; --", "rating": 3}),
+                           ("comment too long", {"question_id": q1, "rating": 3, "comment": "x" * 1001})]:
+        r = client.post("/feedback", json=payload)
+        results.append(check(f"422 {label}", r.status_code == 422, r.status_code))
+
+    with sqlite3.connect(db) as conn:
+        rows = conn.execute("SELECT question_id, rating, comment FROM feedback ORDER BY rating").fetchall()
+        answer_cols = [c[1] for c in conn.execute("PRAGMA table_info(answers)")]
+        answers = conn.execute("SELECT question_id, agent, city FROM answers").fetchall()
+    results.append(check("feedback rows: q2=2, q1 replaced by 4 with blank comment -> NULL",
+                         rows == [(q2, 2, None), (q1, 4, None)], rows))
+    results.append(check("answers table: no question text, no IP",
+                         answer_cols == ["question_id", "timestamp", "agent", "city"], answer_cols))
+    results.append(check("answers recorded with agent + city",
+                         sorted(answers) == sorted([(q1, "raconter", "rabat-sale"),
+                                                    (q2, "raconter", "rabat-sale")])))
+    results.append(check("no question text anywhere in the db", b"Chellah" not in db.read_bytes()))
+
+    r = client.post("/feedback", json={"question_id": q1, "rating": 1, "comment": "'); DROP TABLE feedback; --"})
+    with sqlite3.connect(db) as conn:
+        stored = conn.execute("SELECT comment FROM feedback WHERE question_id = :q", {"q": q1}).fetchone()
+    results.append(check("SQL-looking comment stored as text", r.status_code == 200 and
+                         stored == ("'); DROP TABLE feedback; --",), stored))
+    return results
 
 
 if __name__ == "__main__":
