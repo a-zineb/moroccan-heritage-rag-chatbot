@@ -4,8 +4,8 @@ name: Médersa Bou Inania
 city: fes
 activities: [histoire_monuments]
 profiles: [passionne_histoire, couple]
-latitude: 34.0620
-longitude: -4.9825
+latitude: 34.06194
+longitude: -4.98278
 preview: "Chef-d'œuvre de l'art mérinide, bâti vers 1350 par le sultan Abou Inan : à la fois école coranique et mosquée du vendredi."
 leads_to: quaraouiyine
 bridge: "Plus bas, au cœur de la médina, une femme venue de Kairouan fonda au IXe siècle la mosquée qui deviendrait une université."

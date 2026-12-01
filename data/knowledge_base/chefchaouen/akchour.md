@@ -4,8 +4,8 @@ name: Cascades d'Akchour (parc national de Talassemtane)
 city: chefchaouen
 activities: [nature]
 profiles: [aventurier, famille, couple]
-latitude: 35.2390
-longitude: -5.1740
+latitude: 35.23817
+longitude: -5.17681
 preview: "Des cascades et des bassins naturels au cœur du parc national de Talassemtane, à environ 50 minutes de Chefchaouen."
 leads_to: pont-de-dieu
 bridge: "Depuis le même barrage, un autre sentier mène à une arche de roche si haute qu'on a du mal à la croire naturelle."

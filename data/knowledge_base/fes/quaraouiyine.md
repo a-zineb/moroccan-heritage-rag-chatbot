@@ -4,8 +4,8 @@ name: Mosquée et université Al Quaraouiyine
 city: fes
 activities: [histoire_monuments]
 profiles: [passionne_histoire]
-latitude: 34.0646
-longitude: -4.9734
+latitude: 34.06444
+longitude: -4.97333
 preview: "Fondée en 859 par Fatima al-Fihri, c'est le cœur spirituel de Fès, considérée comme la plus ancienne université encore en activité."
 leads_to: musee-nejjarine
 bridge: "Tout près, sur la place des menuisiers, un ancien caravansérail du XVIIIe siècle expose l'art du bois sculpté."

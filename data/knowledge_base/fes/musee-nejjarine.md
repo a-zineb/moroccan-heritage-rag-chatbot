@@ -4,8 +4,8 @@ name: Musée Nejjarine des arts et métiers du bois
 city: fes
 activities: [histoire_monuments, artisanat]
 profiles: [passionne_histoire, couple, famille]
-latitude: 34.0650
-longitude: -4.9752
+latitude: 34.06476
+longitude: -4.97595
 preview: "Un fondouk du XVIIIe siècle restauré, devenu musée du bois sculpté, avec une terrasse sur les toits de la médina."
 leads_to: tanneries-chouara
 bridge: "En suivant l'odeur du cuir, on arrive aux terrasses qui dominent les cuves colorées de la plus grande tannerie de Fès."

@@ -4,8 +4,8 @@ name: Tombeaux mérinides
 city: fes
 activities: [histoire_monuments, nature]
 profiles: [couple, aventurier, passionne_histoire]
-latitude: 34.0700
-longitude: -4.9810
+latitude: 34.06977
+longitude: -4.97924
 preview: "Des tombeaux du XIVe siècle en ruine sur la colline au nord de la médina : le plus beau panorama de Fès, surtout au coucher du soleil."
 leads_to: tour-hassan
 bridge: "À l'ouest, sur la côte atlantique, un minaret inachevé du XIIe siècle se dresse face au fleuve, à l'entrée de Rabat."
