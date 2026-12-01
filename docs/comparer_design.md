@@ -6,7 +6,8 @@ Scope v1 (decision (a)): compare TWO PLACES (cards) of the guide. Cities are ref
 1. One gpt-oss-20b call, temperature 0, strict json_schema:
    - `cards`: array of card ids, `enum` = ALL 42 card ids (not only the routed city: a comparison can cross cities,
      and the city fix may set a city that hides one of the two cards, see c09);
-   - `aspect`: enum general | price | hours | duration | access | profile | history;
+   - `aspect`: enum general | price | hours | duration | access | profile | history | best_time
+     (best_time added 2026-12-01, before any code);
    - `profile`: enum none | famille | couple | passionne_histoire | aventurier;
    - `cities_only`: boolean (the question compares cities, not places).
 2. Code decides, never the model:
@@ -30,6 +31,7 @@ A question is OK when:
 - refusal questions: the refusal code is exact (C1 / C2 / C3) and no card is quoted;
 - other questions: the pair of cards is exact (order-free), the aspect is exact, the profile is exact (c05),
   no forbidden card appears, and every card in `missing_expected` gets the fixed "no <aspect>" sentence.
+best_time is not covered by c01-c12, so the eval does not measure it.
 Routing: a question not routed to phase comparer / agent comparer is a routing miss, reported, NOT scored.
 Pass rule (same as Planifier): ≥ 11/12 on 2 runs = at most 1 fail among scored AND ≥ 11 scored (else
 INCONCLUSIVE), < 5 s without retry, quota → INCOMPLETE (--rerun-quota), --save refuses an existing name;
