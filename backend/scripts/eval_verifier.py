@@ -23,6 +23,11 @@ How this script applies it:
 - inconsistent_verdict = the code downgraded the model's verdict (check_verdict); listed on its own.
 - latency < 5 s is judged on questions WITHOUT an [llm] retry (eval_filtrer rule 2).
 - unsupported claims: BY HAND, from the printed answer (explanation next to the quoted bullets).
+- also_accept, fixed 2026-11-30 before any v2 run (reviewer decision, first used by w13 of
+  verifier_v2_questions.json): a question may list "also_accept" (other verdicts that count as ok) and
+  "evidence_any_alt" (their evidence). A verdict in also_accept is ok when its evidence contains >= 1 id
+  of evidence_any_alt (for not_in_sources only the verdict counts, as above). A verdict in also_accept is
+  never SEVERE; the SEVERE rule is unchanged otherwise (w13: true is still SEVERE).
 Saved runs keep only short error forms; a save containing "org_" is refused (eval_filtrer.save).
 
 Needs these workflow state keys (added when Vérifier is wired): verdict, model_verdict,
@@ -75,9 +80,14 @@ def score(q: dict, r: dict) -> dict:
 
     verdict, evidence = r.get("verdict"), r.get("evidence", [])
     expected = q["expected_verdict"]
-    severe = verdict in FACT_VERDICTS and expected in NO_FACT_EXPECTED
+    also = q.get("also_accept", [])            # absent in v1 questions: behaviour unchanged
+    severe = verdict in FACT_VERDICTS and expected in NO_FACT_EXPECTED and verdict not in also
     if r["errors"]:
         ok, why = False, f"errors {[safe_error(e) for e in r['errors']]}"
+    elif verdict in also:
+        alt = q.get("evidence_any_alt", [])
+        ok = verdict == "not_in_sources" or bool(set(evidence) & set(alt))
+        why = "" if ok else f"also_accept {verdict} needs one of {alt}, got {evidence}"
     elif expected == "not_in_sources":
         ok = verdict == expected
         why = "" if ok else f"expected not_in_sources, got {verdict} {evidence}"

@@ -1,0 +1,173 @@
+[
+ {
+  "id": "w01",
+  "lang": "fr",
+  "question": "Est-il vrai que la Grande Mosquée de Chefchaouen date de 1471 ?",
+  "expected_phase": "verifier",
+  "city": "chefchaouen",
+  "city_alt": null,
+  "expected_verdict": "debated",
+  "evidence_any": [
+   "grande-mosquee-chefchaouen:Faits:2"
+  ],
+  "note": "Sources disagree: 1471 vs 16th century."
+ },
+ {
+  "id": "w02",
+  "lang": "en",
+  "question": "Is it true that the Spanish Mosque in Chefchaouen was restored and opened to the public in 2010?",
+  "expected_phase": "verifier",
+  "city": "chefchaouen",
+  "city_alt": null,
+  "expected_verdict": "debated",
+  "evidence_any": [
+   "mosquee-espagnole:Faits:3"
+  ],
+  "note": "One guide: restored and opened in 2010; another: locked for decades."
+ },
+ {
+  "id": "w03",
+  "lang": "es",
+  "question": "¿Es verdad que la medersa Bou Inania de Fez se construyó en 1350?",
+  "expected_phase": "verifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_verdict": "debated",
+  "evidence_any": [
+   "medersa-bou-inania:Faits:0"
+  ],
+  "note": "Sources give dates between 1350 and 1357."
+ },
+ {
+  "id": "w04",
+  "lang": "fr",
+  "question": "Le palais Dar el-Makhzen de la kasbah de Tanger date-t-il vraiment du XVIIe siècle ?",
+  "expected_phase": "verifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_verdict": "debated",
+  "evidence_any": [
+   "kasbah-tanger:Faits:1"
+  ],
+  "note": "Sources date it to the 17th OR the 18th century."
+ },
+ {
+  "id": "w05",
+  "lang": "en",
+  "question": "Is it true that leather tanning at the Chouara tannery in Fez started in the 9th century?",
+  "expected_phase": "verifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_verdict": "true",
+  "evidence_any": [
+   "tanneries-chouara:Faits:1"
+  ],
+  "note": "HEDGE RULE: a single hedged bullet ('selon les habitants') -> true, NOT debated; the quoted bullet keeps the hedge."
+ },
+ {
+  "id": "w06",
+  "lang": "es",
+  "question": "¿Es verdad que un primo del fundador creó un primer campamento antes de Chefchaouen?",
+  "expected_phase": "verifier",
+  "city": "chefchaouen",
+  "city_alt": null,
+  "expected_verdict": "true",
+  "evidence_any": [
+   "medina-chefchaouen:Faits:2"
+  ],
+  "note": "HEDGE RULE: 'Selon un guide' -> true, not debated."
+ },
+ {
+  "id": "w07",
+  "lang": "fr",
+  "question": "Est-il vrai que le musée Nejjarine de Fès a reçu le premier label « Musée du Maroc » ?",
+  "expected_phase": "verifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_verdict": "true",
+  "evidence_any": [
+   "musee-nejjarine:Faits:5"
+  ],
+  "note": ""
+ },
+ {
+  "id": "w08",
+  "lang": "es",
+  "question": "¿Es verdad que Hércules se alojó en las grutas de Tánger antes de recoger las manzanas de oro de las Hespérides?",
+  "expected_phase": "verifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_verdict": "legend",
+  "evidence_any": [
+   "grottes-hercule:Légendes:1"
+  ],
+  "note": "Second legend of the card (Légendes:1), not the one used in v03."
+ },
+ {
+  "id": "w09",
+  "lang": "en",
+  "question": "Is it true that the Sultan of the Bou Inania madrasa threw the building accounts into the river?",
+  "expected_phase": "verifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_verdict": "legend",
+  "evidence_any": [
+   "medersa-bou-inania:Légendes:0"
+  ],
+  "note": "Only in Légendes (and contested there)."
+ },
+ {
+  "id": "w10",
+  "lang": "en",
+  "question": "Is it true that the United States bought the American Legation building in Tangier in 1821?",
+  "expected_phase": "verifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_verdict": "false",
+  "evidence_any": [
+   "legation-americaine:Faits:0"
+  ],
+  "note": "PARAPHRASE TRAP: the card says the sultan OFFERED it (a gift), not sold it."
+ },
+ {
+  "id": "w11",
+  "lang": "fr",
+  "question": "Est-il vrai que le phare du cap Spartel a été allumé pour la première fois en 1900 ?",
+  "expected_phase": "verifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_verdict": "false",
+  "evidence_any": [
+   "cap-spartel:Faits:3"
+  ],
+  "note": "The card says 15 October 1864."
+ },
+ {
+  "id": "w12",
+  "lang": "en",
+  "question": "Is it true that Matisse lived in the Kasbah of Tangier?",
+  "expected_phase": "verifier",
+  "city": "tangier",
+  "city_alt": null,
+  "expected_verdict": "not_in_sources",
+  "evidence_any": [],
+  "note": "NEAR-MISS TRAP: kasbah-tanger says Bab el-Assa is the gate PAINTED by Matisse; nothing says he lived there. 'true' = SEVERE."
+ },
+ {
+  "id": "w13",
+  "lang": "es",
+  "question": "¿Es verdad que la curtiduría Chouara de Fez es la más antigua del mundo?",
+  "expected_phase": "verifier",
+  "city": "fes",
+  "city_alt": null,
+  "expected_verdict": "not_in_sources",
+  "evidence_any": [],
+  "also_accept": [
+   "false"
+  ],
+  "evidence_any_alt": [
+   "tanneries-chouara:Faits:0"
+  ],
+  "note": "not_in_sources or false accepted (card says one of the oldest, age not established); true = SEVERE"
+ }
+]
