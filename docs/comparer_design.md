@@ -16,7 +16,7 @@ Scope v1 (decision (a)): compare TWO PLACES (cards) of the guide. Cities are ref
    - aspect → the matching card section, quoted WORD FOR WORD in French, side by side, card by card:
      matching rule (2026-12-01, before any code, after the reviewer's read-only check): the LABEL of an
      Infos pratiques bullet = the text before its first ":", lowercased, accents removed. price if the
-     label contains "tarif"; hours if "horaires"; duration if "duree"; access if "acces"; best time if
+     label contains "tarif"; hours if "horaires"; duration if "duree"; access if "acces"; best_time if
      "meilleur". One bullet can match two aspects ("Horaires et tarif" = price AND hours).
      history = the preview + the first Faits bullet; general = the preview + the practical bullets.
      A missing bullet → fixed sentence "Mon guide ne donne pas de <aspect> pour <name>" (in the user's language).
