@@ -15,7 +15,8 @@ Phase = Literal["decomposer", "filtrer", "comparer", "planifier",
 Language = Literal["fr", "en", "es", "ar"]
 
 CONFIDENCE_THRESHOLD = 0.6                                      # routing_spec: "Règle par défaut"
-MVP_AGENT = {"decomposer": "planifier", "comparer": "filtrer"}  # routing_spec: MVP redirects
+# routing_spec: MVP redirects. comparer -> filtrer removed 2026-12-01 when Comparer was built (session 3).
+MVP_AGENT = {"decomposer": "planifier"}
 MAX_COMPLETION_TOKENS = 1024   # small JSON, but low reasoning still uses tokens
 
 

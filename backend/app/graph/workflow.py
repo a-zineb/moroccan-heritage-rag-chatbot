@@ -7,6 +7,8 @@ from typing import TypedDict
 import yaml
 
 from app.agents.city_lookup import CityLookup
+from app.agents.comparer import PROMPT_PATH as COMPARER_PROMPT
+from app.agents.comparer import Comparer
 from app.agents.coordinator import PROMPT_PATH as COORDINATOR_PROMPT
 from app.agents.coordinator import CONFIDENCE_THRESHOLD, Coordinator, Routing, choose_agent
 from app.agents.filtrer import PROMPT_PATH as FILTRER_PROMPT
@@ -22,7 +24,7 @@ from app.llm.client import LLMError
 from app.rag.retriever import bm25_weight_for
 
 MESSAGES_PATH = Path(__file__).resolve().parents[1] / "prompts" / "messages.yaml"
-BUILT_AGENTS = {"raconter", "filtrer", "verifier", "planifier"}   # any other falls back to raconter
+BUILT_AGENTS = {"raconter", "filtrer", "verifier", "planifier", "comparer"}   # any other falls back to raconter
 DEFAULT_LANGUAGE = "fr"       # only used when the coordinator fails; the API will pass the UI language
 
 # The flow, for the report (was drawn by LangGraph's draw_mermaid before it was blocked).
@@ -32,11 +34,13 @@ MERMAID = """graph TD;
     coordinator -.-> filtrer;
     coordinator -.-> verifier;
     coordinator -.-> planifier;
+    coordinator -.-> comparer;
     coordinator -.-> hors_sujet;
     raconter --> __end__;
     filtrer --> __end__;
     verifier --> __end__;
     planifier --> __end__;
+    comparer --> __end__;
     hors_sujet --> __end__;"""
 
 
@@ -64,10 +68,15 @@ class State(TypedDict, total=False):
     checked_card_id: str | None # verifier only: the main card checked (kept on not_in_sources too)
     plan_refusal: str | None    # planifier only: "P1" | "P2" | "P3" | "no_profile" | "multi_city" | None
     duration: str | None        # planifier only: the model's duration
-    profile: str | None         # planifier only: the model's profile
+    profile: str | None         # planifier and comparer: the model's profile
     stops: list[str]            # planifier only: final stops, in leads_to order
     days: list[list[str]]       # planifier only: stops split into days
     planifier_flags: list[str]  # planifier only: profile_filtered, too_many_stops
+    compare_refusal: str | None     # comparer only: "C1" | "C2" | "C3" | None
+    aspect: str | None              # comparer only: the model's aspect
+    compare_model_cards: list[str]  # comparer only: the cards the model chose (card_ids = the cards QUOTED)
+    aspect_missing: list[str]       # comparer only: cards that got the fixed "no <aspect>" sentence
+    comparer_flags: list[str]       # comparer only: unknown_card, duplicate_card, profile_none
     bm25_weight: float        # retrieval weight used by raconter (1.0 = plain RRF)
 
 
@@ -78,13 +87,15 @@ def _sha(path: Path) -> str:
 class Workflow:
     def __init__(self, coordinator: Coordinator | None = None, raconter: Raconter | None = None,
                  logger: RoutingLogger | None = None, filtrer: Filtrer | None = None,
-                 verifier: Verifier | None = None, planifier: Planifier | None = None):
+                 verifier: Verifier | None = None, planifier: Planifier | None = None,
+                 comparer: Comparer | None = None):
         self.coordinator = coordinator or Coordinator()
         self.raconter = raconter or Raconter()
         self.filtrer = filtrer or Filtrer()
         # Qdrant local allows one client per index: the verifier searches with Raconter's retriever
         self.verifier = verifier or Verifier(retriever=self.raconter.retriever)
         self.planifier = planifier or Planifier()   # reads the cards only: no retriever, no index
+        self.comparer = comparer or Comparer()      # reads the cards only: no retriever, no index
         self.logger = logger or RoutingLogger()
         self.city_lookup = CityLookup()   # card name -> city (routing fix, added after the v1_a / v2 runs)
         # read right after the agents loaded their prompts, so they describe what is running
@@ -92,12 +103,13 @@ class Workflow:
                             "raconter_prompt_sha": _sha(RACONTER_PROMPT),
                             "filtrer_prompt_sha": _sha(FILTRER_PROMPT),
                             "verifier_prompt_sha": _sha(VERIFIER_PROMPT),
-                            "planifier_prompt_sha": _sha(PLANIFIER_PROMPT)}
+                            "planifier_prompt_sha": _sha(PLANIFIER_PROMPT),
+                            "comparer_prompt_sha": _sha(COMPARER_PROMPT)}
         self.messages = yaml.safe_load(MESSAGES_PATH.read_text(encoding="utf-8"))
         # agent name -> node; the coordinator node always runs first
         self.nodes = {"raconter": self._raconter, "filtrer": self._filtrer,
                       "verifier": self._verifier, "planifier": self._planifier,
-                      "hors_sujet": self._off_topic}
+                      "comparer": self._comparer, "hors_sujet": self._off_topic}
 
     def _language(self, state: State) -> str:
         routing = state.get("routing")
@@ -204,6 +216,24 @@ class Workflow:
                 "plan_refusal": p.refusal, "duration": p.duration, "profile": p.profile,
                 "stops": p.stops, "days": p.days, "planifier_flags": p.flags}
 
+    def _comparer(self, state: State) -> dict:
+        # the routed city is NOT passed: Comparer chooses among all cards (design, c09)
+        language = self._language(state)
+        try:
+            c = self.comparer.run(state["question"], language=language)
+        except LLMError as e:
+            return {"text": self.messages["unavailable"][language], "answered": False,
+                    "sources": [], "card_id": None, "card_ids": [],
+                    "compare_refusal": None, "aspect": None, "profile": None, "compare_model_cards": [],
+                    "aspect_missing": [], "comparer_flags": [],
+                    "fallbacks": state["fallbacks"] + ["agent_error"],
+                    "errors": state["errors"] + [str(e)]}
+        return {"text": c.text, "answered": c.answered, "sources": c.sources,
+                "card_id": None, "card_ids": c.cards,
+                "compare_refusal": c.refusal, "aspect": c.aspect, "profile": c.profile,
+                "compare_model_cards": c.model_cards, "aspect_missing": c.missing,
+                "comparer_flags": c.flags}
+
     def _off_topic(self, state: State) -> dict:
         return {"text": self.messages["off_topic"][self._language(state)], "answered": False,
                 "sources": [], "card_id": None, "card_ids": []}
@@ -230,6 +260,7 @@ def offline_router_test() -> None:
     import tempfile
     from types import SimpleNamespace
 
+    import app.agents.comparer as comparer_module
     import app.agents.planifier as planifier_module
 
     def plan_chat(messages, **kw):   # fake model: one day, no profile, every candidate card
@@ -241,6 +272,13 @@ def offline_router_test() -> None:
 
     def broken_chat(messages, **kw):
         raise LLMError("simulated planifier failure")
+
+    def compare_chat(messages, **kw):   # fake model: Chellah vs Oudayas, price
+        body = {"cards": ["chellah", "kasbah-oudayas"], "aspect": "price", "profile": "none", "cities_only": False}
+        return SimpleNamespace(text=json.dumps(body), usage={}, finish_reason="stop")
+
+    def broken_compare(messages, **kw):
+        raise LLMError("simulated comparer failure")
 
     def routing(phase, city=None, confidence=0.9):
         return Routing(phase=phase, city=city, activity=None, language="fr", confidence=confidence)
@@ -266,9 +304,17 @@ def offline_router_test() -> None:
                   logger=RoutingLogger(Path(tempfile.mkdtemp(prefix="workflow_offline_"))))
 
     cases = [   # (label, routing or None = coordinator error, chat for planifier, expected agent, check)
+                # (comparer cases set the comparer's fake chat below, from the label)
         ("raconter", routing("raconter", "rabat-sale"), plan_chat, "raconter", lambda r: r["text"] == "story"),
         ("filtrer", routing("filtrer", "rabat-sale"), plan_chat, "filtrer", lambda r: r["card_ids"] == ["chellah"]),
-        ("comparer -> filtrer (MVP)", routing("comparer", "fes"), plan_chat, "filtrer", lambda r: r["chosen_agent"] == "filtrer"),
+        ("comparer (built, MVP redirect removed)", routing("comparer", "fes"), plan_chat, "comparer",
+         lambda r: r["chosen_agent"] == "comparer" and r["compare_refusal"] is None
+         and r["card_ids"] == ["chellah", "kasbah-oudayas"] and "agent_not_built" not in r["fallbacks"]),
+        ("comparer, no city: all cards", routing("comparer", None), plan_chat, "comparer",
+         lambda r: r["card_ids"] == ["chellah", "kasbah-oudayas"]),
+        ("comparer LLMError -> unavailable", routing("comparer", "rabat-sale"), plan_chat, "comparer",
+         lambda r: "agent_error" in r["fallbacks"] and r["text"] == wf.messages["unavailable"]["fr"]
+         and r["compare_refusal"] is None and r["card_ids"] == []),
         ("verifier", routing("verifier", "rabat-sale"), plan_chat, "verifier", lambda r: r["verdict"] == "legend"),
         ("planifier, city fes", routing("planifier", "fes"), plan_chat, "planifier",
          lambda r: r["plan_refusal"] is None and 0 < len(r["stops"]) <= 5 and r["card_ids"] == r["stops"]),
@@ -284,11 +330,16 @@ def offline_router_test() -> None:
     for label, rt, chat_fn, want_agent, check in cases:
         coord.next = rt
         planifier_module.chat = chat_fn
+        comparer_module.chat = broken_compare if "LLMError" in label and "comparer" in label else compare_chat
         r = wf.run("question de test")
         ok = r["agent"] == want_agent and check(r)
         print(f"{'OK  ' if ok else 'FAIL'} {label}: agent={r['agent']} fallbacks={r['fallbacks']} "
               f"refusal={r.get('plan_refusal', '-')} stops={r.get('stops', '-')}")
     print("prompt SHAs logged:", sorted(wf.prompt_shas))
+    rec = json.loads(wf.logger.jsonl_path.read_text(encoding="utf-8").splitlines()[2])   # case 3: comparer
+    ok = (rec["agent"] == "comparer" and rec["compare_refusal"] is None and rec["aspect"] == "price"
+          and rec["card_ids"] == ["chellah", "kasbah-oudayas"] and rec["comparer_prompt_sha"])
+    print(f"{'OK  ' if ok else 'FAIL'} comparer fields in the JSONL log")
 
     # routing fix: a card named in the question overrides the coordinator's city (fake coordinator outputs)
     v02 = "Is it true that Bab Boujloud dates from the Middle Ages?"   # v1_a: coordinator said chefchaouen

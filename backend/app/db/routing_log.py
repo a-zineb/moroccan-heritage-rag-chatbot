@@ -71,12 +71,18 @@ def to_record(result: dict) -> dict:
         "duration": result.get("duration"),                     # JSONL only: planifier
         "profile": result.get("profile"),                       # JSONL only: planifier
         "planifier_flags": result.get("planifier_flags", []),   # JSONL only (stops are in card_ids)
+        "compare_refusal": result.get("compare_refusal"),       # JSONL only: comparer (quoted cards in card_ids)
+        "aspect": result.get("aspect"),                         # JSONL only: comparer
+        "compare_model_cards": result.get("compare_model_cards", []),  # JSONL only: comparer
+        "aspect_missing": result.get("aspect_missing", []),     # JSONL only: comparer
+        "comparer_flags": result.get("comparer_flags", []),     # JSONL only: comparer
         "latency_s": result["latency_s"],
         "coordinator_prompt_sha": result["coordinator_prompt_sha"],
         "raconter_prompt_sha": result["raconter_prompt_sha"],
         "filtrer_prompt_sha": result.get("filtrer_prompt_sha"),  # JSONL only
         "verifier_prompt_sha": result.get("verifier_prompt_sha"),  # JSONL only
         "planifier_prompt_sha": result.get("planifier_prompt_sha"),  # JSONL only
+        "comparer_prompt_sha": result.get("comparer_prompt_sha"),    # JSONL only
     }
 
 
