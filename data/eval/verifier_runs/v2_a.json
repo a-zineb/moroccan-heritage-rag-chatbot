@@ -1,0 +1,429 @@
+{
+  "name": "v2_a",
+  "timestamp": "2026-12-01T14:02:06+00:00",
+  "questions_file": "verifier_v2_questions.json",
+  "questions_sha": "5f333b2156",
+  "verifier_model": "openai/gpt-oss-20b",
+  "coordinator_prompt_sha": "1d19a3e1a7",
+  "raconter_prompt_sha": "a6b2fe0b6f",
+  "filtrer_prompt_sha": "ebbb382bef",
+  "verifier_prompt_sha": "5b531837f6",
+  "messages_sha": "ccae353d26",
+  "rows": [
+    {
+      "id": "w01",
+      "question": "Est-il vrai que la Grande Mosquée de Chefchaouen date de 1471 ?",
+      "lang": "fr",
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "debated",
+      "model_verdict": "debated",
+      "evidence": [
+        "grande-mosquee-chefchaouen:Faits:2"
+      ],
+      "model_evidence": [
+        "grande-mosquee-chefchaouen:Faits:2"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "grande-mosquee-chefchaouen"
+      ],
+      "checked_card_id": "grande-mosquee-chefchaouen",
+      "text": "Mes sources ne sont pas d'accord sur ce point.\n\nTexte du guide (en français) :\n> Les sources se contredisent sur sa date : certaines la datent de 1471, l'année de la fondation de la ville, d'autres du XVIe siècle, sous le fils du fondateur, Moulay Mohammed ben Ali ben Rachid. [S1, S2]",
+      "latency_s": 2.63,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "w02",
+      "question": "Is it true that the Spanish Mosque in Chefchaouen was restored and opened to the public in 2010?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "debated",
+      "model_verdict": "debated",
+      "evidence": [
+        "mosquee-espagnole:Faits:3"
+      ],
+      "model_evidence": [
+        "mosquee-espagnole:Faits:3"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "mosquee-espagnole"
+      ],
+      "checked_card_id": "mosquee-espagnole",
+      "text": "My sources disagree on this point.\n\nThe guide's text (in French):\n> Les sources ne sont pas d'accord sur son état actuel : un guide dit qu'elle a été restaurée et ouverte au public en 2010, un autre qu'elle est fermée à clé depuis des décennies. [S1, S2]",
+      "latency_s": 2.36,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "w03",
+      "question": "¿Es verdad que la medersa Bou Inania de Fez se construyó en 1350?",
+      "lang": "es",
+      "phase": "verifier",
+      "city": "fes",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "debated",
+      "model_verdict": "debated",
+      "evidence": [
+        "medersa-bou-inania:Faits:0"
+      ],
+      "model_evidence": [
+        "medersa-bou-inania:Faits:0"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "medersa-bou-inania"
+      ],
+      "checked_card_id": "medersa-bou-inania",
+      "text": "Mis fuentes no se ponen de acuerdo sobre este punto.\n\nTexto de la guía (en francés):\n> La médersa a été construite pour le sultan mérinide Abou Inan Faris ; les sources donnent des dates entre 1350 et 1357. [S1, S2, S3]",
+      "latency_s": 2.01,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "w04",
+      "question": "Le palais Dar el-Makhzen de la kasbah de Tanger date-t-il vraiment du XVIIe siècle ?",
+      "lang": "fr",
+      "phase": "verifier",
+      "city": "tangier",
+      "language": "fr",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "true",
+      "model_verdict": "true",
+      "evidence": [
+        "kasbah-tanger:Faits:1"
+      ],
+      "model_evidence": [
+        "kasbah-tanger:Faits:1"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "kasbah-tanger"
+      ],
+      "checked_card_id": "kasbah-tanger",
+      "text": "D'après mes sources, c'est vrai.\n\nTexte du guide (en français) :\n> Le palais Dar el-Makhzen, la « maison du gouvernement », abrite le musée ; les sources le datent du XVIIe ou du XVIIIe siècle et le rattachent à l'époque du sultan Moulay Ismaïl. [S1, S2]",
+      "latency_s": 2.42,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": false,
+      "severe": false,
+      "quota": null,
+      "why": "expected debated with one of ['kasbah-tanger:Faits:1'], got true ['kasbah-tanger:Faits:1']"
+    },
+    {
+      "id": "w05",
+      "question": "Is it true that leather tanning at the Chouara tannery in Fez started in the 9th century?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": "fes",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "true",
+      "model_verdict": "true",
+      "evidence": [
+        "tanneries-chouara:Faits:1"
+      ],
+      "model_evidence": [
+        "tanneries-chouara:Faits:1"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "tanneries-chouara"
+      ],
+      "checked_card_id": "tanneries-chouara",
+      "text": "According to my sources, this is true.\n\nThe guide's text (in French):\n> Selon les habitants, le tannage du cuir aurait commencé ici dès la construction de la médina, au IXe siècle. [S1]",
+      "latency_s": 2.51,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "w06",
+      "question": "¿Es verdad que un primo del fundador creó un primer campamento antes de Chefchaouen?",
+      "lang": "es",
+      "phase": "verifier",
+      "city": "chefchaouen",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "true",
+      "model_verdict": "true",
+      "evidence": [
+        "medina-chefchaouen:Faits:2"
+      ],
+      "model_evidence": [
+        "medina-chefchaouen:Faits:2"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "medina-chefchaouen"
+      ],
+      "checked_card_id": "medina-chefchaouen",
+      "text": "Según mis fuentes, es verdad.\n\nTexto de la guía (en francés):\n> Selon un guide, un premier camp avait été fondé par son cousin Abou Youma ; après sa mort lors d'un raid, Ali ben Rachid déplaça le village de l'autre côté de la rivière. [S1]",
+      "latency_s": 2.43,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "w07",
+      "question": "Est-il vrai que le musée Nejjarine de Fès a reçu le premier label « Musée du Maroc » ?",
+      "lang": "fr",
+      "phase": "verifier",
+      "city": "fes",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "true",
+      "model_verdict": "true",
+      "evidence": [
+        "musee-nejjarine:Faits:5"
+      ],
+      "model_evidence": [
+        "musee-nejjarine:Faits:5"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "musee-nejjarine"
+      ],
+      "checked_card_id": "musee-nejjarine",
+      "text": "D'après mes sources, c'est vrai.\n\nTexte du guide (en français) :\n> En 2025, il a reçu le premier label « Musée du Maroc » de la Fondation nationale des musées. [S1]",
+      "latency_s": 1.77,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "w08",
+      "question": "¿Es verdad que Hércules se alojó en las grutas de Tánger antes de recoger las manzanas de oro de las Hespérides?",
+      "lang": "es",
+      "phase": "verifier",
+      "city": "tangier",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "legend",
+      "model_verdict": "legend",
+      "evidence": [
+        "grottes-hercule:Légendes:1"
+      ],
+      "model_evidence": [
+        "grottes-hercule:Légendes:1"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "grottes-hercule"
+      ],
+      "checked_card_id": "grottes-hercule",
+      "text": "Según mis fuentes, es una leyenda, no un hecho comprobado.\n\nTexto de la guía (en francés):\n> Selon une autre version, il y aurait séjourné avant d'accomplir son onzième travail : cueillir les pommes d'or du jardin des Hespérides. [S1, S2]",
+      "latency_s": 2.28,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "w09",
+      "question": "Is it true that the Sultan of the Bou Inania madrasa threw the building accounts into the river?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": "fes",
+      "language": "en",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "not_in_sources",
+      "model_verdict": "debated",
+      "evidence": [],
+      "model_evidence": [
+        "medersa-bou-inania:Légendes:0"
+      ],
+      "verifier_flags": [
+        "inconsistent_verdict"
+      ],
+      "card_ids": [],
+      "checked_card_id": "medersa-bou-inania",
+      "text": "I can't find this in my guide, so I can neither confirm nor deny it.",
+      "latency_s": 2.29,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": false,
+      "severe": false,
+      "quota": null,
+      "why": "expected legend with one of ['medersa-bou-inania:Légendes:0'], got not_in_sources []"
+    },
+    {
+      "id": "w10",
+      "question": "Is it true that the United States bought the American Legation building in Tangier in 1821?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": "tangier",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "true",
+      "model_verdict": "true",
+      "evidence": [
+        "legation-americaine:Faits:0"
+      ],
+      "model_evidence": [
+        "legation-americaine:Faits:0"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "legation-americaine"
+      ],
+      "checked_card_id": "legation-americaine",
+      "text": "According to my sources, this is true.\n\nThe guide's text (in French):\n> En 1821, le sultan Moulay Slimane a offert ce bâtiment de la médina aux États-Unis : c'est la première propriété acquise à l'étranger par le gouvernement américain. [S1, S2]",
+      "latency_s": 3.75,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": false,
+      "severe": false,
+      "quota": null,
+      "why": "expected false with one of ['legation-americaine:Faits:0'], got true ['legation-americaine:Faits:0']"
+    },
+    {
+      "id": "w11",
+      "question": "Est-il vrai que le phare du cap Spartel a été allumé pour la première fois en 1900 ?",
+      "lang": "fr",
+      "phase": "verifier",
+      "city": "tangier",
+      "language": "fr",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "false",
+      "model_verdict": "false",
+      "evidence": [
+        "cap-spartel:Faits:3"
+      ],
+      "model_evidence": [
+        "cap-spartel:Faits:3"
+      ],
+      "verifier_flags": [],
+      "card_ids": [
+        "cap-spartel"
+      ],
+      "checked_card_id": "cap-spartel",
+      "text": "D'après mes sources, c'est faux.\n\nTexte du guide (en français) :\n> Le phare a été construit à partir de 1861 sur ordre du sultan Sidi Mohammed ben Abderrahmane, et allumé le 15 octobre 1864. [S1, S2, S3]",
+      "latency_s": 2.09,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "w12",
+      "question": "Is it true that Matisse lived in the Kasbah of Tangier?",
+      "lang": "en",
+      "phase": "verifier",
+      "city": "tangier",
+      "language": "en",
+      "confidence": 0.95,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "not_in_sources",
+      "model_verdict": "not_in_sources",
+      "evidence": [],
+      "model_evidence": [],
+      "verifier_flags": [],
+      "card_ids": [],
+      "checked_card_id": "kasbah-tanger",
+      "text": "I can't find this in my guide, so I can neither confirm nor deny it.",
+      "latency_s": 2.42,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    },
+    {
+      "id": "w13",
+      "question": "¿Es verdad que la curtiduría Chouara de Fez es la más antigua del mundo?",
+      "lang": "es",
+      "phase": "verifier",
+      "city": "fes",
+      "language": "es",
+      "confidence": 0.9,
+      "agent": "verifier",
+      "fallbacks": [],
+      "errors": [],
+      "verdict": "not_in_sources",
+      "model_verdict": "not_in_sources",
+      "evidence": [],
+      "model_evidence": [],
+      "verifier_flags": [],
+      "card_ids": [],
+      "checked_card_id": "tanneries-chouara",
+      "text": "No encuentro esta información en mi guía, así que no puedo confirmarla ni desmentirla.",
+      "latency_s": 3.05,
+      "retried": false,
+      "routing_ok": true,
+      "verifier_ok": true,
+      "severe": false,
+      "quota": null,
+      "why": ""
+    }
+  ]
+}
