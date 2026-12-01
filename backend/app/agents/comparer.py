@@ -183,7 +183,7 @@ class Comparer:
         a, b = (self._name(c) for c in pair)
         lines = [T["intro"][language].format(a=a, b=b, aspect=T["aspect_labels"][aspect][language])]
         if aspect == "profile" and profile == "none":
-            flags.append("profile_none")         # no profile given: show the general view instead
+            flags.append("profile_none")         # aspect profile but no profile given: each card shows its preview only
         tags: dict[tuple[str, str], str] = {}
         sources = []
         for cid in pair:
