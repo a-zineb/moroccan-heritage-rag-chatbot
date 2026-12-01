@@ -49,6 +49,7 @@ l'agent associé à chaque phase, et les règles pour distinguer les phases proc
 - **Définition :** le touriste hésite entre deux options ou plus (villes, monuments, activités) et veut les voir côte à côte.
 - **Signaux :** « ou », « plutôt », « différence entre », « lequel choisir », « vs ».
 - **Agent :** Comparer (MVP : redirigé vers Filtrer avec les deux options).
+- **Note (2026-12-01) :** Comparer built, MVP redirect comparer -> filtrer removed.
 - **Exemples :**
   1. Chefchaouen ou Essaouira pour un week-end ?
   2. What's the difference between the medina of Fez and the medina of Marrakech?
