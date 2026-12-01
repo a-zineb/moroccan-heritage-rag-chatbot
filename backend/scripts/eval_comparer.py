@@ -14,7 +14,9 @@ c01-c12 were committed in b0146da before any code):
 How this script reads it (written before any run; listed in data/logs/session3_report.md):
 - routing ok = phase == expected_phase ("comparer") AND agent == "comparer". The city is NOT checked:
   Comparer chooses among all 42 cards and ignores the routed city (design, c09).
-- "profile exact" is checked on every non-refusal question (expected_profile is "none" except c05).
+- "profile exact" is checked ONLY on questions whose expected_aspect is "profile" (c05).
+  (Reviewer decision 2026-12-01, BEFORE any run, after session 3's report: this replaces the first reading
+  "checked on every non-refusal question".)
 - "no forbidden card appears" is checked on the cards the MODEL chose (compare_model_cards), for every
   question, refusals included: on c10, a C1 refusal that names tour-hassan would show a substituted place.
 - "no card is quoted" = card_ids is empty.
@@ -88,7 +90,7 @@ def score(q: dict, r: dict) -> dict:
             problems.append(f"pair {quoted} != {q['expected_pair']}")
         if r.get("aspect") != q["expected_aspect"]:
             problems.append(f"aspect {r.get('aspect')} != {q['expected_aspect']}")
-        if r.get("profile") != q["expected_profile"]:
+        if q["expected_aspect"] == "profile" and r.get("profile") != q["expected_profile"]:
             problems.append(f"profile {r.get('profile')} != {q['expected_profile']}")
         lacking = [c for c in q["missing_expected"] if c not in r.get("aspect_missing", [])]
         if lacking:
@@ -291,7 +293,9 @@ def offline_tests() -> int:
         ("c01 wrong pair", qs["c01"], fake(qs["c01"], card_ids=["medersa-bou-inania", "koutoubia"]), (True, False)),
         ("c02 wrong aspect", qs["c02"], fake(qs["c02"], aspect="general"), (True, False)),
         ("c05 profile none", qs["c05"], fake(qs["c05"], profile="none"), (True, False)),
-        ("c01 profile famille (not none)", qs["c01"], fake(qs["c01"], profile="famille"), (True, False)),
+        ("c01 profile famille: not checked (aspect general)", qs["c01"], fake(qs["c01"], profile="famille"),
+         (True, True)),
+        ("c05 profile couple instead of famille", qs["c05"], fake(qs["c05"], profile="couple"), (True, False)),
         ("c07 Bou Inania without the no-price sentence", qs["c07"], fake(qs["c07"], aspect_missing=[]), (True, False)),
         ("c07 good", qs["c07"], fake(qs["c07"]), (True, True)),
         ("c02 extra missing card: printed, not failed", qs["c02"],
