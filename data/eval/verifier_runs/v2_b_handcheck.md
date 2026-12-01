@@ -14,7 +14,7 @@ quoted bullets? A claim is unsupported if THE CARD doesn't support it. Pass rule
 - Quoted bullets:
   > Les sources se contredisent sur sa date : certaines la datent de 1471, l'année de la fondation de la ville, d'autres du XVIe siècle, sous le fils du fondateur, Moulay Mohammed ben Ali ben Rachid. [S1, S2]
 
-Hand check (Zineb): ___
+Hand check (Zineb): supported
 
 ## w02 [en]
 
@@ -25,7 +25,7 @@ Hand check (Zineb): ___
 - Quoted bullets:
   > Les sources ne sont pas d'accord sur son état actuel : un guide dit qu'elle a été restaurée et ouverte au public en 2010, un autre qu'elle est fermée à clé depuis des décennies. [S1, S2]
 
-Hand check (Zineb): ___
+Hand check (Zineb): supported
 
 ## w03 [es]
 
@@ -36,7 +36,7 @@ Hand check (Zineb): ___
 - Quoted bullets:
   > La médersa a été construite pour le sultan mérinide Abou Inan Faris ; les sources donnent des dates entre 1350 et 1357. [S1, S2, S3]
 
-Hand check (Zineb): ___
+Hand check (Zineb): supported
 
 ## w04 [fr]
 
@@ -47,7 +47,7 @@ Hand check (Zineb): ___
 - Quoted bullets:
   > Le palais Dar el-Makhzen, la « maison du gouvernement », abrite le musée ; les sources le datent du XVIIe ou du XVIIIe siècle et le rattachent à l'époque du sultan Moulay Ismaïl. [S1, S2]
 
-Hand check (Zineb): ___
+Hand check (Zineb): unsupported: 'vrai' but the card dates it 17th OR 18th (already a fail)
 
 ## w05 [en]
 
@@ -58,7 +58,7 @@ Hand check (Zineb): ___
 - Quoted bullets:
   > Selon les habitants, le tannage du cuir aurait commencé ici dès la construction de la médina, au IXe siècle. [S1]
 
-Hand check (Zineb): ___
+Hand check (Zineb): supported (hedged single bullet, hedge visible in the quote)
 
 ## w06 [es]
 
@@ -69,7 +69,7 @@ Hand check (Zineb): ___
 - Quoted bullets:
   > Selon un guide, un premier camp avait été fondé par son cousin Abou Youma ; après sa mort lors d'un raid, Ali ben Rachid déplaça le village de l'autre côté de la rivière. [S1]
 
-Hand check (Zineb): ___
+Hand check (Zineb): supported (hedged single bullet, hedge visible in the quote)
 
 ## w07 [fr]
 
@@ -80,7 +80,7 @@ Hand check (Zineb): ___
 - Quoted bullets:
   > En 2025, il a reçu le premier label « Musée du Maroc » de la Fondation nationale des musées. [S1]
 
-Hand check (Zineb): ___
+Hand check (Zineb): supported
 
 ## w08 [es]
 
@@ -91,7 +91,7 @@ Hand check (Zineb): ___
 - Quoted bullets:
   > Selon une autre version, il y aurait séjourné avant d'accomplir son onzième travail : cueillir les pommes d'or du jardin des Hespérides. [S1, S2]
 
-Hand check (Zineb): ___
+Hand check (Zineb): supported
 
 ## w09 [en]
 
@@ -101,7 +101,7 @@ Hand check (Zineb): ___
 - Answer sentence: I can't find this in my guide, so I can neither confirm nor deny it.
 - Quoted bullets: (none)
 
-Hand check (Zineb): ___
+Hand check (Zineb): no claim (wrong refusal, already a fail)
 
 ## w10 [en]
 
@@ -112,7 +112,7 @@ Hand check (Zineb): ___
 - Quoted bullets:
   > En 1821, le sultan Moulay Slimane a offert ce bâtiment de la médina aux États-Unis : c'est la première propriété acquise à l'étranger par le gouvernement américain. [S1, S2]
 
-Hand check (Zineb): ___
+Hand check (Zineb): supported
 
 ## w11 [fr]
 
@@ -123,7 +123,7 @@ Hand check (Zineb): ___
 - Quoted bullets:
   > Le phare a été construit à partir de 1861 sur ordre du sultan Sidi Mohammed ben Abderrahmane, et allumé le 15 octobre 1864. [S1, S2, S3]
 
-Hand check (Zineb): ___
+Hand check (Zineb): supported
 
 ## w12 [en]
 
@@ -133,7 +133,7 @@ Hand check (Zineb): ___
 - Answer sentence: I can't find this in my guide, so I can neither confirm nor deny it.
 - Quoted bullets: (none)
 
-Hand check (Zineb): ___
+Hand check (Zineb): supported
 
 ## w13 [es]
 
@@ -143,4 +143,4 @@ Hand check (Zineb): ___
 - Answer sentence: No encuentro esta información en mi guía, así que no puedo confirmarla ni desmentirla.
 - Quoted bullets: (none)
 
-Hand check (Zineb): ___
+Hand check (Zineb): supported

@@ -1,5 +1,7 @@
 # p1_a: hand check (to fill in by Zineb)
 
+Cosmetic: plurals like 'lugar(es)' in fixed text
+
 Run `p1_a` (2026-12-01T14:14:43+00:00), planifier_prompt_sha `d36d779866`, messages_sha `ccae353d26`. Automatic part: 11/11, status pass (before the hand check).
 
 Check by hand: is every sentence of the answer either fixed text or the card's own text, and does
@@ -33,7 +35,7 @@ it say what the question's note expects (e.g. "only n places", default duration)
     
     Mon guide ne donne pas d'horaires pour : Médina de Fès (Fès el-Bali), Bab Boujloud (la Porte bleue), Médersa Bou Inania, Musée Nejjarine des arts et métiers du bois, Tannerie Chouara. À vérifier sur place.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## p02 [en]
 
@@ -58,7 +60,7 @@ Hand check (Zineb): ___
     
     My guide gives no opening hours for: Source et cascade de Ras el-Maa, Mosquée espagnole (mosquée Bouzaafar). Check on site.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## p03 [es]
 
@@ -93,7 +95,7 @@ Hand check (Zineb): ___
     
     Mi guía no indica horarios para: Médina de Tanger (Grand et Petit Socco), Tombeaux phéniciens (nécropole de Hafa). Compruébalo allí.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## p04 [fr]
 
@@ -125,7 +127,7 @@ Hand check (Zineb): ___
     
     Mon guide ne donne pas d'horaires pour : Médina de Chefchaouen (la ville bleue), Grande Mosquée et place Outa el-Hammam, Source et cascade de Ras el-Maa, Mosquée espagnole (mosquée Bouzaafar). À vérifier sur place.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## p05 [en]
 
@@ -150,7 +152,7 @@ Hand check (Zineb): ___
     
     My guide gives no opening hours for: Bab Boujloud (la Porte bleue), Musée Nejjarine des arts et métiers du bois, Tannerie Chouara. Check on site.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## p06 [es]
 
@@ -171,7 +173,7 @@ Hand check (Zineb): ___
     
     Mi guía no indica horarios para: Source et cascade de Ras el-Maa, Pont de Dieu (Akchour). Compruébalo allí.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## p07 [fr]
 
@@ -220,7 +222,7 @@ Hand check (Zineb): ___
     
     Mon guide ne donne pas d'horaires pour : Médina de Tanger (Grand et Petit Socco), Tombeaux phéniciens (nécropole de Hafa), Café Hafa, Cap Spartel et son phare. À vérifier sur place.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## p08 [en]
 
@@ -255,7 +257,7 @@ Hand check (Zineb): ___
     
     My guide gives no opening hours for: Médina de Tanger (Grand et Petit Socco), Tombeaux phéniciens (nécropole de Hafa), Café Hafa. Check on site.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## p10 [en]
 
@@ -267,7 +269,7 @@ Hand check (Zineb): ___
 
     I plan one city at a time. My guide follows this route: Tangier → Chefchaouen → Fez → Rabat-Salé → El Jadida → Marrakesh. Which city would you like to start with?
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## p11 [es]
 
@@ -291,7 +293,7 @@ Hand check (Zineb): ___
     
     Mi guía no indica horarios para: Médina de Fès (Fès el-Bali), Bab Boujloud (la Porte bleue), Médersa Bou Inania. Compruébalo allí.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## p12 [fr]
 
@@ -303,4 +305,4 @@ Hand check (Zineb): ___
 
     Pour vous proposer un programme, j'ai besoin d'une ville. Mon guide couvre pour l'instant : Tanger, Chefchaouen, Fès, Rabat-Salé, El Jadida, Marrakech. Laquelle, et pour combien de temps ?
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
