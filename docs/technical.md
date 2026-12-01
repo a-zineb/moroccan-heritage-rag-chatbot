@@ -1,0 +1,234 @@
+# GenAItext: technical documentation
+
+State on 2026-12-01. GenAItext is a multilingual, multi-agent RAG chatbot about Moroccan heritage for
+tourists ("IA textuelle" module, EMSI). Every number in this document comes from `CLAUDE.md` (cited as
+"CLAUDE.md §x"), from a committed run file under `data/eval/` (cited by path), or from a commit (cited by
+id). "Not measured" means the number does not exist yet.
+
+Contents: 1 Architecture · 2 Knowledge base · 3 Retrieval · 4 Agents · 5 Evaluation method ·
+6 Results · 7 Security and privacy · 8 Known limitations · 9 Install and run
+
+---
+
+## 1. Architecture
+
+```mermaid
+graph TD
+    U[Browser: index.html chat, map.html map] -->|POST /chat, POST /feedback, GET /cards| API[FastAPI app/api/main.py]
+    API --> WF[Workflow app/graph/workflow.py]
+    WF --> CO[Coordinator gpt-oss-20b: phase, city, activity, language, confidence]
+    CO --> CL[city_lookup: card name in the question overrides the city]
+    CL --> R{choose_agent}
+    R -->|raconter| RA[Raconter gpt-oss-120b]
+    R -->|filtrer| FI[Filtrer gpt-oss-20b]
+    R -->|verifier| VE[Vérifier gpt-oss-20b]
+    R -->|planifier, decomposer via MVP redirect| PL[Planifier gpt-oss-20b]
+    R -->|comparer| CP[Comparer gpt-oss-20b]
+    R -->|hors_sujet| HS[fixed message, no LLM call]
+    RA --> RET[Retriever: e5 dense + BM25 sparse, weighted RRF, Qdrant local]
+    VE --> RET
+    RET --> IDX[(data/index Qdrant local)]
+    FI --> KB[(data/knowledge_base: 42 cards)]
+    PL --> KB
+    CP --> KB
+    IDX -. built from .-> KB
+    WF --> LOG[(data/logs: routing.jsonl + routing.db)]
+    API --> FB[(data/logs/feedback.db)]
+```
+
+- **Request flow.** The page sends a question to `POST /chat`. The workflow calls the coordinator once,
+  applies the city fix, chooses one agent, runs it, logs the result, and returns the answer with its sources.
+- **Orchestration** is a plain Python router (`graph/workflow.py`). LangGraph was planned but its
+  dependency `ormsgpack` is blocked by Windows Application Control on the development machine (CLAUDE.md §1.5).
+- **Models.** Groq free tier, called with `httpx` directly (the OpenAI SDK is blocked by the same policy,
+  CLAUDE.md §1.5): `openai/gpt-oss-20b` for the coordinator and the selection agents, `openai/gpt-oss-120b`
+  for the storyteller (`app/llm/client.py`). HTTP 429 and 5xx are retried with backoff
+  (`MAX_RETRIES = 4`, waits 2, 4, 8, 16 s, capped at 30 s; `app/llm/client.py`).
+- **Choosing the agent** (`agents/coordinator.py` `choose_agent`): confidence < 0.6 → Raconter; then the MVP
+  redirect decomposer → planifier (Décomposer is not built). An agent not in `BUILT_AGENTS` falls back to
+  Raconter (fallback `agent_not_built`). A coordinator error falls back to Raconter (`coordinator_error`).
+- **City fix** (`agents/city_lookup.py`, 0cf0003): if every card named in the question belongs to one city,
+  that city replaces the coordinator's (never for hors_sujet).
+- **Logs.** One record per question in `data/logs/routing.jsonl` and `routing.db` (SQLite, stdlib `sqlite3`;
+  SQLAlchemy is blocked, CLAUDE.md §1.5), with the prompt SHAs of every agent.
+- **API** (`app/api/main.py`): `POST /chat`, `POST /feedback`, `GET /cards`, `GET /health`; it also serves
+  the static frontend. One question runs at a time (a lock), because Qdrant local mode allows one client.
+- **Frontend** (`frontend/`): plain HTML/JS/CSS, no framework and no build step (reviewer decision
+  2026-12-01, CLAUDE.md §2.1). Leaflet 1.9.4 from a CDN with an SRI hash; OpenStreetMap tiles.
+
+## 2. Knowledge base
+
+- **Size:** 42 cards (7 per city), 555 chunks (CLAUDE.md §3.2). Cities: Tangier, Chefchaouen, Fès,
+  Rabat-Salé, El Jadida, Marrakech.
+- **Card format** (`docs/card_template.md`, `app/kb/schema.py`): Markdown with YAML front matter
+  (`id`, `name`, `city`, `activities`, `profiles`, `latitude`, `longitude`, `preview` ≤ 160 characters,
+  `leads_to` + `bridge`, `image` fields, `sources` list `{id: S1, title, url}`, `last_verified`). Body
+  sections `## Faits`, `## Légendes`, `## Infos pratiques`, one bullet per fact. Cards are written in French.
+- **Facts vs legends.** Legends are kept in their own section. The Vérifier agent uses this split: a
+  "legend" verdict must be backed by a Légendes bullet, "true" / "false" by Faits or Infos pratiques
+  (CLAUDE.md §3.6).
+- **Sources.** Every bullet ends with source tags (`[S1, S4]`) that must belong to the card's `sources`;
+  `python -m app.kb.loader` warns otherwise. Current state: 0 untagged bullets, 0 invalid tags
+  (CLAUDE.md §3.3). Open item: one History fact still has a single source (CLAUDE.md §3.8).
+- **The journey (`leads_to` chain).** Each card points to the next one; the last card of a city points to the
+  first card of the next city. The chain is one path through all 42 cards, from medina-tanger to
+  jardin-majorelle (checked by `tests/test_api.py`, CLAUDE.md §3.3). The `bridge` sentence tells the story link.
+- **Chunking** (`rag/chunker.py`): one chunk per bullet, text = "{name} ({city}) — {section} : {bullet}";
+  source tags are kept as metadata; placeholder bullets starting with "(" are skipped.
+
+## 3. Retrieval
+
+- **Dense:** FastEmbed `intfloat/multilingual-e5-large` (ONNX, 1024 dimensions, `query:` / `passage:`
+  prefixes) (CLAUDE.md §2.1).
+- **Sparse:** `Qdrant/bm25` (CLAUDE.md §2.1).
+- **Fusion:** Reciprocal Rank Fusion in Qdrant. **Variant (e)** in production: BM25 weight 1.0 for
+  French questions and when the language is unknown, 0.5 for other languages (`NON_FR_BM25_WEIGHT`,
+  `rag/retriever.py`). Reason: the BM25 stemmer is English and the cards are French, so an English or Spanish
+  question shares almost no BM25 tokens with its chunk (CLAUDE.md §3.4). Zero extra API calls.
+- **City filter:** the routed city filters the search.
+- **Main card (rule V1):** the card of the #1 hit (`Raconter._main_card`, f8fcaf6). Adopted 2026-11-24 after a
+  pre-registered re-test on the Chefchaouen questions (CLAUDE.md §3.4). A guard re-checks V1 against the old
+  majority vote after each new city (`scripts/eval_main_card.py`).
+- No reranker (CLAUDE.md §2.1).
+
+## 4. Agents
+
+Common rule: the model decides as little as possible; code checks every id and builds what it can. A
+model failure (`LLMError`) gives a fixed "unavailable" message and the fallback `agent_error`.
+
+| Agent | Model | What the MODEL decides | What the CODE decides | Refusals |
+|---|---|---|---|---|
+| Coordinator | 20b, temp 0, strict json_schema | phase, city, activity, language, confidence | confidence < 0.6 → Raconter; MVP redirect; city override by card names | — |
+| Raconter | 120b, temp 0.5 | the story text (6 parts: hook, setting, character or legend, sensory detail, practical info, call to visit), from the whole main card | retrieval, main card (V1), context, citation checks | NO_ANSWER when the card does not answer |
+| Filtrer | 20b, temp 0 | which cards of the city match (enum of the city's card ids), a reason, tags | candidates = the city's cards; ids, duplicates, tags; intro + list; S1..Sn | R1 no city, R2 city without cards (no API call), R3 nothing matches |
+| Vérifier (v2) | 20b, temp 0 | verdict (true / false / legend / debated / not_in_sources) + evidence (enum of the main card's bullet ids) | `check_verdict`: wrong section → not_in_sources; the answer = fixed sentence + bullets quoted word for word; no model text | not_in_sources |
+| Planifier | 20b, temp 0 | duration, profile, multi_city, stops (enum of the city's card ids) | profile filter, max stops per duration, `leads_to` order, day split, text = card text quoted | P1 no city, P2 no cards, P3 no valid stop, no_profile, multi_city |
+| Comparer | 20b, temp 0 | cards (enum of all 42 ids), aspect, profile, cities_only | C3 / C1 / C2, label rule, bullets quoted word for word, "no <aspect>" sentence, profile sentence from the front matter, no verdict | C1 fewer than 2 known places, C2 more than 2, C3 cities |
+| Hors sujet | none | — | fixed message | — |
+
+Sources: CLAUDE.md §2, §3.5-§3.9; `docs/comparer_design.md`. Décomposer is **not built** (its phase goes to
+Planifier).
+
+**Continue the journey** (9b449d0): after an answered Raconter story, the workflow adds the main card's
+`bridge` (word for word) and the next card (`leads_to`). It is added outside `Raconter.run`, so the story text
+and the faithfulness eval are unchanged. The chat button prefills the next question; it never sends it.
+
+## 5. Evaluation method
+
+- **Questions written before code.** Eval questions are written by a reviewer before the code they test and
+  committed first (e.g. Planifier d9f1767, Comparer b0146da, Vérifier v2 questions before any v2 code).
+  Retrieval questions for a new card are written before any run (CLAUDE.md §3.2).
+- **Rules fixed before runs.** Each pass rule is written in the eval script's docstring before the first scored
+  run; no prompt or code tuning after a result. One prompt revision was allowed for Filtrer (f2) and for
+  Vérifier (v2), each measured on new or full questions (CLAUDE.md §3.5, §3.6).
+- **Routing scored separately.** A question routed to the wrong agent is a routing miss: reported, not scored
+  for the agent.
+- **INCOMPLETE / INCONCLUSIVE.** A run with an HTTP 429 (quota) is INCOMPLETE and completed with
+  `--rerun-quota`; a run with too few scored questions is INCONCLUSIVE, never a pass.
+- **Latency** < 5 s is judged on questions without a retry wait.
+- **Hand checks.** For every agent that produces text, a person checks that every claim is supported by the card
+  (`*_handcheck.md` files).
+- **Two runs** at temperature 0, because the same question can change verdict between runs (w10, CLAUDE.md §3.6).
+- **Offline tests** use fake model outputs and no API (they test the code, not the model). Since session 3 they
+  run behind a dead proxy (`HTTPS_PROXY=http://127.0.0.1:9`), so an accidental API call fails locally (CLAUDE.md §3.9).
+- **Reproducibility.** Saved runs record the SHA of the question file and of every prompt; prompt and question
+  files are kept with LF line endings (`.gitattributes`) so the SHA is the same on every machine.
+
+## 6. Results
+
+Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md gives no status. Spec targets
+(CLAUDE.md §2) are shown next to the number so the reader can compare.
+
+### 6.1 Retrieval and routing
+
+| What | Result | Status | Source |
+|---|---|---|---|
+| Retrieval, variant e + V1, 135 questions | hit@1 81% (80.7%, recomputed from the file), hit@5 100%, MRR 0.90, main card 97% (131/135); main card EN 98%, ES 97%, FR 96% | current baseline | `retrieval_runs/e_fes_kbfix.json`, CLAUDE.md §3.3 |
+| Variant experiment a → e, 51 questions | hit@1 73% → 80% (EN 70 → 80, ES 43 → 71, FR 83 unchanged), hit@5 100%, 0 losses; dense-only (d) rejected | variant e adopted | `retrieval_runs/a.json`, `d.json`, `e.json`, CLAUDE.md §3.3 |
+| Main-card guard (after Fès) | V1 131 vs majority 123 | keep V1 | CLAUDE.md §3.4 |
+| Routing, 100 questions, 2 runs | phase accuracy 94.8% (91/96) and 93.8% (90/96), mean 94.3%: the 4 questions tagged `ambiguous` are excluded from accuracy by `eval_routing.py`; language 100% | — (spec target ≥ 85%) | `routing_runs/r1_a.json`, `r1_b.json`, CLAUDE.md §3.3 |
+| query_fr in the coordinator (rejected) | 92.2% (r2), 89.6% (r3) | reverted | `routing_runs/r2_*.json`, `r3_*.json`, CLAUDE.md §3.4 |
+| Label agreement, 20 questions, LLM annotator | 95%, Cohen's kappa 0.94 | — | `agreement_*.json`, CLAUDE.md §3.3 |
+
+### 6.2 Agents
+
+| Agent | Result | Status | Source |
+|---|---|---|---|
+| Raconter faithfulness (judge v3, temp 0.5) | factual ~87%, embellishment ~25% | — (spec target ≥ 90% factual accuracy) | CLAUDE.md §3.3 (run file: see `data/eval/runs/`) |
+| Raconter refusal test | 9/9 | — | CLAUDE.md §3.3 (no saved file) |
+| Filtrer f1 (f01-f10, 2 runs) | 8/10 both runs (fails f02, f08), max 2.25 s | **not passed** (rule 10/10) | `filter_runs/f1_a.json`, `f1_b.json` |
+| Filtrer f2 (15 q) | f2_a 11/14 scored (fails f02, f04, f12; f14 routing miss); f2_b incomplete (daily limit) | **not passed**, prompt reverted to f1 | `filter_runs/f2_a.json`, CLAUDE.md §3.5 |
+| Vérifier v1 (18 q) | v1_a 15/16 scored, 2 unsupported claims, max 12.46 s | **FAIL**; v1_b skipped | `verifier_runs/v1_a.json`, `v1_a_notes.md` |
+| Vérifier v2 (13 new q) | v2_a 10/13 (FAIL), v2_b 11/13; 0 SEVERE | **not passed** (v2 kept, no v3) | `verifier_runs/v2_a.json`, `v2_b.json`, handchecks |
+| Planifier (12 q, 2 runs) | 11/11 scored each (p09 routing miss), max 2.20 s, hand check ok | **PASSED** | `planifier_runs/p1_a.json`, `p1_b.json`, handchecks |
+| Comparer | offline code tests 46/46, eval script offline 36/36 | **not measured** (no real run yet) | CLAUDE.md §3.9 |
+| Décomposer | — | **not built** | — |
+
+### 6.3 System
+
+| What | Result | Status | Source |
+|---|---|---|---|
+| Latency, 172 log records (2026-11-22 → 12-01) | median 2.21 s; 15 ≥ 5 s, 12 of them 429 retry waits | — (spec target < 5 s) | CLAUDE.md §3.3 (`scripts/latency_report.py`) |
+| Latency since 2026-11-30 (64 records) | p95 3.26 s, 1 ≥ 5 s (verifier, 12.46 s) | — | CLAUDE.md §3.3 |
+| API offline tests | 48/48 | — | `tests/test_api.py`, CLAUDE.md §3.3 |
+| Layout (headless Edge) | no horizontal scroll at 375 and 1440 px | not yet checked by hand | CLAUDE.md §3.3 |
+| Factual accuracy on 100 questions (spec ≥ 90%) | — | **not measured** (`eval_factual.py` not written) | CLAUDE.md §4 Phase 7 |
+| Story rating (spec ≥ 4/5) | — | **not measured** (rating collected since session 2; no user test yet) | — |
+| Testers who want to visit (spec ≥ 70%) | — | **not measured** | — |
+
+## 7. Security and privacy
+
+- **API key** only in `.env` (gitignored), never logged or printed (CLAUDE.md §1.4).
+- **No raw API error saved.** `safe_error()` keeps only a short form ("HTTP 429 (daily limit)"); eval saves
+  containing "org_" are refused. Old log lines with raw bodies were redacted on 2026-12-01 (CLAUDE.md §4 Phase 6).
+- **What is stored.** `routing.jsonl` / `routing.db` store the question text and the routing (local,
+  gitignored, never the answer text). `feedback.db` stores a random question id, agent, city, rating and
+  optional comment: no question text, no IP (app/db/feedback.py).
+- **Gitignored:** `.env`, `venv/`, `data/index/`, `data/models/`, `data/logs/` (CLAUDE.md §1.4).
+- **Web page:** every text from the API is inserted with `textContent` (no HTML injection); only http(s) links
+  are clickable; Leaflet is pinned with an SRI hash; CORS allows only localhost; errors return a generic message.
+- **No surprise API calls:** map and journey links PREFILL a question, they never send it.
+- **Prompt injection:** the coordinator and the selection agents have an anti-injection rule; Raconter does not
+  (limitation, §8). Agents with an enum output cannot return an invented place id.
+- **No authentication:** the API is meant to run on the student's machine for the demo.
+
+## 8. Known limitations
+
+From CLAUDE.md §3.4-§3.9:
+- Cross-lingual BM25 (English stemmer, French cards); Darija in Latin letters untested on retrieval.
+- The faithfulness eval does not use variant (e), so its non-French numbers differ from production.
+- Main card V1: 4/114 wrong (q15, q42 accepted losses; q33, q38 wrong under both rules).
+- City fix: two accepted alias collisions ("tour hassan" in koutoubia, "jemaa el fna" in
+  grande-mosquee-chefchaouen).
+- The confidence fallback never fired in 200 routings (minimum confidence 0.8): misroutes happen at high confidence.
+- Raconter has no injection rule and embellishes about 25% of sentences.
+- Filtrer can claim a famous place's property without a bullet (f02).
+- Vérifier v2: the "debated" range rule is not applied (w04); w10 unstable at temperature 0.
+- Groq free tier: 200,000 tokens per day for gpt-oss-20b; evals must run first in the day.
+- Two cards hold statuses to re-check before the demo (citerne-portugaise, Salé Grande Mosquée).
+- 9 cards' coordinates were never checked on a map (CLAUDE.md §4 Phase 6).
+- The map needs internet (CDN + tiles).
+- Not built: Décomposer, conversation memory.
+
+## 9. Install and run
+
+Windows, Python 3.12. From `genaitext`:
+
+```powershell
+python -m venv venv
+venv\Scripts\activate
+python -m pip install -r requirements.txt
+```
+
+Create `genaitext\.env` with `GROQ_API_KEY=...` (never commit it). Then, from `genaitext\backend`:
+
+```powershell
+python -m app.kb.loader              # check the cards (0 errors expected)
+python -m scripts.build_index        # build data/index (Qdrant local)
+python -m uvicorn app.api.main:app --port 8000
+```
+
+Open http://localhost:8000/ (chat) or http://localhost:8000/map.html (map). Only one process may open
+`data/index/` at a time. Offline tests (no API): `python -m tests.test_api`,
+`python -m app.graph.workflow --offline`, `python -m app.agents.comparer --offline`.
+A clean-venv install has not been tested since `langgraph` was removed (CLAUDE.md §4 Phase 7: pre-demo check).
