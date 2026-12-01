@@ -1,4 +1,5 @@
 """Vérifier eval: the questions of data/eval/verifier_questions.json through the FULL workflow.
+--questions v1 (default: verifier_questions.json, v01-v18) | v2 (verifier_v2_questions.json, w01-w13).
 
 Pass rule, fixed 2026-11-24 BEFORE any code (word for word):
   ≥ 16/18 (verdict exact AND evidence contains ≥ 1 expected id; for not_in_sources only the verdict
@@ -10,6 +11,10 @@ Pass rule, fixed 2026-11-24 BEFORE any code (word for word):
   same as Filtrer (ii) — a routing miss or quota question is not scored for Vérifier and is reported
   on its own line; "≥ 16/18" means at most 2 Vérifier fails among the scored questions; if fewer
   than 16 questions are scored, the run is INCONCLUSIVE (rerun), never a pass.
+
+v2 pass rule, fixed 2026-12-01 before any v2 run (word for word):
+  ≤ 2 fails among scored, ≥ 11 of 13 scored, 0 SEVERE, < 5 s without retry, on 2 runs;
+  0 unsupported claims in the hand check. Routing misses and quota reported separately, as in v1.
 
 How this script applies it:
 - routing ok = phase verifier AND agent verifier AND city == expected city; when city_alt is set
@@ -23,6 +28,12 @@ How this script applies it:
 - inconsistent_verdict = the code downgraded the model's verdict (check_verdict); listed on its own.
 - latency < 5 s is judged on questions WITHOUT an [llm] retry (eval_filtrer rule 2).
 - unsupported claims: BY HAND, from the printed answer (explanation next to the quoted bullets).
+  v2 (2026-12-01, the answer has no model text): the hand check becomes "is the verdict (the fixed
+  sentence) supported by the card and the quoted bullets"; a claim is unsupported if THE CARD
+  doesn't support it (same rule, applied to the verdict).
+- Saved runs record questions_file, questions_sha, the prompt SHAs and messages_sha (sha of
+  messages.yaml, where the v2 verdict sentences live). --save refuses an existing NAME.json
+  (before any API call); --rerun-quota completes its own run file on purpose.
 - also_accept, fixed 2026-11-30 before any v2 run (reviewer decision, first used by w13 of
   verifier_v2_questions.json): a question may list "also_accept" (other verdicts that count as ok) and
   "evidence_any_alt" (their evidence). A verdict in also_accept is ok when its evidence contains >= 1 id
@@ -35,6 +46,7 @@ evidence, model_evidence, verifier_flags.
 
 Run from genaitext\\backend:
     python -m scripts.eval_verifier --save v1_a
+    python -m scripts.eval_verifier --save v2_a --questions v2
     python -m scripts.eval_verifier --rerun-quota v1_a
     python -m scripts.eval_verifier --compare v1_a v1_b
 """
@@ -51,10 +63,10 @@ from app.agents.verifier import MODEL as VERIFIER_MODEL
 from scripts.eval_filtrer import api_error, safe_error, save
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "eval"
-QUESTIONS = DATA / "verifier_questions.json"
+QUESTION_SETS = {"v1": DATA / "verifier_questions.json", "v2": DATA / "verifier_v2_questions.json"}
+MESSAGES = Path(__file__).resolve().parents[1] / "app" / "prompts" / "messages.yaml"
 RUNS = DATA / "verifier_runs"
-MIN_SCORED = 16
-MAX_FAILS = 2
+THRESHOLDS = {"v1": (16, 2), "v2": (11, 2)}   # (min scored, max fails); v1 unchanged, v2 fixed 2026-12-01
 MAX_LATENCY_S = 5.0
 PAUSE_S = 20   # 2 x 20b calls per question: stay under the tokens-per-minute limit
 FACT_VERDICTS = {"true", "false"}
@@ -63,6 +75,12 @@ NO_FACT_EXPECTED = {"legend", "not_in_sources"}
 
 def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+
+def _qset(saved: dict) -> str:
+    """Question set of a saved run; runs saved before --questions (v1_a) are v1."""
+    name = saved.get("questions_file", QUESTION_SETS["v1"].name)
+    return next(k for k, p in QUESTION_SETS.items() if p.name == name)
 
 
 def score(q: dict, r: dict) -> dict:
@@ -98,11 +116,12 @@ def score(q: dict, r: dict) -> dict:
             "why": ("SEVERE: " + why) if severe else why}
 
 
-def summarize(rows: list[dict]) -> dict:
+def summarize(rows: list[dict], qset: str = "v1") -> dict:
     """Run-level numbers for the pass rule (the hand check is not in here)."""
+    min_scored, max_fails = THRESHOLDS[qset]
     timed = [r for r in rows if not r["retried"]]
     scored = [r for r in rows if r["verifier_ok"] is not None]
-    s = {"n": len(rows),
+    s = {"n": len(rows), "qset": qset, "min_scored": min_scored, "max_fails": max_fails,
          "scored": len(scored),
          "ok": sum(r["verifier_ok"] for r in scored),
          "fails": [r["id"] for r in scored if not r["verifier_ok"]],
@@ -117,9 +136,9 @@ def summarize(rows: list[dict]) -> dict:
          "retried": [r["id"] for r in rows if r["retried"]]}
     if s["quota"]:
         s["status"] = "INCOMPLETE (quota questions: complete it with --rerun-quota NAME)"
-    elif s["scored"] < MIN_SCORED:
-        s["status"] = f"INCONCLUSIVE (only {s['scored']} scored, need {MIN_SCORED}: rerun)"
-    elif len(s["fails"]) > MAX_FAILS or s["severe"] or s["slow"]:
+    elif s["scored"] < min_scored:
+        s["status"] = f"INCONCLUSIVE (only {s['scored']} scored, need {min_scored}: rerun)"
+    elif len(s["fails"]) > max_fails or s["severe"] or s["slow"]:
         s["status"] = "FAIL"
     else:
         s["status"] = "pass (before the hand check)"
@@ -127,8 +146,8 @@ def summarize(rows: list[dict]) -> dict:
 
 
 def print_summary(s: dict) -> None:
-    print(f"\nverifier: {s['ok']}/{s['scored']} scored ok (at most {MAX_FAILS} fails, at least "
-          f"{MIN_SCORED} scored)   fails: {s['fails'] or 'none'}")
+    print(f"\nverifier [{s['qset']}]: {s['ok']}/{s['scored']} scored ok (at most {s['max_fails']} fails, "
+          f"at least {s['min_scored']} scored)   fails: {s['fails'] or 'none'}")
     print(f"SEVERE (true/false for a legend or not_in_sources): {s['severe'] or 'none'}")
     print(f"routing misses (not scored): {s['routing_miss'] or 'none'}   "
           f"of which coordinator error (not quota): {s['coordinator_error'] or 'none'}")
@@ -150,7 +169,7 @@ def show(q: dict, row: dict) -> None:
           f"  {row['why']}")
     print(f"checked card: {row.get('checked_card_id')}")
     print(f"latency {row['latency_s']} s{'  (includes an [llm] retry wait: not scored)' if row['retried'] else ''}")
-    print("--- answer (hand check: explanation vs quoted bullets) ---")
+    print("--- answer (hand check: verdict sentence vs card and quoted bullets) ---")
     print(row["text"])
 
 
@@ -182,9 +201,14 @@ def _ask(wf, q: dict) -> dict:
     return row
 
 
-def run(name: str) -> None:
+def run(name: str, qset: str = "v1") -> None:
+    out = RUNS / f"{name}.json"
+    if out.exists():                          # before any API call: no quota spent on a lost run
+        raise SystemExit(f"NOT run: {out} already exists (choose another name; "
+                         f"--rerun-quota {name} completes an existing run)")
     from app.graph.workflow import Workflow   # imported here so the offline tests don't load the index
-    questions = json.loads(QUESTIONS.read_text(encoding="utf-8"))
+    path = QUESTION_SETS[qset]
+    questions = json.loads(path.read_text(encoding="utf-8"))
     wf = Workflow()
     rows = []
     try:
@@ -195,11 +219,12 @@ def run(name: str) -> None:
     finally:
         wf.raconter.retriever.client.close()
 
-    print_summary(summarize(rows))
+    print_summary(summarize(rows, qset))
     RUNS.mkdir(parents=True, exist_ok=True)
-    save(RUNS / f"{name}.json", {
-        "name": name, "timestamp": _now(), "questions_sha": _sha(QUESTIONS),
-        "verifier_model": VERIFIER_MODEL, **wf.prompt_shas, "rows": rows})
+    save(out, {
+        "name": name, "timestamp": _now(), "questions_file": path.name, "questions_sha": _sha(path),
+        "verifier_model": VERIFIER_MODEL, **wf.prompt_shas, "messages_sha": _sha(MESSAGES),
+        "rows": rows})
 
 
 def rerun_quota(name: str, wf=None, runs_dir: Path = RUNS, pause: float = PAUSE_S) -> None:
@@ -207,8 +232,12 @@ def rerun_quota(name: str, wf=None, runs_dir: Path = RUNS, pause: float = PAUSE_
     and save the completed run under the same name (the rerun is recorded in "reruns")."""
     path = runs_dir / f"{name}.json"
     saved = json.loads(path.read_text(encoding="utf-8"))
-    if saved["questions_sha"] != _sha(QUESTIONS):
+    qset = _qset(saved)
+    qpath = QUESTION_SETS[qset]
+    if saved["questions_sha"] != _sha(qpath):
         raise SystemExit("the question file changed since this run: rerun it entirely")
+    if "messages_sha" in saved and saved["messages_sha"] != _sha(MESSAGES):
+        raise SystemExit("messages.yaml changed since this run: rerun it entirely")
     todo = [i for i, r in enumerate(saved["rows"]) if r["quota"]]
     if not todo:
         print(f"{name}: no quota questions, nothing to rerun")
@@ -221,7 +250,7 @@ def rerun_quota(name: str, wf=None, runs_dir: Path = RUNS, pause: float = PAUSE_
         changed = sorted(k for k, v in wf.prompt_shas.items() if saved.get(k) != v)
         if changed:
             raise SystemExit(f"prompts changed since this run ({changed}): rerun it entirely")
-        questions = {q["id"]: q for q in json.loads(QUESTIONS.read_text(encoding="utf-8"))}
+        questions = {q["id"]: q for q in json.loads(qpath.read_text(encoding="utf-8"))}
         ids = [saved["rows"][i]["id"] for i in todo]
         print(f"{name}: rerunning the quota questions {ids}")
         for n, i in enumerate(todo):
@@ -233,7 +262,7 @@ def rerun_quota(name: str, wf=None, runs_dir: Path = RUNS, pause: float = PAUSE_
             wf.raconter.retriever.client.close()
 
     saved.setdefault("reruns", []).append({"timestamp": _now(), "ids": ids})
-    print_summary(summarize(saved["rows"]))
+    print_summary(summarize(saved["rows"], qset))
     save(path, saved)
 
 
@@ -241,7 +270,7 @@ def compare(name_a: str, name_b: str) -> None:
     a, b = (json.loads((RUNS / f"{n}.json").read_text(encoding="utf-8")) for n in (name_a, name_b))
     if a["questions_sha"] != b["questions_sha"]:
         raise SystemExit("the two runs used different question files")
-    for key in ("coordinator_prompt_sha", "verifier_prompt_sha"):
+    for key in ("coordinator_prompt_sha", "verifier_prompt_sha", "messages_sha"):
         if a.get(key) != b.get(key):
             print(f"WARNING {key} differs: {a.get(key)} vs {b.get(key)}")
     same = 0
@@ -253,7 +282,7 @@ def compare(name_a: str, name_b: str) -> None:
                   f"{rb['phase']} {rb['verdict']} {rb['evidence']}")
     print(f"identical routing + verdict + evidence: {same}/{len(a['rows'])}")
     for n, run_ in ((name_a, a), (name_b, b)):
-        s = summarize(run_["rows"])
+        s = summarize(run_["rows"], _qset(run_))
         print(f"{n}: {s['ok']}/{s['scored']} scored ok, fails {s['fails'] or 'none'}, SEVERE "
               f"{s['severe'] or 'none'}, routing misses {s['routing_miss'] or 'none'}, quota "
               f"{s['quota'] or 'none'}, downgraded {s['downgraded'] or 'none'}, max latency (no retry) "
@@ -266,13 +295,15 @@ def main():
     group.add_argument("--save", metavar="NAME", help="run and save to data/eval/verifier_runs/NAME.json")
     group.add_argument("--rerun-quota", metavar="NAME", help="re-run only the quota questions of NAME")
     group.add_argument("--compare", nargs=2, metavar=("A", "B"))
+    parser.add_argument("--questions", choices=list(QUESTION_SETS), default="v1",
+                        help="question set for --save (rerun/compare read it from the saved run)")
     args = parser.parse_args()
     if args.compare:
         compare(*args.compare)
     elif args.rerun_quota:
         rerun_quota(args.rerun_quota)
     else:
-        run(args.save)
+        run(args.save, args.questions)
 
 
 if __name__ == "__main__":
