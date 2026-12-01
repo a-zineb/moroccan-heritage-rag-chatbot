@@ -66,11 +66,16 @@ def to_record(result: dict) -> dict:
         "evidence": result.get("evidence", []),                 # JSONL only: quoted bullet ids
         "verifier_flags": result.get("verifier_flags", []),     # JSONL only
         "checked_card_id": result.get("checked_card_id"),       # JSONL only
+        "plan_refusal": result.get("plan_refusal"),             # JSONL only: planifier
+        "duration": result.get("duration"),                     # JSONL only: planifier
+        "profile": result.get("profile"),                       # JSONL only: planifier
+        "planifier_flags": result.get("planifier_flags", []),   # JSONL only (stops are in card_ids)
         "latency_s": result["latency_s"],
         "coordinator_prompt_sha": result["coordinator_prompt_sha"],
         "raconter_prompt_sha": result["raconter_prompt_sha"],
         "filtrer_prompt_sha": result.get("filtrer_prompt_sha"),  # JSONL only
         "verifier_prompt_sha": result.get("verifier_prompt_sha"),  # JSONL only
+        "planifier_prompt_sha": result.get("planifier_prompt_sha"),  # JSONL only
     }
 
 

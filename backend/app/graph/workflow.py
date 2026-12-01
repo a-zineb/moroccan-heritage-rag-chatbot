@@ -10,6 +10,8 @@ from app.agents.coordinator import PROMPT_PATH as COORDINATOR_PROMPT
 from app.agents.coordinator import CONFIDENCE_THRESHOLD, Coordinator, Routing, choose_agent
 from app.agents.filtrer import PROMPT_PATH as FILTRER_PROMPT
 from app.agents.filtrer import Filtrer
+from app.agents.planifier import PROMPT_PATH as PLANIFIER_PROMPT
+from app.agents.planifier import Planifier
 from app.agents.raconter import PROMPT_PATH as RACONTER_PROMPT
 from app.agents.raconter import Raconter
 from app.agents.verifier import PROMPT_PATH as VERIFIER_PROMPT
@@ -19,7 +21,7 @@ from app.llm.client import LLMError
 from app.rag.retriever import bm25_weight_for
 
 MESSAGES_PATH = Path(__file__).resolve().parents[1] / "prompts" / "messages.yaml"
-BUILT_AGENTS = {"raconter", "filtrer", "verifier"}   # agents that exist today; any other falls back to raconter
+BUILT_AGENTS = {"raconter", "filtrer", "verifier", "planifier"}   # any other falls back to raconter
 DEFAULT_LANGUAGE = "fr"       # only used when the coordinator fails; the API will pass the UI language
 
 # The flow, for the report (was drawn by LangGraph's draw_mermaid before it was blocked).
@@ -28,10 +30,12 @@ MERMAID = """graph TD;
     coordinator -.-> raconter;
     coordinator -.-> filtrer;
     coordinator -.-> verifier;
+    coordinator -.-> planifier;
     coordinator -.-> hors_sujet;
     raconter --> __end__;
     filtrer --> __end__;
     verifier --> __end__;
+    planifier --> __end__;
     hors_sujet --> __end__;"""
 
 
@@ -56,6 +60,12 @@ class State(TypedDict, total=False):
     model_evidence: list[str]   # verifier only: bullet ids the model gave
     verifier_flags: list[str]   # verifier only: ["inconsistent_verdict"] when code downgraded
     checked_card_id: str | None # verifier only: the main card checked (kept on not_in_sources too)
+    plan_refusal: str | None    # planifier only: "P1" | "P2" | "P3" | "no_profile" | "multi_city" | None
+    duration: str | None        # planifier only: the model's duration
+    profile: str | None         # planifier only: the model's profile
+    stops: list[str]            # planifier only: final stops, in leads_to order
+    days: list[list[str]]       # planifier only: stops split into days
+    planifier_flags: list[str]  # planifier only: profile_filtered, too_many_stops
     bm25_weight: float        # retrieval weight used by raconter (1.0 = plain RRF)
 
 
@@ -66,22 +76,25 @@ def _sha(path: Path) -> str:
 class Workflow:
     def __init__(self, coordinator: Coordinator | None = None, raconter: Raconter | None = None,
                  logger: RoutingLogger | None = None, filtrer: Filtrer | None = None,
-                 verifier: Verifier | None = None):
+                 verifier: Verifier | None = None, planifier: Planifier | None = None):
         self.coordinator = coordinator or Coordinator()
         self.raconter = raconter or Raconter()
         self.filtrer = filtrer or Filtrer()
         # Qdrant local allows one client per index: the verifier searches with Raconter's retriever
         self.verifier = verifier or Verifier(retriever=self.raconter.retriever)
+        self.planifier = planifier or Planifier()   # reads the cards only: no retriever, no index
         self.logger = logger or RoutingLogger()
         # read right after the agents loaded their prompts, so they describe what is running
         self.prompt_shas = {"coordinator_prompt_sha": _sha(COORDINATOR_PROMPT),
                             "raconter_prompt_sha": _sha(RACONTER_PROMPT),
                             "filtrer_prompt_sha": _sha(FILTRER_PROMPT),
-                            "verifier_prompt_sha": _sha(VERIFIER_PROMPT)}
+                            "verifier_prompt_sha": _sha(VERIFIER_PROMPT),
+                            "planifier_prompt_sha": _sha(PLANIFIER_PROMPT)}
         self.messages = yaml.safe_load(MESSAGES_PATH.read_text(encoding="utf-8"))
         # agent name -> node; the coordinator node always runs first
         self.nodes = {"raconter": self._raconter, "filtrer": self._filtrer,
-                      "verifier": self._verifier, "hors_sujet": self._off_topic}
+                      "verifier": self._verifier, "planifier": self._planifier,
+                      "hors_sujet": self._off_topic}
 
     def _language(self, state: State) -> str:
         routing = state.get("routing")
@@ -163,6 +176,23 @@ class Workflow:
                 "verifier_flags": v.flags, "checked_card_id": v.card_id,
                 "bm25_weight": bm25_weight}
 
+    def _planifier(self, state: State) -> dict:
+        routing = state["routing"]   # never None here: a coordinator error always goes to raconter
+        language = self._language(state)
+        try:
+            p = self.planifier.run(state["question"], language=language, city=routing.city)
+        except LLMError as e:
+            return {"text": self.messages["unavailable"][language], "answered": False,
+                    "sources": [], "card_id": None, "card_ids": [],
+                    "plan_refusal": None, "duration": None, "profile": None, "stops": [], "days": [],
+                    "planifier_flags": [],
+                    "fallbacks": state["fallbacks"] + ["agent_error"],
+                    "errors": state["errors"] + [str(e)]}
+        return {"text": p.text, "answered": p.answered, "sources": p.sources,
+                "card_id": None, "card_ids": p.stops,
+                "plan_refusal": p.refusal, "duration": p.duration, "profile": p.profile,
+                "stops": p.stops, "days": p.days, "planifier_flags": p.flags}
+
     def _off_topic(self, state: State) -> dict:
         return {"text": self.messages["off_topic"][self._language(state)], "answered": False,
                 "sources": [], "card_id": None, "card_ids": []}
@@ -182,7 +212,80 @@ class Workflow:
         return result
 
 
+def offline_router_test() -> None:
+    """Every routing path with NO API call: fake coordinator + fake raconter/filtrer/verifier; the REAL
+    Planifier code with a fake chat (so its wiring is tested end to end). Log in a temp folder."""
+    import json
+    import tempfile
+    from types import SimpleNamespace
+
+    import app.agents.planifier as planifier_module
+
+    def plan_chat(messages, **kw):   # fake model: one day, no profile, every candidate card
+        props = kw["response_format"]["json_schema"]["schema"]["properties"]
+        plan = {"duration": "one_day", "profile": "none", "multi_city": False}
+        if "stops" in props:
+            plan["stops"] = props["stops"]["items"]["enum"]
+        return SimpleNamespace(text=json.dumps(plan), usage={}, finish_reason="stop")
+
+    def broken_chat(messages, **kw):
+        raise LLMError("simulated planifier failure")
+
+    def routing(phase, city=None, confidence=0.9):
+        return Routing(phase=phase, city=city, activity=None, language="fr", confidence=confidence)
+
+    class FakeCoordinator:
+        def __init__(self):
+            self.next = None
+        def classify(self, question):
+            if self.next is None:
+                raise LLMError("simulated coordinator failure")
+            return self.next
+
+    story = SimpleNamespace(text="story", answered=True, sources=[], card_id="chellah")
+    flist = SimpleNamespace(text="list", answered=True, sources=[], card_ids=["chellah"], items=[], refusal=None)
+    verdict = SimpleNamespace(text="verdict", answered=True, sources=[], card_id="chellah", verdict="legend",
+                              model_verdict="legend", evidence=["chellah:Légendes:0"],
+                              model_evidence=["chellah:Légendes:0"], flags=[])
+    coord = FakeCoordinator()
+    wf = Workflow(coordinator=coord,
+                  raconter=SimpleNamespace(run=lambda *a, **k: story, retriever=None),
+                  filtrer=SimpleNamespace(run=lambda *a, **k: flist),
+                  verifier=SimpleNamespace(run=lambda *a, **k: verdict),
+                  logger=RoutingLogger(Path(tempfile.mkdtemp(prefix="workflow_offline_"))))
+
+    cases = [   # (label, routing or None = coordinator error, chat for planifier, expected agent, check)
+        ("raconter", routing("raconter", "rabat-sale"), plan_chat, "raconter", lambda r: r["text"] == "story"),
+        ("filtrer", routing("filtrer", "rabat-sale"), plan_chat, "filtrer", lambda r: r["card_ids"] == ["chellah"]),
+        ("comparer -> filtrer (MVP)", routing("comparer", "fes"), plan_chat, "filtrer", lambda r: r["chosen_agent"] == "filtrer"),
+        ("verifier", routing("verifier", "rabat-sale"), plan_chat, "verifier", lambda r: r["verdict"] == "legend"),
+        ("planifier, city fes", routing("planifier", "fes"), plan_chat, "planifier",
+         lambda r: r["plan_refusal"] is None and 0 < len(r["stops"]) <= 5 and r["card_ids"] == r["stops"]),
+        ("decomposer -> planifier (MVP), no city", routing("decomposer"), plan_chat, "planifier",
+         lambda r: r["plan_refusal"] == "P1" and r["stops"] == [] and "agent_not_built" not in r["fallbacks"]),
+        ("hors_sujet", routing("hors_sujet"), plan_chat, "hors_sujet", lambda r: r["text"] == wf.messages["off_topic"]["fr"]),
+        ("low confidence -> raconter", routing("planifier", "fes", 0.5), plan_chat, "raconter",
+         lambda r: "low_confidence" in r["fallbacks"]),
+        ("coordinator error -> raconter", None, plan_chat, "raconter", lambda r: "coordinator_error" in r["fallbacks"]),
+        ("planifier LLMError -> unavailable", routing("planifier", "fes"), broken_chat, "planifier",
+         lambda r: "agent_error" in r["fallbacks"] and r["text"] == wf.messages["unavailable"]["fr"]),
+    ]
+    for label, rt, chat_fn, want_agent, check in cases:
+        coord.next = rt
+        planifier_module.chat = chat_fn
+        r = wf.run("question de test")
+        ok = r["agent"] == want_agent and check(r)
+        print(f"{'OK  ' if ok else 'FAIL'} {label}: agent={r['agent']} fallbacks={r['fallbacks']} "
+              f"refusal={r.get('plan_refusal', '-')} stops={r.get('stops', '-')}")
+    print("prompt SHAs logged:", sorted(wf.prompt_shas))
+
+
 if __name__ == "__main__":
+    import sys
+    if "--offline" in sys.argv:
+        offline_router_test()
+        sys.exit()
+
     class _BrokenCoordinator:
         def classify(self, question: str) -> Routing:
             raise LLMError("simulated coordinator failure")
