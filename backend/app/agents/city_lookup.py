@@ -15,8 +15,12 @@ How it works:
 - find(question): the aliases found in the question as whole words. If ALL matched cards are in ONE
   city, that city is returned; several cities (a comparison) or none -> None (keep the coordinator's).
 The workflow then overrides the coordinator's city with it (except for hors_sujet), and logs it.
-Known risk: an alias that is also a person's name (e.g. "moulay abdallah", a prince named in the
-Tour Hassan card) would move a question to El Jadida.
+- EXCLUDED_ALIASES are removed on purpose (reviewer decision 2026-12-01): "moulay abdallah" is also a
+  person (prince Moulay Abdallah in the tour-hassan and mausolee-mohammed-v cards), so it could move a
+  Rabat question to El Jadida.
+- Offline check (python -m app.agents.city_lookup): no alias may appear in the text (preview, bridge,
+  bullets) of a card of ANOTHER city; such an alias could move a question about that other card.
+  ACCEPTED_COLLISIONS (reviewer 2026-12-01) are printed as ACCEPTED; any other collision is a FAIL.
 """
 import re
 import unicodedata
@@ -24,6 +28,18 @@ from collections import defaultdict
 
 from app.kb.loader import load_cards
 from app.kb.schema import Card
+from app.rag.chunker import chunk_card
+
+# alias -> why it is removed (reviewer decision 2026-12-01)
+EXCLUDED_ALIASES = {
+    "moulay abdallah": "also a person: prince Moulay Abdallah in the tour-hassan and mausolee-mohammed-v cards",
+}
+
+# alias -> other-city cards where it may appear: same place mentioned, kept (reviewer decision 2026-12-01)
+ACCEPTED_COLLISIONS = {
+    "jemaa el fna": {"grande-mosquee-chefchaouen"},   # "la comparent déjà à Jemaa el-Fna de Marrakech"
+    "tour hassan": {"koutoubia"},                     # "a inspiré … la Tour Hassan de Rabat"
+}
 
 
 def normalize(text: str) -> str:
@@ -37,7 +53,25 @@ def aliases_of(card: Card) -> set[str]:
     name = card.meta.name
     raw = {name, name.split("(")[0], card.meta.id.replace("-", " ")}
     raw |= set(re.findall(r"\(([^)]*)\)", name))
-    return {a for a in map(normalize, raw) if len(a.split()) >= 2}
+    return {a for a in map(normalize, raw) if len(a.split()) >= 2 and a not in EXCLUDED_ALIASES}
+
+
+def card_text(card: Card) -> str:
+    """Everything a card says (preview, bridge, every bullet), normalized: used by the collision check."""
+    parts = [card.meta.preview or "", card.meta.bridge or ""] + [ch.text for ch in chunk_card(card)]
+    return normalize(" ".join(parts))
+
+
+def alias_collisions(lookup: "CityLookup", cards: list[Card]) -> list[tuple[str, str, list[str]]]:
+    """(alias, its city, ids of OTHER-city cards whose text contains it). Must be empty."""
+    texts = {c.meta.id: (c.meta.city, f" {card_text(c)} ") for c in cards}
+    out = []
+    for alias, owners in sorted(lookup.aliases.items()):
+        city = next(iter(owners))[1]
+        found = [cid for cid, (c, t) in texts.items() if c != city and f" {alias} " in t]
+        if found:
+            out.append((alias, city, found))
+    return out
 
 
 class CityLookup:
@@ -61,8 +95,20 @@ class CityLookup:
 
 
 if __name__ == "__main__":
-    lookup = CityLookup()
+    all_cards, _ = load_cards()
+    lookup = CityLookup(all_cards)
     print(f"{len(lookup.aliases)} aliases")
+    print(f"{'OK  ' if not any(a in lookup.aliases for a in EXCLUDED_ALIASES) else 'FAIL'} "
+          f"excluded aliases absent: {sorted(EXCLUDED_ALIASES)}")
+    collisions = alias_collisions(lookup, all_cards)
+    for alias, city, found in collisions:
+        accepted = set(found) <= ACCEPTED_COLLISIONS.get(alias, set())
+        print(f"{'ACCEPTED' if accepted else 'FAIL'} alias {alias!r} ({city}) appears in other-city cards: "
+              f"{found}{' (reviewer 2026-12-01)' if accepted else ''}")
+    if all(set(f) <= ACCEPTED_COLLISIONS.get(a, set()) for a, _, f in collisions):
+        print("OK   no alias appears in another city's card text, except the accepted ones")
+    print(f"{'OK  ' if lookup.find('Le prince Moulay Abdallah repose-t-il au mausolée ?')[0] is None else 'FAIL'} "
+          f"'moulay abdallah' no longer moves a question to el-jadida")
     cases = [   # (question, expected city)
         ("Is it true that Bab Boujloud dates from the Middle Ages?", "fes"),            # v02 (v1_a miss)
         ("Is it true that Jimi Hendrix used to sit at Café Hafa?", "tangier"),          # v13 (v1_a miss)
