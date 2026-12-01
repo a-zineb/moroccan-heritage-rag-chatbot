@@ -78,10 +78,14 @@ header p { margin: 0; flex: 1; color: var(--muted); }
 .nav-link { color: var(--accent); font-weight: 600; }
 
 /* Map page: a panel (cities, or the city's cards in leads_to order) beside the map. */
-.map-page header { max-width: none; }
+/* The body is a column (header, then main filling the rest of the screen), so the map height follows
+   the header's real height even when the header wraps on a phone. 100dvh = the visible height on
+   mobile browsers (100vh would include the area under the address bar); 100vh is the fallback. */
+.map-page { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.map-page header { max-width: none; width: 100%; }
 .map-layout {
-  max-width: none; display: flex; gap: 16px; padding-top: 0;
-  height: calc(100vh - 90px); min-height: 420px;
+  max-width: none; width: 100%; flex: 1; min-height: 0;
+  display: flex; gap: 16px; padding-top: 0;
 }
 #panel { flex: 0 0 240px; overflow-y: auto; }
 #panel h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--accent); }
@@ -91,6 +95,7 @@ header p { margin: 0; flex: 1; color: var(--muted); }
 .panel-card {
   padding: 2px 0; font: inherit; text-align: start; color: var(--accent);
   background: none; border: none; cursor: pointer; text-decoration: underline;
+  vertical-align: top;   /* the list number stays on the FIRST line of a long name */
 }
 .panel-back { display: inline-block; margin-top: 12px; }
 #panel-status { color: var(--muted); }
@@ -99,3 +104,26 @@ header p { margin: 0; flex: 1; color: var(--muted); }
 .popup { max-width: 240px; }
 .popup-city { font-size: 0.8rem; color: var(--muted); }
 .popup p { margin: 6px 0; }
+
+/* ---- Responsive: phone (about 375 px) to laptop (1440 px), never a horizontal scroll. ---- */
+img, video { max-width: 100%; }
+select { max-width: 100%; }
+
+/* Phone / narrow window: the map page stacks the panel ABOVE the map, the panel scrolls on its own
+   (at most 30% of the height) so the map keeps most of the screen. */
+@media (max-width: 700px) {
+  .map-layout { flex-direction: column; gap: 8px; padding: 0 8px 8px; }
+  #panel { flex: 0 0 auto; max-height: 30vh; max-height: 30dvh; }
+  #map { flex: 1; min-height: 260px; }
+}
+
+/* Small phones: tighter spacing, slightly smaller title; the send button keeps a usable width. */
+@media (max-width: 420px) {
+  header, main { padding: 10px; }
+  header { gap: 6px 10px; }
+  header h1 { font-size: 1.3rem; }
+  header p { flex-basis: 100%; order: 1; font-size: 0.9rem; }   /* subtitle on its own line */
+  .message.user { max-width: 92%; }
+  #send { padding: 0 12px; }
+  .star { font-size: 1.7rem; padding: 2px 6px; }               /* bigger touch targets */
+}

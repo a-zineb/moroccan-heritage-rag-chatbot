@@ -168,6 +168,12 @@ async function main() {
   }
   showStatus("");
 
+  // Set the view FIRST: Leaflet cannot draw vector layers (circle markers, the line) on a map that
+  // has no centre/zoom yet ("Cannot read properties of undefined (reading 'intersects')").
+  // City page: fit the city's cards; overview: fit everything.
+  const shown = cityParam ? cards.filter((c) => c.city === cityParam) : cards;
+  map.fitBounds(L.latLngBounds(shown.map((c) => [c.lat, c.lon])), { padding: [30, 30] });
+
   // One layer group per city: the layer control can show / hide a whole city.
   const groups = {};
   const markers = new Map();
@@ -193,10 +199,6 @@ async function main() {
   const overlays = { [t.journey]: journey };
   for (const [id, group] of Object.entries(groups)) overlays[CITIES[id] ? CITIES[id].name : id] = group;
   L.control.layers(null, overlays, { collapsed: true }).addTo(map);
-
-  // City page: fit the city's cards; overview: fit everything.
-  const shown = cityParam ? cards.filter((c) => c.city === cityParam) : cards;
-  map.fitBounds(L.latLngBounds(shown.map((c) => [c.lat, c.lon])), { padding: [30, 30] });
   fillPanel(cards, markers, map);
 }
 
