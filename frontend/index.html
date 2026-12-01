@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- GenAItext minimal chat page (Phase 6). No framework, no build tool: this file + app.js + style.css.
+     Served by the API at http://localhost:8000/ (see frontend/README.md). -->
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenAItext</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>GenAItext</h1>
+    <p id="subtitle">Guide du patrimoine marocain</p>
+    <!-- The UI language: labels change, and "ar" switches the page to right-to-left. -->
+    <label for="language" id="language-label">Langue</label>
+    <select id="language">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="ar">العربية</option>
+    </select>
+  </header>
+
+  <main>
+    <!-- Every question and answer is appended here by app.js. aria-live: screen readers read new answers. -->
+    <section id="messages" aria-live="polite"></section>
+
+    <form id="chat-form">
+      <textarea id="question" rows="2" maxlength="1000" required
+                placeholder="Posez une question sur une ville, un monument, une légende…"></textarea>
+      <button type="submit" id="send">Envoyer</button>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

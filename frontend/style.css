@@ -1,0 +1,53 @@
+/* GenAItext chat page: simple, readable, works on a phone. */
+:root {
+  --bg: #fbf8f3;
+  --text: #2b2b2b;
+  --muted: #6b6b6b;
+  --accent: #1f5f8b;       /* Chefchaouen blue */
+  --user: #e6eef5;
+  --bot: #ffffff;
+  --border: #ddd5c8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header, main { max-width: 760px; margin: 0 auto; padding: 16px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+header h1 { margin: 0; color: var(--accent); font-size: 1.6rem; }
+header p { margin: 0; flex: 1; color: var(--muted); }
+
+#messages { display: flex; flex-direction: column; gap: 12px; min-height: 40vh; }
+
+.message {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  white-space: pre-wrap;        /* keep the line breaks of the answer (lists, quoted bullets) */
+  overflow-wrap: anywhere;
+}
+.message.user { background: var(--user); align-self: flex-end; max-width: 85%; }
+.message.bot { background: var(--bot); }
+.message.error { border-color: #b3261e; color: #b3261e; }
+
+.meta { margin-top: 8px; font-size: 0.85rem; color: var(--muted); white-space: normal; }
+.sources { margin: 6px 0 0; padding-inline-start: 20px; font-size: 0.85rem; white-space: normal; }
+.sources a { color: var(--accent); }
+
+#chat-form { display: flex; gap: 8px; margin-top: 16px; }
+#question { flex: 1; padding: 10px; font: inherit; border: 1px solid var(--border); border-radius: 8px; }
+#send {
+  padding: 0 18px; font: inherit; color: #fff; background: var(--accent);
+  border: none; border-radius: 8px; cursor: pointer;
+}
+#send:disabled { opacity: 0.6; cursor: wait; }
+
+/* Arabic: the page direction is set on <html dir="rtl"> by app.js; flex and padding-inline follow it. */
+[dir="rtl"] .message.user { align-self: flex-start; }
