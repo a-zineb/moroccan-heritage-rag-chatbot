@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- GenAItext map page (Phase 6). Plain HTML/JS, no build step.
+     map.html            -> all 42 monuments, grouped by city, and the journey line Tangier -> Marrakech
+     map.html?city=fes   -> city page: zoom on one city + its cards listed in leads_to order
+     Leaflet comes from a CDN, pinned to 1.9.4, with an SRI hash: the browser refuses the file if its
+     content is not exactly the published one (a compromised CDN cannot inject code). -->
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenAItext — Carte</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="map-page">
+  <header>
+    <h1>GenAItext</h1>
+    <p id="subtitle">Carte du voyage</p>
+    <a id="chat-link" class="nav-link" href="index.html">Chat</a>
+    <label for="language" id="language-label">Langue</label>
+    <select id="language">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="ar">العربية</option>
+    </select>
+  </header>
+
+  <main class="map-layout">
+    <!-- City links (all cities) or the city's cards in leads_to order (city page). Filled by map.js. -->
+    <nav id="panel" aria-label="Villes">
+      <h2 id="panel-title"></h2>
+      <ol id="panel-list"></ol>
+      <p id="panel-status" role="status"></p>
+    </nav>
+    <div id="map" role="region" aria-label="Carte"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="map.js"></script>
+</body>
+</html>

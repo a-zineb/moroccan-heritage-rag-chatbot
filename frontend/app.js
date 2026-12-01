@@ -8,25 +8,25 @@ const API_URL = "http://localhost:8000";
 
 // Interface labels per language (the answers themselves come from the guide).
 const LABELS = {
-  fr: { rate: "Cette réponse vous a-t-elle aidé ?", star: "étoile(s)", comment: "Commentaire (facultatif)",
+  fr: { map: "Carte", rate: "Cette réponse vous a-t-elle aidé ?", star: "étoile(s)", comment: "Commentaire (facultatif)",
         sendRating: "Envoyer l'avis", thanks: "Merci pour votre avis !", ratingError: "Avis non envoyé. Réessayez.",
         subtitle: "Guide du patrimoine marocain", language: "Langue", send: "Envoyer",
         placeholder: "Posez une question sur une ville, un monument, une légende…",
         agent: "Agent", city: "Ville", sources: "Sources", thinking: "Le guide réfléchit…",
         error: "Le guide est momentanément indisponible. Réessayez dans un instant." },
-  en: { rate: "Was this answer helpful?", star: "star(s)", comment: "Comment (optional)",
+  en: { map: "Map", rate: "Was this answer helpful?", star: "star(s)", comment: "Comment (optional)",
         sendRating: "Send feedback", thanks: "Thank you for your feedback!", ratingError: "Feedback not sent. Please try again.",
         subtitle: "Guide to Moroccan heritage", language: "Language", send: "Send",
         placeholder: "Ask about a city, a monument, a legend…",
         agent: "Agent", city: "City", sources: "Sources", thinking: "The guide is thinking…",
         error: "The guide is temporarily unavailable. Please try again in a moment." },
-  es: { rate: "¿Te ha sido útil esta respuesta?", star: "estrella(s)", comment: "Comentario (opcional)",
+  es: { map: "Mapa", rate: "¿Te ha sido útil esta respuesta?", star: "estrella(s)", comment: "Comentario (opcional)",
         sendRating: "Enviar opinión", thanks: "¡Gracias por tu opinión!", ratingError: "Opinión no enviada. Inténtalo de nuevo.",
         subtitle: "Guía del patrimonio marroquí", language: "Idioma", send: "Enviar",
         placeholder: "Pregunta sobre una ciudad, un monumento, una leyenda…",
         agent: "Agente", city: "Ciudad", sources: "Fuentes", thinking: "La guía está pensando…",
         error: "La guía no está disponible en este momento. Inténtalo de nuevo." },
-  ar: { rate: "هل كانت هذه الإجابة مفيدة؟", star: "نجوم", comment: "تعليق (اختياري)",
+  ar: { map: "الخريطة", rate: "هل كانت هذه الإجابة مفيدة؟", star: "نجوم", comment: "تعليق (اختياري)",
         sendRating: "إرسال التقييم", thanks: "شكرًا على تقييمك!", ratingError: "لم يتم إرسال التقييم. حاول مرة أخرى.",
         subtitle: "دليل التراث المغربي", language: "اللغة", send: "إرسال",
         placeholder: "اسأل عن مدينة أو معلم أو أسطورة…",
@@ -56,6 +56,9 @@ function applyLanguage() {
   document.getElementById("language-label").textContent = t.language;
   sendButton.textContent = t.send;
   input.placeholder = t.placeholder;
+  const mapLink = document.getElementById("map-link");
+  mapLink.textContent = t.map;
+  mapLink.href = `map.html?lang=${encodeURIComponent(lang)}`;   // the map opens in the same language
 }
 
 // Add one message bubble. textContent (never innerHTML) for any text that comes from the user or the
@@ -237,5 +240,12 @@ input.addEventListener("keydown", (event) => {
   }
 });
 
+// Links from the map: index.html?lang=en&q=Tell%20me%20the%20story%20of%20... -> set the language and
+// PREFILL the question (not sent: the user reads it and presses Send, so no API call by surprise).
+const params = new URLSearchParams(window.location.search);
+if (LABELS[params.get("lang")]) languageSelect.value = params.get("lang");
+if (params.get("q")) input.value = params.get("q").slice(0, 1000);   // same limit as the API
+
 languageSelect.addEventListener("change", applyLanguage);
 applyLanguage();
+if (params.get("q")) input.focus();

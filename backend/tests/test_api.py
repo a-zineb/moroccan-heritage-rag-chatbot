@@ -89,7 +89,55 @@ def main() -> None:
     results.append(check("/chat still works with the frontend mounted", r.status_code == 200))
 
     results += feedback_tests()
+    results += cards_tests()
     print(f"\n{sum(results)}/{len(results)} OK")
+
+
+# Morocco's bounding box (Western Sahara included): lon -17.1..-1.0, lat 21.4..35.95.
+MOROCCO = {"lat": (21.4, 35.95), "lon": (-17.1, -1.0)}
+
+
+def cards_tests() -> list[bool]:
+    """GET /cards on the REAL knowledge base (files only: no index, no Groq)."""
+    results = []
+    client = TestClient(create_app(FakeWorkflow(), serve_frontend=False))
+    r = client.get("/cards")
+    cards = r.json()
+    results.append(check("GET /cards 200, 42 cards", r.status_code == 200 and len(cards) == 42, len(cards)))
+    results.append(check("fields exactly id/name/city/lat/lon/preview/leads_to",
+                         all(set(c) == {"id", "name", "city", "lat", "lon", "preview", "leads_to"} for c in cards)))
+    results.append(check("every card has numeric lat/lon",
+                         all(isinstance(c["lat"], float) and isinstance(c["lon"], float) for c in cards)))
+    outside = [c["id"] for c in cards if not (MOROCCO["lat"][0] <= c["lat"] <= MOROCCO["lat"][1]
+                                              and MOROCCO["lon"][0] <= c["lon"] <= MOROCCO["lon"][1])]
+    results.append(check("all cards inside Morocco's bounding box", outside == [], outside))
+    cities = {c["city"] for c in cards}
+    results.append(check("6 cities, 7 cards each", len(cities) == 6 and
+                         all(sum(c["city"] == city for c in cards) == 7 for city in cities)))
+
+    # the map draws the journey by following leads_to: it must be ONE chain through all 42 cards
+    by_id = {c["id"]: c for c in cards}
+    targets = {c["leads_to"] for c in cards if c["leads_to"]}
+    starts = [i for i in by_id if i not in targets]
+    chain, seen = [], set()
+    current = starts[0] if len(starts) == 1 else None
+    while current and current not in seen:
+        seen.add(current)
+        chain.append(current)
+        current = by_id[current]["leads_to"]
+    results.append(check("leads_to = one chain medina-tanger -> jardin-majorelle covering 42 cards",
+                         starts == ["medina-tanger"] and len(chain) == 42 and chain[-1] == "jardin-majorelle",
+                         (starts, len(chain))))
+    results.append(check("every leads_to points to an existing card", targets <= set(by_id), targets - set(by_id)))
+
+    with_ui = TestClient(create_app(FakeWorkflow()))
+    r = with_ui.get("/map.html")
+    results.append(check("GET /map.html served", r.status_code == 200 and "leaflet" in r.text.lower(), r.status_code))
+    results.append(check("Leaflet pinned + SRI", "leaflet@1.9.4" in r.text and r.text.count('integrity="sha256-') == 2
+                         and r.text.count('crossorigin=""') == 2))
+    r = with_ui.get("/cards")
+    results.append(check("/cards still works with the frontend mounted", r.status_code == 200 and len(r.json()) == 42))
+    return results
 
 
 def feedback_tests() -> list[bool]:

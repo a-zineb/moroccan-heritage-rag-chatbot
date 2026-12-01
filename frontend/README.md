@@ -1,7 +1,8 @@
 # GenAItext frontend (minimal, Phase 6)
 
 A plain chat page: `index.html` + `app.js` + `style.css`. No framework, no build step.
-(The full React + Vite + Leaflet frontend from the plan is still to do; this page is for testing the API.)
+Decision (reviewer, 2026-12-01): we keep this plain page, no React, no npm, no build step;
+libraries only from a CDN with a pinned version and an SRI hash.
 
 ## Run it
 
@@ -32,6 +33,24 @@ open http://localhost:5173/ — CORS allows any `localhost` port.
   is used only if the coordinator fails.
 - Every text from the API is inserted with `textContent` (never `innerHTML`), and only `http(s)`
   links are clickable.
+
+## Rating (POST /feedback)
+
+Under each answer: 1-5 stars, an optional comment, a "send" button, then a "thanks" line. The page
+sends `{"question_id", "rating", "comment"}`; `question_id` comes from the `/chat` answer. Ratings are
+stored in `data/logs/feedback.db` (ignored by git). Mean rating per agent, from `genaitextackend`:
+`python -m app.db.feedback`.
+
+## Map page (`map.html`)
+
+- http://localhost:8000/map.html: the 42 monuments (one colour per city, a layer control to show/hide
+  a city) and the journey line Tangier → Marrakech, drawn by following `leads_to`.
+- http://localhost:8000/map.html?city=fes: city page, zoomed on the city, cards listed in `leads_to` order
+  (city ids: tangier, chefchaouen, fes, rabat-sale, el-jadida, marrakech). `&lang=en|es|ar` sets the language.
+- A popup shows the name + the French preview + an "Ask about it" link: it opens the chat page with
+  the question **prefilled, not sent** (`index.html?q=...`).
+- Leaflet 1.9.4 from unpkg with an SRI hash; tiles from OpenStreetMap (attribution bottom right).
+  The map needs internet access (CDN + tiles); the API data (`GET /cards`) is local.
 
 ## Check that the API runs (without the browser)
 

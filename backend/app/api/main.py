@@ -4,6 +4,7 @@
                  -> {"answer", "agent", "city", "sources": [{"id", "title", "url"}], "question_id"}
     POST /feedback {"question_id": "...", "rating": 1-5, "comment": "..." (optional, <= 1000 chars)}
                  -> {"status": "ok"} | 404 if question_id was never issued by /chat
+    GET  /cards  -> [{"id", "name", "city", "lat", "lon", "preview", "leads_to"}] for every card (the map)
     GET  /health -> {"status": "ok", "workflow_loaded": bool}
     GET  /       -> frontend/index.html (same origin as the API, so the page needs no CORS)
 
@@ -21,6 +22,8 @@ Design choices (to defend):
 - Feedback: every /chat answer gets a random question_id (uuid4), recorded in data/logs/feedback.db
   with the agent and city only (no question text, no IP). /feedback stores the rating for that id
   (app/db/feedback.py). If recording the id fails, the user still gets the answer (rating then 404s).
+- /cards reads the card files (front matter only is sent; no Groq, no index), once, then keeps them in
+  memory. The map draws the journey by following leads_to, so the order of the list does not matter.
 - Errors: an unexpected exception returns a generic 500 message; the raw error (which could contain a
   Groq body) is never sent to the browser, only its type is printed in the server console.
 
@@ -63,11 +66,31 @@ class ChatResponse(BaseModel):
     question_id: str
 
 
+class CardOut(BaseModel):
+    id: str
+    name: str
+    city: str
+    lat: float
+    lon: float
+    preview: str          # French, as written in the card
+    leads_to: str | None  # next card id on the journey (None for the last card)
+
+
 class FeedbackRequest(BaseModel):
     # pattern = a uuid4 hex as issued by /chat: anything else is a 422 before touching the database
     question_id: str = Field(pattern=r"^[0-9a-f]{32}$")
     rating: int = Field(ge=1, le=5)
     comment: str | None = Field(default=None, max_length=1000)
+
+
+def load_card_list() -> list[CardOut]:
+    from app.kb.loader import load_cards
+    cards, errors = load_cards()
+    if errors:                     # same rule as the loader: an invalid card is reported, not served
+        print(f"[api] /cards: {len(errors)} card file(s) rejected by the loader")
+    return [CardOut(id=c.meta.id, name=c.meta.name, city=c.meta.city, lat=c.meta.latitude,
+                    lon=c.meta.longitude, preview=c.meta.preview, leads_to=c.meta.leads_to)
+            for c in sorted(cards, key=lambda c: c.meta.id)]
 
 
 def create_app(workflow=None, serve_frontend: bool = True, feedback_db: Path = DEFAULT_DB) -> FastAPI:
@@ -83,6 +106,14 @@ def create_app(workflow=None, serve_frontend: bool = True, feedback_db: Path = D
             from app.graph.workflow import Workflow   # heavy: model + index, loaded on first use
             holder["workflow"] = Workflow()
         return holder["workflow"]
+
+    card_cache: list[CardOut] = []
+
+    @app.get("/cards", response_model=list[CardOut])
+    def cards() -> list[CardOut]:
+        if not card_cache:         # read the 42 files on the first call only
+            card_cache.extend(load_card_list())
+        return card_cache
 
     @app.get("/health")
     def health() -> dict:

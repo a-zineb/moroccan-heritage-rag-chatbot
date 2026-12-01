@@ -73,3 +73,29 @@ header p { margin: 0; flex: 1; color: var(--muted); }
 .rating-send:disabled { opacity: 0.5; cursor: default; }
 .rating-status { font-size: 0.85rem; color: #b3261e; }
 .rating-thanks { font-size: 0.9rem; color: var(--accent); }
+
+/* Navigation link between the chat page and the map page. */
+.nav-link { color: var(--accent); font-weight: 600; }
+
+/* Map page: a panel (cities, or the city's cards in leads_to order) beside the map. */
+.map-page header { max-width: none; }
+.map-layout {
+  max-width: none; display: flex; gap: 16px; padding-top: 0;
+  height: calc(100vh - 90px); min-height: 420px;
+}
+#panel { flex: 0 0 240px; overflow-y: auto; }
+#panel h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--accent); }
+#panel ol { margin: 0; padding-inline-start: 22px; }
+#panel li { margin: 4px 0; }
+#panel a { color: var(--accent); }
+.panel-card {
+  padding: 2px 0; font: inherit; text-align: start; color: var(--accent);
+  background: none; border: none; cursor: pointer; text-decoration: underline;
+}
+.panel-back { display: inline-block; margin-top: 12px; }
+#panel-status { color: var(--muted); }
+#map { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 10px; }
+
+.popup { max-width: 240px; }
+.popup-city { font-size: 0.8rem; color: var(--muted); }
+.popup p { margin: 6px 0; }
