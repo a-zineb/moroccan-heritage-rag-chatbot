@@ -23,10 +23,12 @@ class FakeWorkflow:
     """Records what the API passed, returns a fixed workflow result."""
     def __init__(self, fail: bool = False, routing=True, journey=None):
         self.calls, self.fail, self.routing = [], fail, routing
+        self.sessions = []                # session_id passed by the API (memory)
         self.journey = journey or {}      # {"bridge": ..., "next": {...}} as the real workflow adds them
 
-    def run(self, question, default_language="fr"):
+    def run(self, question, default_language="fr", session_id=None):
         self.calls.append((question, default_language))
+        self.sessions.append(session_id)
         if self.fail:
             raise RuntimeError("Groq HTTP 500 org_SECRET raw body")   # must never reach the client
         return {"text": "Réponse de test", "agent": "raconter",
@@ -90,10 +92,32 @@ def main() -> None:
     r = with_ui.post("/chat", json={"question": "x"})
     results.append(check("/chat still works with the frontend mounted", r.status_code == 200))
 
+    results += session_tests()
     results += feedback_tests()
     results += cards_tests()
     results += journey_tests()
     print(f"\n{sum(results)}/{len(results)} OK")
+
+
+def session_tests() -> list[bool]:
+    """Conversation memory: /chat passes the page's session_id to the workflow, never echoes or stores it."""
+    results = []
+    wf = FakeWorkflow()
+    db_name = "feedback_session.db"
+    client = TestClient(create_app(wf, serve_frontend=False, db_name=db_name))
+    sid = "0123456789abcdef0123456789abcdef"
+    r = client.post("/chat", json={"question": "Et l'entrée ?", "session_id": sid})
+    results.append(check("session_id passed to the workflow", r.status_code == 200 and wf.sessions[-1] == sid,
+                         wf.sessions[-1:]))
+    results.append(check("session_id not echoed in the response", sid not in r.text))
+    client.post("/chat", json={"question": "x"})
+    results.append(check("no session_id -> None", wf.sessions[-1] is None))
+    for label, bad in [("too short", "abc"), ("uppercase", sid.upper()), ("with dashes", "0123-" + sid[5:]),
+                       ("not a string", 123)]:
+        r = client.post("/chat", json={"question": "x", "session_id": bad})
+        results.append(check(f"422 session_id {label}", r.status_code == 422, r.status_code))
+    results.append(check("session_id not stored in feedback.db", sid.encode() not in (TMP / db_name).read_bytes()))
+    return results
 
 
 def journey_tests() -> list[bool]:

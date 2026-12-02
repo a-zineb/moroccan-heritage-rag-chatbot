@@ -1,6 +1,7 @@
 """GenAItext HTTP API (Phase 6): the workflow behind two routes, plus the static frontend.
 
-    POST /chat   {"question": "...", "language": "fr"|"en"|"es"|"ar" (optional)}
+    POST /chat   {"question": "...", "language": "fr"|"en"|"es"|"ar" (optional),
+                  "session_id": 32 hex chars (optional, conversation memory)}
                  -> {"answer", "agent", "city", "sources": [{"id", "title", "url"}], "question_id",
                      "next": {"id", "name", "bridge"} | null}
     POST /feedback {"question_id": "...", "rating": 1-5, "comment": "..." (optional, <= 1000 chars)}
@@ -28,6 +29,10 @@ Design choices (to defend):
   card. The page shows the bridge and a button that PREFILLS the next question (never sends it).
 - /cards reads the card files (front matter only is sent; no Groq, no index), once, then keeps them in
   memory. The map draws the journey by following leads_to, so the order of the list does not matter.
+- Conversation memory v1 (docs/memory_design.md): the page sends a random session_id (uuid4 hex, kept in a
+  JS variable only). The Workflow keeps, per session, the last answered turn's city / card / agent / language
+  in process memory (30 min, 1000 sessions, lost on restart). The id is never stored in a file: the routing
+  log keeps a hash, feedback.db nothing. Without a session_id nothing is remembered.
 - Errors: an unexpected exception returns a generic 500 message; the raw error (which could contain a
   Groq body) is never sent to the browser, only its type is printed in the server console.
 
@@ -54,6 +59,8 @@ LOCALHOST_ORIGINS = r"^http://(localhost|127\.0\.0\.1)(:\d+)?$"
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
     language: Literal["fr", "en", "es", "ar"] | None = None
+    # memory: a uuid4 hex made by the page; anything else is a 422 (same pattern as question_id)
+    session_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
 
 
 class Source(BaseModel):
@@ -137,7 +144,8 @@ def create_app(workflow=None, serve_frontend: bool = True, feedback_db: Path = D
             raise HTTPException(status_code=422, detail="empty question")
         try:
             with lock:                     # one question at a time (Qdrant local: one client)
-                r = get_workflow().run(question, default_language=req.language or "fr")
+                r = get_workflow().run(question, default_language=req.language or "fr",
+                                       session_id=req.session_id)
         except Exception as e:             # never send the raw error to the browser
             print(f"[api] /chat failed: {type(e).__name__}")
             raise HTTPException(status_code=500, detail="The guide is temporarily unavailable.") from None
