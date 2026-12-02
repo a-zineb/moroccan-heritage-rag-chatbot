@@ -33,6 +33,15 @@ class Story:
     context: str          # the exact CONTEXT the model saw ("" on an empty-hits refusal)
     bridge: str | None    # the NEXT STOP text the model saw
     raw_text: str         # the model's answer before any cleanup ("" when no API call was made)
+    inherited_card: bool = False   # memory: the main card is the previous turn's card (pick_main_card)
+
+
+def pick_main_card(hits: list[Hit], preferred: str | None = None) -> tuple[str, bool]:
+    """Conversation memory (docs/memory_design.md, point 3): the previous turn's card is the main card
+    ONLY if it is among the retrieval hits (the top-5); otherwise the normal V1 rule. -> (card_id, inherited)"""
+    if preferred and preferred in {h.card_id for h in hits}:
+        return preferred, True
+    return Raconter._main_card(hits), False
 
 
 class Raconter:
@@ -79,13 +88,15 @@ class Raconter:
                      context=context, bridge=bridge, raw_text=raw_text)
 
     def run(self, question: str, language: str = "fr",
-            city: str | None = None, k: int = 5, bm25_weight: float = 1.0) -> Story:
+            city: str | None = None, k: int = 5, bm25_weight: float = 1.0,
+            preferred_card: str | None = None) -> Story:
         hits = self.retriever.search(question, k=k, city=city, bm25_weight=bm25_weight)
         if not hits:
             return self._refusal(language, chunk_ids=[], hit_ids=[], usage={},
                                  context="", bridge=None, raw_text="")
 
-        main = self.cards[self._main_card(hits)].meta
+        main_id, inherited = pick_main_card(hits, preferred_card)
+        main = self.cards[main_id].meta
         chunks = self.card_chunks[main.id]
         context, sources = self._build_context(chunks)
         bridge = main.bridge
@@ -104,9 +115,11 @@ class Raconter:
         text = SPACED_TAG.sub(
             lambda m: "[" + ", ".join(t.strip() for t in m.group(1).split(",")) + "]", text)
         if NO_ANSWER in text:
-            return self._refusal(language, chunk_ids=[c.id for c in chunks],
-                                 hit_ids=[h.chunk_id for h in hits], usage=r.usage,
-                                 context=context, bridge=bridge, raw_text=r.text)
+            refusal = self._refusal(language, chunk_ids=[c.id for c in chunks],
+                                    hit_ids=[h.chunk_id for h in hits], usage=r.usage,
+                                    context=context, bridge=bridge, raw_text=r.text)
+            refusal.inherited_card = inherited
+            return refusal
 
         stray = STRAY_TAG.findall(text)
         if stray:
@@ -121,7 +134,7 @@ class Raconter:
         return Story(text=text, answered=True, sources=[s for s in sources if s["id"] in cited],
                      card_id=main.id, chunk_ids=[c.id for c in chunks],
                      hit_ids=[h.chunk_id for h in hits], usage=r.usage,
-                     context=context, bridge=bridge, raw_text=r.text)
+                     context=context, bridge=bridge, raw_text=r.text, inherited_card=inherited)
 
 
 if __name__ == "__main__":

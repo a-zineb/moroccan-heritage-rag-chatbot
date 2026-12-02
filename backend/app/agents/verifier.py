@@ -19,7 +19,7 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, ValidationError
 
-from app.agents.raconter import LANGUAGES, Raconter
+from app.agents.raconter import LANGUAGES, Raconter, pick_main_card
 from app.kb.loader import load_cards
 from app.llm.client import MODEL_COORDINATOR, LLMError, chat
 from app.rag.chunker import Chunk, chunk_card
@@ -59,6 +59,7 @@ class VerifyResult:
     finish_reason: str | None
     context: str                 # exactly what the model saw
     raw_text: str
+    inherited_card: bool = False   # memory: the checked card is the previous turn's card (pick_main_card)
 
 
 def build_answer(verdict: str, language: str, quoted: list[str], messages: dict) -> str:
@@ -137,14 +138,14 @@ class Verifier:
                             verdict="not_in_sources", evidence=[], sources=[], **kw)
 
     def run(self, question: str, language: str = "fr", city: str | None = None,
-            k: int = 5, bm25_weight: float = 1.0) -> VerifyResult:
+            k: int = 5, bm25_weight: float = 1.0, preferred_card: str | None = None) -> VerifyResult:
         language = self._lang(language)
         hits = self.retriever.search(question, k=k, city=city, bm25_weight=bm25_weight)
         if not hits:                                                     # no LLM call
             return self._not_in_sources(language, model_verdict=None, model_evidence=[], flags=[],
                                         downgrade_reason=None, card_id=None, hit_ids=[], usage={},
                                         finish_reason=None, context="", raw_text="")
-        card_id = Raconter._main_card(hits)
+        card_id, inherited = pick_main_card(hits, preferred_card)   # V1 unless memory's card is in the hits
         chunks = self.card_chunks[card_id]
         section_of = {ch.id: ch.section for ch in chunks}
         context = self._build_context(card_id)
@@ -167,7 +168,8 @@ class Verifier:
         common = dict(model_verdict=a.verdict, model_evidence=model_evidence,
                       flags=["inconsistent_verdict"] if why else [], downgrade_reason=why,
                       card_id=card_id, hit_ids=[h.chunk_id for h in hits], usage=r.usage,
-                      finish_reason=r.finish_reason, context=context, raw_text=r.text)
+                      finish_reason=r.finish_reason, context=context, raw_text=r.text,
+                      inherited_card=inherited)
         if why:
             print(f"[verifier] inconsistent_verdict on {card_id}: {why}")
         if final == "not_in_sources":
