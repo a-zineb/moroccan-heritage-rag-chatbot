@@ -1,3 +1,6 @@
+# Unpinned list of direct dependencies. For a clean install use requirements.lock.txt (exact versions):
+# on 2026-12-02 an install from this file pulled grpcio 1.86.0 (via qdrant-client), blocked by Windows
+# Application Control (cygrpc DLL); the lock pins the working venv's grpcio 1.85.1.
 httpx
 python-dotenv
 numpy

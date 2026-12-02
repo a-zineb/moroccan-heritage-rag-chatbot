@@ -242,8 +242,17 @@ Windows, Python 3.12. From `genaitext`:
 ```powershell
 python -m venv venv
 venv\Scripts\activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.lock.txt
 ```
+
+Use the **lock file**, not `requirements.txt`. `requirements.txt` lists the direct dependencies without versions;
+on 2026-12-02 a fresh install from it pulled grpcio 1.86.0 (a dependency of qdrant-client), whose `cygrpc` DLL
+is blocked by Windows Application Control on the development machine, so the retriever (and `/chat`) could not
+start. `requirements.lock.txt` (reviewer decision 2026-12-02) pins the 46 packages of the working project venv
+(`pip freeze`, filtered to the dependency closure of `requirements.txt`), including grpcio 1.85.1. Proof: a new
+venv outside the repo, installed from the lock in 23 s, passed every offline suite listed below (comparer 46/46,
+planifier 29/29, eval_memory 45/45, API 61/61, …). Whether the block depends on the version or on the folder is not
+proven.
 
 Create `genaitext\.env` with `GROQ_API_KEY=...` (never commit it). Then, from `genaitext\backend`:
 
@@ -258,4 +267,8 @@ Open http://localhost:8000/ (chat) or http://localhost:8000/map.html (map). Only
 `python -m app.graph.workflow --offline`, `python -m app.agents.comparer --offline`,
 `python -m app.memory.session_store`, `python -m scripts.eval_memory --offline`
 (offline tests behind the dead proxy: `$env:HTTPS_PROXY = "http://127.0.0.1:9"` first).
-A clean-venv install has not been tested since `langgraph` was removed (CLAUDE.md §4 Phase 7: pre-demo check).
+Full offline list run for the clean-install proof: `app.kb.loader`, `app.agents.city_lookup`,
+`app.memory.session_store`, `app.graph.workflow --offline`, `app.agents.comparer --offline`,
+`app.agents.planifier --offline`, `app.agents.verifier --offline`, `scripts.eval_comparer --offline`,
+`scripts.eval_planifier --offline`, `scripts.eval_memory --offline`, `tests.test_api` (all pass, 2026-12-02).
+Not run from the clean venv: `build_index` (it rewrites `data/index/`) and the workflow with Groq.
