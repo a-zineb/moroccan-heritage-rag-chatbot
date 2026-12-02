@@ -19,6 +19,12 @@ Maj + Entrée pour aller à la ligne). Une seule question à la fois.
 
 Sous chaque réponse : l'agent qui a répondu, la ville, et les **sources** (liens à ouvrir pour vérifier).
 
+**Questions de suite.** Le guide se souvient du **lieu** de la dernière réponse (pas de vos phrases) pendant
+30 minutes. Après « Raconte-moi Bab Boujloud », vous pouvez demander « Et c'est gratuit ? » sans répéter le
+nom. Si vous nommez un autre lieu ou une autre ville, le guide passe à ce lieu. Le bouton
+**« Nouvelle conversation »** (en haut) efface la conversation : le guide oublie le lieu précédent.
+Recharger la page fait la même chose.
+
 ## 3. Les 4 langues
 
 Choisissez **Français, English, Español ou العربية** en haut à droite. L'arabe affiche la page de droite
@@ -47,6 +53,11 @@ envoyée que si vous cliquez sur Envoyer.
   question déjà écrite, non envoyée) et **« Prochaine étape »** (déplace la carte vers le lieu suivant).
 - À gauche, cliquez sur une ville pour voir ses lieux dans l'ordre du voyage.
 - Le bouton en haut à droite de la carte affiche ou cache une ville ou la ligne du voyage.
+- La ligne du voyage se dessine ville par ville à l'ouverture (environ 7 secondes) ; **« Revoir le voyage »**
+  (à gauche) la redessine. Si votre système demande de réduire les animations, elle s'affiche d'un coup.
+- Passez la souris sur un point : nom et courte présentation.
+- Trois lieux de Rabat (Chellah, Kasbah des Oudayas, Tour Hassan) ont une **photo** ; son auteur et sa
+  licence sont écrits sous la photo dans la fenêtre du lieu.
 
 ## 6. Noter une réponse
 
@@ -59,7 +70,8 @@ Sous chaque réponse : cliquez de 1 à 5 étoiles, ajoutez un commentaire si vou
 - Il n'a **pas de prix ni d'horaires en temps réel** : ce sont ceux des fiches, avec leur date de
   vérification. **Vérifiez sur place** avant de vous déplacer.
 - Il compare **deux lieux** à la fois, pas deux villes.
-- Il ne se souvient pas de la conversation : chaque question est traitée seule.
+- Sa mémoire est courte : seulement le lieu de la **dernière** réponse, pendant 30 minutes. Il ne comprend
+  pas « l'autre » ou « le premier ». Si le guide redémarre, il oublie tout.
 - La carte a besoin d'Internet.
 
 ## 8. Vie privée : ce qui est enregistré
@@ -68,4 +80,7 @@ Sous chaque réponse : cliquez de 1 à 5 étoiles, ajoutez un commentaire si vou
   routage), sans les réponses. Elles ne sont envoyées qu'au service d'IA qui produit les réponses (Groq).
 - **Vos notes** : un numéro au hasard, l'agent, la ville, la note et votre commentaire. **Pas** le texte
   de la question, **pas** votre adresse IP, pas de nom ni de compte.
+- **La mémoire de conversation** garde seulement, dans la mémoire du programme (aucun fichier) : la ville,
+  le lieu, l'agent et la langue de la dernière réponse, 30 minutes au plus. Le journal garde un code
+  dérivé du numéro de conversation, jamais le numéro lui-même.
 - N'écrivez pas d'informations personnelles dans vos questions ou commentaires.

@@ -19,6 +19,11 @@ new line). One question at a time.
 
 Under each answer: the agent that answered, the city, and the **sources** (links you can open to check).
 
+**Follow-up questions.** The guide remembers the **place** of its last answer (not your words) for 30
+minutes. After "Tell me about Bab Boujloud", you can ask "And is it free?" without repeating the name. If you
+name another place or city, the guide moves to it. The **"New conversation"** button (at the top) clears the
+conversation: the guide forgets the previous place. Reloading the page does the same.
+
 ## 3. The 4 languages
 
 Choose **Français, English, Español or العربية** at the top right. Arabic shows the page right to left.
@@ -47,6 +52,11 @@ you click Send.
   not sent) and **"Next stop"** (moves the map to the next place).
 - On the left, click a city to see its places in journey order.
 - The button at the top right of the map shows or hides a city or the journey line.
+- The journey line is drawn city by city when the map opens (about 7 seconds); **"Replay the journey"** (on
+  the left) draws it again. If your system asks to reduce motion, it appears at once.
+- Hover over a dot: name and short description.
+- Three places in Rabat (Chellah, Kasbah of the Udayas, Hassan Tower) have a **photo**; its author and
+  license are written under the photo in the place's window.
 
 ## 6. Rating an answer
 
@@ -59,7 +69,8 @@ message appears. You can change your rating: the last one replaces the previous 
 - It has **no live prices or opening hours**: they come from the cards, with the date they were checked.
   **Check on site** before you go.
 - It compares **two places** at a time, not two cities.
-- It does not remember the conversation: each question is handled on its own.
+- Its memory is short: only the place of the **last** answer, for 30 minutes. It does not understand
+  "the other one" or "the first one". If the guide restarts, it forgets everything.
 - The map needs an internet connection.
 
 ## 8. Privacy: what is stored
@@ -68,4 +79,7 @@ message appears. You can change your rating: the last one replaces the previous 
   without the answers. They are only sent to the AI service that produces the answers (Groq).
 - **Your ratings**: a random number, the agent, the city, the rating and your comment. **Not** the question
   text, **not** your IP address, no name or account.
+- **Conversation memory** keeps only, in the program's memory (no file): the city, place, agent and
+  language of the last answer, for 30 minutes at most. The log keeps a code derived from the conversation
+  number, never the number itself.
 - Please don't write personal information in your questions or comments.
