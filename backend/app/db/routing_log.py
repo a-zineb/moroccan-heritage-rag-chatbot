@@ -76,6 +76,9 @@ def to_record(result: dict) -> dict:
         "compare_model_cards": result.get("compare_model_cards", []),  # JSONL only: comparer
         "aspect_missing": result.get("aspect_missing", []),     # JSONL only: comparer
         "comparer_flags": result.get("comparer_flags", []),     # JSONL only: comparer
+        "session_hash": result.get("session_hash"),             # JSONL only: memory (hash, never the id)
+        "inherited_city": result.get("inherited_city", False), # JSONL only: memory
+        "inherited_card": result.get("inherited_card", False), # JSONL only: memory
         "latency_s": result["latency_s"],
         "coordinator_prompt_sha": result["coordinator_prompt_sha"],
         "raconter_prompt_sha": result["raconter_prompt_sha"],

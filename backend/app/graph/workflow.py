@@ -22,6 +22,7 @@ from app.agents.verifier import Verifier
 from app.db.routing_log import RoutingLogger
 from app.kb.loader import load_cards
 from app.llm.client import LLMError
+from app.memory.session_store import SessionStore, session_hash
 from app.rag.retriever import bm25_weight_for
 
 MESSAGES_PATH = Path(__file__).resolve().parents[1] / "prompts" / "messages.yaml"
@@ -50,6 +51,11 @@ class State(TypedDict, total=False):
     default_language: str
     routing: Routing | None   # None when the coordinator failed (city already corrected by city_lookup)
     city_override: dict | None  # {"from", "to", "cards"} when a card name in the question changed the city
+    session_id: str | None      # memory: chat session (never logged; the log keeps session_hash)
+    named_cards: list[str]      # memory: cards city_lookup found in the question (a named card never inherits)
+    inherited_city: bool        # memory: the city came from the session's previous answered turn
+    inherited_card: bool        # memory: raconter/verifier main card = the previous turn's card (in the top-5)
+    preferred_card: str | None  # memory: the previous turn's card, offered to raconter/verifier
     chosen_agent: str         # what choose_agent() asked for (C2PCT phase + MVP redirects)
     agent: str                # what actually ran
     fallbacks: list[str]      # low_confidence, agent_not_built, coordinator_error, agent_error
@@ -91,7 +97,7 @@ class Workflow:
     def __init__(self, coordinator: Coordinator | None = None, raconter: Raconter | None = None,
                  logger: RoutingLogger | None = None, filtrer: Filtrer | None = None,
                  verifier: Verifier | None = None, planifier: Planifier | None = None,
-                 comparer: Comparer | None = None):
+                 comparer: Comparer | None = None, memory: SessionStore | None = None):
         self.coordinator = coordinator or Coordinator()
         self.raconter = raconter or Raconter()
         self.filtrer = filtrer or Filtrer()
@@ -100,6 +106,8 @@ class Workflow:
         self.planifier = planifier or Planifier()   # reads the cards only: no retriever, no index
         self.comparer = comparer or Comparer()      # reads the cards only: no retriever, no index
         self.logger = logger or RoutingLogger()
+        # "is not None": an EMPTY store is falsy (__len__ == 0), so "memory or ..." would replace it
+        self.memory = memory if memory is not None else SessionStore()   # memory v1: process memory only
         self.city_lookup = CityLookup()   # card name -> city (routing fix, added after the v1_a / v2 runs)
         self.cards = {c.meta.id: c for c in load_cards()[0]}   # front matter for "continue the journey"
         # read right after the agents loaded their prompts, so they describe what is running
@@ -125,7 +133,7 @@ class Workflow:
         except LLMError as e:
             return {"routing": None, "chosen_agent": "raconter", "agent": "raconter",
                     "fallbacks": state["fallbacks"] + ["coordinator_error"],
-                    "errors": state["errors"] + [str(e)]}
+                    "errors": state["errors"] + [str(e)], "named_cards": []}
 
         # a card named in the question decides the city (all named cards in one city), not the model
         override = None
@@ -143,7 +151,42 @@ class Workflow:
             agent = "raconter"
             fallbacks.append("agent_not_built")
         return {"routing": routing, "chosen_agent": chosen, "agent": agent, "fallbacks": fallbacks,
-                "city_override": override}
+                "city_override": override, "named_cards": cards}
+
+    def _inherit(self, state: State) -> dict:
+        """Conversation memory v1 (docs/memory_design.md, point 3), decided by CODE after the coordinator.
+        FOLLOW-UP = coordinator city null AND no card named (city_lookup) AND a previous answered turn in this
+        session AND phase not hors_sujet. A follow-up takes the previous city; raconter / verifier are also
+        offered the previous card (used only if it is in their top-5 hits). A coordinator error never
+        inherits (no phase to check)."""
+        none = {"inherited_city": False, "inherited_card": False, "preferred_card": None}
+        routing = state.get("routing")
+        prev = self.memory.get(state.get("session_id"))
+        if (routing is None or prev is None or routing.city is not None or state.get("named_cards")
+                or routing.phase == "hors_sujet"):
+            return none
+        out = dict(none)
+        if prev.city is not None:
+            out["routing"] = routing.model_copy(update={"city": prev.city})
+            out["inherited_city"] = True
+        if state["agent"] in ("raconter", "verifier") and prev.card_id:
+            out["preferred_card"] = prev.card_id
+        return out
+
+    def _remember(self, state: State) -> None:
+        """Store the LAST ANSWERED turn only: city, card, agent, language (no question, no answer text).
+        The city is the main card's own city when there is a card (the place decides, even if the routed city
+        was inherited or wrong), else the routed city (filtrer, planifier, comparer)."""
+        if not state.get("answered") or not state.get("session_id"):
+            return
+        routing = state.get("routing")
+        card_id = state.get("card_id")   # raconter main card / verifier checked card (answered only)
+        if card_id in self.cards:
+            city = self.cards[card_id].meta.city
+        else:
+            city = routing.city if routing else None
+        self.memory.put(state["session_id"], city=city, card_id=card_id, agent=state["agent"],
+                        language=self._language(state))
 
     def _raconter(self, state: State) -> dict:
         routing = state.get("routing")
@@ -153,7 +196,8 @@ class Workflow:
         try:
             story = self.raconter.run(state["question"], language=language,
                                       city=routing.city if routing else None,
-                                      bm25_weight=bm25_weight)
+                                      bm25_weight=bm25_weight,
+                                      preferred_card=state.get("preferred_card"))
         except LLMError as e:
             return {"text": self.messages["unavailable"][language], "answered": False,
                     "sources": [], "card_id": None, "card_ids": [],
@@ -163,7 +207,8 @@ class Workflow:
         return {"text": story.text, "answered": story.answered,
                 "sources": story.sources, "card_id": story.card_id,
                 "card_ids": [story.card_id] if story.card_id else [],
-                "bm25_weight": bm25_weight}
+                "bm25_weight": bm25_weight,
+                "inherited_card": bool(getattr(story, "inherited_card", False))}
 
     def _filtrer(self, state: State) -> dict:
         routing = state["routing"]   # never None here: a coordinator error always goes to raconter
@@ -187,7 +232,8 @@ class Workflow:
         bm25_weight = bm25_weight_for(routing.language)   # variant e, same as raconter
         try:
             v = self.verifier.run(state["question"], language=language,
-                                  city=routing.city, bm25_weight=bm25_weight)
+                                  city=routing.city, bm25_weight=bm25_weight,
+                                  preferred_card=state.get("preferred_card"))
         except LLMError as e:
             return {"text": self.messages["unavailable"][language], "answered": False,
                     "sources": [], "card_id": None, "card_ids": [],
@@ -201,7 +247,8 @@ class Workflow:
                 "verdict": v.verdict, "model_verdict": v.model_verdict,
                 "evidence": v.evidence, "model_evidence": v.model_evidence,
                 "verifier_flags": v.flags, "checked_card_id": v.card_id,
-                "bm25_weight": bm25_weight}
+                "bm25_weight": bm25_weight,
+                "inherited_card": bool(getattr(v, "inherited_card", False))}
 
     def _planifier(self, state: State) -> dict:
         routing = state["routing"]   # never None here: a coordinator error always goes to raconter
@@ -254,13 +301,17 @@ class Workflow:
             return {"bridge": None, "next": None}
         return {"bridge": card.meta.bridge, "next": {"id": nxt.meta.id, "name": nxt.meta.name}}
 
-    def run(self, question: str, default_language: str = DEFAULT_LANGUAGE) -> dict:
+    def run(self, question: str, default_language: str = DEFAULT_LANGUAGE,
+            session_id: str | None = None) -> dict:
         start = time.perf_counter()
         result: State = {"question": question, "default_language": default_language,
-                         "fallbacks": [], "errors": []}
+                         "fallbacks": [], "errors": [], "session_id": session_id}
         result.update(self._coordinate(result))              # coordinator node
+        result.update(self._inherit(result))                 # memory: code only, coordinator prompt unchanged
         result.update(self.nodes[result["agent"]](result))   # conditional edge -> agent node
         result.update(self._journey(result))                 # added AFTER the agent: Raconter.run unchanged
+        self._remember(result)                               # memory: last answered turn of this session
+        result["session_hash"] = session_hash(session_id)    # the log keeps the hash, never the id
         result["latency_s"] = round(time.perf_counter() - start, 2)
         result.update(self.prompt_shas)
         try:
@@ -396,11 +447,145 @@ def offline_router_test() -> None:
               f"override={r['city_override']} agent={r['agent']}")
 
 
+def offline_memory_test() -> int:
+    """Conversation memory with NO API call: fake coordinator, fake raconter / verifier / filtrer that apply
+    the REAL pick_main_card to fake hits; real city_lookup, real SessionStore (fake clock). -> number of FAILs."""
+    import json
+    import tempfile
+    from types import SimpleNamespace
+
+    from app.agents.raconter import pick_main_card
+
+    fails = 0
+
+    def check(ok: bool, what: str) -> None:
+        nonlocal fails
+        fails += not ok
+        print(f"{'OK  ' if ok else 'FAIL'} memory: {what}")
+
+    def routing(phase, city=None, language="fr"):
+        return Routing(phase=phase, city=city, activity=None, language=language, confidence=0.9)
+
+    fake = {"routing": None, "hits": [], "answered": True, "seen": {}}
+
+    class FakeCoordinator:
+        def classify(self, question):
+            if fake["routing"] is None:
+                raise LLMError("simulated coordinator failure")
+            return fake["routing"]
+
+    def card_agent(kind):
+        def run(question, language="fr", city=None, bm25_weight=1.0, preferred_card=None, **kw):
+            fake["seen"] = {"city": city, "preferred_card": preferred_card}
+            hits = [SimpleNamespace(card_id=c) for c in fake["hits"]]
+            card, inherited = pick_main_card(hits, preferred_card)
+            common = dict(text=kind, answered=fake["answered"], sources=[], card_id=card, inherited_card=inherited)
+            if kind == "verifier":
+                return SimpleNamespace(**common, verdict="true", model_verdict="true", evidence=[],
+                                       model_evidence=[], flags=[])
+            return SimpleNamespace(**common)
+        return run
+
+    def filtrer_run(question, language="fr", city=None, activity=None):
+        fake["seen"] = {"city": city, "preferred_card": None}
+        return SimpleNamespace(text="list", answered=True, sources=[], card_ids=[], items=[], refusal=None)
+
+    now = [0.0]
+    memory = SessionStore(clock=lambda: now[0])
+    wf = Workflow(coordinator=FakeCoordinator(),
+                  raconter=SimpleNamespace(run=card_agent("raconter"), retriever=None),
+                  verifier=SimpleNamespace(run=card_agent("verifier")),
+                  filtrer=SimpleNamespace(run=filtrer_run),
+                  logger=RoutingLogger(Path(tempfile.mkdtemp(prefix="memory_offline_"))), memory=memory)
+    A, B = "a" * 32, "b" * 32
+
+    def turn(question, rt, hits=(), session=A, answered=True):
+        fake.update(routing=rt, hits=list(hits), answered=answered)
+        return wf.run(question, session_id=session)
+
+    # 1. follow-up: city AND card inherited (raconter)
+    turn("Raconte-moi l'histoire du Chellah.", routing("raconter", "rabat-sale"), ["chellah"])
+    r = turn("Et combien coûte l'entrée ?", routing("raconter"), ["tour-hassan", "chellah"])
+    check(r["routing"].city == "rabat-sale" and r["inherited_city"] and r["inherited_card"]
+          and r["card_id"] == "chellah" and fake["seen"]["city"] == "rabat-sale",
+          f"follow-up inherits city + card (chellah in top-5, not #1): city={r['routing'].city} card={r['card_id']}")
+    # 2. previous card NOT in the hits -> normal V1 card, city still inherited
+    r = turn("Et combien coûte l'entrée ?", routing("raconter"), ["tour-hassan", "mausolee-mohammed-v"])
+    check(r["inherited_city"] and not r["inherited_card"] and r["card_id"] == "tour-hassan",
+          f"previous card not in top-5 -> V1 card: card={r['card_id']}")
+    # memory now holds tour-hassan (last answered turn)
+    # 3. a NAMED card never inherits (m08): city_lookup finds the kasbah des Oudayas
+    r = turn("Et la kasbah des Oudayas ?", routing("raconter"), ["tour-hassan", "kasbah-oudayas"])
+    check(not r["inherited_city"] and not r["inherited_card"] and fake["seen"]["preferred_card"] is None
+          and r["routing"].city == "rabat-sale" and r["card_id"] == "tour-hassan",
+          "named card (kasbah des Oudayas): nothing inherited, city from city_lookup, preferred card not offered")
+    # 4. a named CITY never inherits (coordinator city set)
+    turn("Raconte-moi la Tour Hassan.", routing("raconter", "rabat-sale"), ["tour-hassan"])
+    r = turn("Et à Fès, que voir ?", routing("raconter", "fes"), ["medina-fes"])
+    check(not r["inherited_city"] and not r["inherited_card"] and r["routing"].city == "fes",
+          "named city (fes): nothing inherited")
+    # 5. hors_sujet never inherits
+    r = turn("Quel temps fera-t-il demain à Paris ?", routing("hors_sujet"))
+    check(r["agent"] == "hors_sujet" and not r["inherited_city"] and r["routing"].city is None,
+          "hors_sujet: nothing inherited")
+    # 6. coordinator error never inherits
+    r = turn("Et l'entrée ?", None, ["medina-fes"])
+    check("coordinator_error" in r["fallbacks"] and not r["inherited_city"] and not r["inherited_card"],
+          "coordinator error: nothing inherited")
+    # 7. session isolation (m12): another session sees nothing
+    turn("Tell me about the Chellah.", routing("raconter", "rabat-sale", "en"), ["chellah"], session=A)
+    r = turn("How much is the entrance?", routing("raconter", None, "en"), ["chellah"], session=B)
+    check(not r["inherited_city"] and not r["inherited_card"] and r["routing"].city is None,
+          "new session id: nothing inherited (no leak)")
+    # 8. no session id at all: nothing stored, nothing inherited
+    before = len(memory)
+    turn("Raconte-moi le Chellah.", routing("raconter", "rabat-sale"), ["chellah"], session=None)
+    r = turn("Et l'entrée ?", routing("raconter"), ["chellah"], session=None)
+    check(len(memory) == before and not r["inherited_city"], "no session id: nothing stored or inherited")
+    # 9. filtrer -> planifier-like follow-up: only the CITY (m06 / m07 shape)
+    turn("Que peut-on visiter à Chefchaouen ?", routing("filtrer", "chefchaouen"), session=B)
+    r = turn("Lesquels sont gratuits ?", routing("filtrer"), session=B)
+    check(r["inherited_city"] and not r["inherited_card"] and fake["seen"]["city"] == "chefchaouen",
+          "filtrer follow-up: city only")
+    # 10. raconter -> verifier: card offered to the verifier (m04 shape)
+    turn("Raconte-moi la légende des grottes d'Hercule.", routing("raconter", "tangier"), ["grottes-hercule"], session=B)
+    r = turn("Est-il vrai qu'il y aurait séjourné ?", routing("verifier"), ["cap-spartel", "grottes-hercule"], session=B)
+    check(r["agent"] == "verifier" and r["inherited_card"] and r["checked_card_id"] == "grottes-hercule",
+          f"raconter -> verifier: checked card inherited ({r['checked_card_id']})")
+    # 11. an UNANSWERED turn is not stored: memory keeps the last answered one
+    turn("Raconte-moi Bab Boujloud.", routing("raconter", "fes"), ["bab-boujloud"], session=B, answered=False)
+    r = turn("Et l'entrée ?", routing("raconter"), ["grottes-hercule"], session=B)
+    check(r["routing"].city == "tangier" and r["card_id"] == "grottes-hercule",
+          "unanswered turn not remembered (still tangier / grottes-hercule)")
+    # 12. coordinator gave no city but the card is known: the card's city is remembered (fresh session C)
+    C = "c" * 32
+    turn("Tell me about the Koutoubia.", routing("raconter", None, "en"), ["koutoubia"], session=C)
+    r = turn("Is that legend true?", routing("verifier", None, "en"), ["koutoubia"], session=C)
+    check(r["routing"].city == "marrakech" and r["inherited_card"], "turn 1 without city: card's city remembered")
+    # 13. expiry: 30 min + 1 s later nothing is inherited
+    now[0] += 30 * 60 + 1
+    r = turn("Et l'entrée ?", routing("raconter"), ["koutoubia"], session=C)
+    check(not r["inherited_city"] and not r["inherited_card"], "expired after 30 min: nothing inherited")
+    # 13b. stored city = the card's city, even when the routed city was inherited (stale-city case)
+    turn("Raconte-moi la légende des grottes d'Hercule.", routing("raconter", "tangier"), ["grottes-hercule"], session=C)
+    turn("Tell me about the Koutoubia.", routing("raconter", None, "en"), ["koutoubia"], session=C)
+    check(memory.get(C).city == "marrakech", f"stored city follows the card: {memory.get(C).city}")
+    # 14. log: session hash, flags, never the id
+    lines = wf.logger.jsonl_path.read_text(encoding="utf-8").splitlines()
+    rec = json.loads(lines[1])
+    check(rec["session_hash"] == session_hash(A) and rec["inherited_city"] is True and rec["inherited_card"] is True
+          and all(A not in line and B not in line for line in lines),
+          "JSONL: session_hash + flags logged, the session id never")
+    print(f"\nworkflow memory offline: {'all OK' if not fails else f'{fails} FAIL'}")
+    return fails
+
+
 if __name__ == "__main__":
     import sys
     if "--offline" in sys.argv:
         offline_router_test()
-        sys.exit()
+        print()
+        sys.exit(1 if offline_memory_test() else 0)
 
     class _BrokenCoordinator:
         def classify(self, question: str) -> Routing:
