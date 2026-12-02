@@ -1,6 +1,6 @@
 # GenAItext: technical documentation
 
-State on 2026-12-01. GenAItext is a multilingual, multi-agent RAG chatbot about Moroccan heritage for
+State on 2026-12-02 (session 5: Comparer runs, conversation memory, map polish). GenAItext is a multilingual, multi-agent RAG chatbot about Moroccan heritage for
 tourists ("IA textuelle" module, EMSI). Every number in this document comes from `CLAUDE.md` (cited as
 "CLAUDE.md §x"), from a committed run file under `data/eval/` (cited by path), or from a commit (cited by
 id). "Not measured" means the number does not exist yet.
@@ -18,7 +18,8 @@ graph TD
     API --> WF[Workflow app/graph/workflow.py]
     WF --> CO[Coordinator gpt-oss-20b: phase, city, activity, language, confidence]
     CO --> CL[city_lookup: card name in the question overrides the city]
-    CL --> R{choose_agent}
+    CL --> MEM[memory: a follow-up inherits the previous turn's city / card, code only]
+    MEM --> R{choose_agent}
     R -->|raconter| RA[Raconter gpt-oss-120b]
     R -->|filtrer| FI[Filtrer gpt-oss-20b]
     R -->|verifier| VE[Vérifier gpt-oss-20b]
@@ -34,6 +35,7 @@ graph TD
     IDX -. built from .-> KB
     WF --> LOG[(data/logs: routing.jsonl + routing.db)]
     API --> FB[(data/logs/feedback.db)]
+    WF --> SS[(SessionStore: process memory, 30 min, 1000 sessions)]
 ```
 
 - **Request flow.** The page sends a question to `POST /chat`. The workflow calls the coordinator once,
@@ -49,6 +51,12 @@ graph TD
   Raconter (fallback `agent_not_built`). A coordinator error falls back to Raconter (`coordinator_error`).
 - **City fix** (`agents/city_lookup.py`, 0cf0003): if every card named in the question belongs to one city,
   that city replaces the coordinator's (never for hors_sujet).
+- **Conversation memory v1** (`docs/memory_design.md`; 1957e63, bd852b2, 720e0a7, 4f79fe9, da9cb48): the page
+  sends a random `session_id`; after the coordinator, CODE decides (no extra model call, coordinator prompt
+  unchanged) that a turn is a follow-up when the coordinator's city is null, no card is named, the session has an
+  answered turn and the phase is not hors_sujet. A follow-up takes the previous city; Raconter / Vérifier also
+  take the previous card if it is in their top-5 hits (`pick_main_card`). Stored per session: city (the card's
+  own city when there is a card), card, agent, language; no text; 30 min; at most 1000 sessions; lost on restart.
 - **Logs.** One record per question in `data/logs/routing.jsonl` and `routing.db` (SQLite, stdlib `sqlite3`;
   SQLAlchemy is blocked, CLAUDE.md §1.5), with the prompt SHAs of every agent.
 - **API** (`app/api/main.py`): `POST /chat`, `POST /feedback`, `GET /cards`, `GET /health`; it also serves
@@ -106,8 +114,8 @@ model failure (`LLMError`) gives a fixed "unavailable" message and the fallback 
 | Comparer | 20b, temp 0 | cards (enum of all 42 ids), aspect, profile, cities_only | C3 / C1 / C2, label rule, bullets quoted word for word, "no <aspect>" sentence, profile sentence from the front matter, no verdict | C1 fewer than 2 known places, C2 more than 2, C3 cities |
 | Hors sujet | none | — | fixed message | — |
 
-Sources: CLAUDE.md §2, §3.5-§3.9; `docs/comparer_design.md`. Décomposer is **not built** (its phase goes to
-Planifier).
+Sources: CLAUDE.md §2, §3.5-§3.9; `docs/comparer_design.md`. Décomposer is **cut** (reviewer decision
+2026-12-02, future work; its phase goes to Planifier).
 
 **Continue the journey** (9b449d0): after an answered Raconter story, the workflow adds the main card's
 `bridge` (word for word) and the next card (`leads_to`). It is added outside `Raconter.run`, so the story text
@@ -161,8 +169,9 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 | Vérifier v1 (18 q) | v1_a 15/16 scored, 2 unsupported claims, max 12.46 s | **FAIL**; v1_b skipped | `verifier_runs/v1_a.json`, `v1_a_notes.md` |
 | Vérifier v2 (13 new q) | v2_a 10/13 (FAIL), v2_b 11/13; 0 SEVERE | **not passed** (v2 kept, no v3) | `verifier_runs/v2_a.json`, `v2_b.json`, handchecks |
 | Planifier (12 q, 2 runs) | 11/11 scored each (p09 routing miss), max 2.20 s, hand check ok | **PASSED** | `planifier_runs/p1_a.json`, `p1_b.json`, handchecks |
-| Comparer | offline code tests 46/46, eval script offline 36/36 | **not measured** (no real run yet) | CLAUDE.md §3.9 |
-| Décomposer | — | **not built** | — |
+| Comparer (12 q, 2 runs, 2026-12-02) | c1_a 11/11 scored, max 3.90 s; c1_b 11/11 scored, max 4.23 s; c04 routing miss in both (phase raconter); no quota row, no retry | **pass before the hand check** (hand checks pending) | `comparer_runs/c1_a.json`, `c1_b.json`, `*_handcheck.md` |
+| Conversation memory (12 two-turn conversations, 2 runs, 2026-12-02) | m1_a 7/7 scored, 0 SEVERE, turn-2 routing misses m02, m03, m07, m11, m12, slow turn m09.t1 24.63 s (no retry); m1_b 8/8 scored, 0 SEVERE, misses m02, m03, m07, m11, slow turns m01.t2 23.14 s and m02.t1 11.19 s (no retry) | **not passed: INCONCLUSIVE in both runs** (7 and 8 scored, rule needs 11); hand checks pending | `memory_runs/m1_a.json`, `m1_b.json`, `*_handcheck.md` |
+| Décomposer | — | **cut** (2026-12-02, future work) | — |
 
 ### 6.3 System
 
@@ -170,8 +179,9 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 |---|---|---|---|
 | Latency, 172 log records (2026-11-22 → 12-01) | median 2.21 s; 15 ≥ 5 s, 12 of them 429 retry waits | — (spec target < 5 s) | CLAUDE.md §3.3 (`scripts/latency_report.py`) |
 | Latency since 2026-11-30 (64 records) | p95 3.26 s, 1 ≥ 5 s (verifier, 12.46 s) | — | CLAUDE.md §3.3 |
-| API offline tests | 48/48 | — | `tests/test_api.py`, CLAUDE.md §3.3 |
-| Layout (headless Edge) | no horizontal scroll at 375 and 1440 px | not yet checked by hand | CLAUDE.md §3.3 |
+| API offline tests | 61/61 (2026-12-02: + session_id, photos, map checks) | — | `tests/test_api.py` |
+| Memory offline tests | workflow 15/15 cases, `eval_memory --offline` 45/45, session store 12/12 (fake model outputs: test the code, not the model) | — | `app/graph/workflow.py --offline`, `scripts/eval_memory.py --offline`, `app/memory/session_store.py` |
+| Layout (headless Edge, 2026-12-02) | chat (fr, ar) and map (overview fr, Rabat-Salé ar) at 375 and 1440 px: no horizontal scroll, 43 map layers (39 circles + 3 photo markers + journey line), photo markers 40×40 | not yet checked by hand; the journey animation itself could not be observed headless | session 5 report |
 | Factual accuracy on 100 questions (spec ≥ 90%) | — | **not measured** (`eval_factual.py` not written) | CLAUDE.md §4 Phase 7 |
 | Story rating (spec ≥ 4/5) | — | **not measured** (rating collected since session 2; no user test yet) | — |
 | Testers who want to visit (spec ≥ 70%) | — | **not measured** | — |
@@ -188,6 +198,11 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 - **Web page:** every text from the API is inserted with `textContent` (no HTML injection); only http(s) links
   are clickable; Leaflet is pinned with an SRI hash; CORS allows only localhost; errors return a generic message.
 - **No surprise API calls:** map and journey links PREFILL a question, they never send it.
+- **Conversation memory:** the session id lives only in a JS variable (no browser storage, no cookie); the server
+  keeps city / card / agent / language in process memory (30 min); the routing log keeps a 12-character hash of
+  the id, never the id; `feedback.db` stores nothing about the session.
+- **Photos:** only the 3 cards whose front matter has an image with credit and license (chellah, kasbah-oudayas,
+  tour-hassan, Wikimedia Commons, CC BY-SA 3.0); the credit and license are shown under the photo.
 - **Prompt injection:** the coordinator and the selection agents have an anti-injection rule; Raconter does not
   (limitation, §8). Agents with an enum output cannot return an invented place id.
 - **No authentication:** the API is meant to run on the student's machine for the demo.
@@ -208,7 +223,14 @@ From CLAUDE.md §3.4-§3.9:
 - Two cards hold statuses to re-check before the demo (citerne-portugaise, Salé Grande Mosquée).
 - 9 cards' coordinates were never checked on a map (CLAUDE.md §4 Phase 6).
 - The map needs internet (CDN + tiles).
-- Not built: Décomposer, conversation memory.
+- Décomposer cut (future work).
+- Conversation memory: the coordinator classifies place-less follow-ups ("What are the opening hours?",
+  "¿Y cuánto cuesta?") as hors_sujet or decomposer, and the design never inherits into hors_sujet, so these
+  follow-ups get no memory (m1_a / m1_b routing misses). After a low-confidence fallback (hors_sujet, 0.4 →
+  Raconter) the story is about an unrelated card. Only one turn is remembered; "the other one" is not resolved.
+- city_lookup does not match English names that differ from the French card name ("Ben Youssef madrasa" vs
+  "Médersa Ben Youssef"); m09 passed only because the coordinator gave the city itself.
+- Single slow turns without a retry (11-25 s) appeared in the memory runs; cause not diagnosed.
 
 ## 9. Install and run
 
@@ -230,5 +252,7 @@ python -m uvicorn app.api.main:app --port 8000
 
 Open http://localhost:8000/ (chat) or http://localhost:8000/map.html (map). Only one process may open
 `data/index/` at a time. Offline tests (no API): `python -m tests.test_api`,
-`python -m app.graph.workflow --offline`, `python -m app.agents.comparer --offline`.
+`python -m app.graph.workflow --offline`, `python -m app.agents.comparer --offline`,
+`python -m app.memory.session_store`, `python -m scripts.eval_memory --offline`
+(offline tests behind the dead proxy: `$env:HTTPS_PROXY = "http://127.0.0.1:9"` first).
 A clean-venv install has not been tested since `langgraph` was removed (CLAUDE.md §4 Phase 7: pre-demo check).

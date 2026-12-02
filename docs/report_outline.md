@@ -67,8 +67,17 @@ refusals → eval rule → result → limitations. Source: `docs/technical.md` �
   CLAUDE.md §3.6, `data/eval/verifier_runs/` (incl. `v1_a_notes.md`, `v2_*_handcheck.md`).
 - 8.4 Planifier: PASSED, fixes after the runs (kept separate) → CLAUDE.md §3.7, `data/eval/planifier_runs/`.
 - 8.5 Comparer: design written before code (`docs/comparer_design.md`), label rule found by a read-only
-  check (c02), offline tests; real runs c1_a / c1_b → add when done (`data/eval/comparer_runs/`).
-- 8.6 Décomposer and memory: not built (say so).
+  check (c02), offline tests; runs c1_a 11/11 scored (max 3.90 s) and c1_b 11/11 scored (max 4.23 s), c04 a
+  routing miss in both (coordinator phase raconter) → pass before the hand check; state the hand-check result
+  once done (`data/eval/comparer_runs/c1_*.json`, `c1_*_handcheck.md`).
+- 8.6 Conversation memory v1: design before code (`docs/memory_design.md`, questions m01-m12 committed in
+  faeca97 before any code); memory decided by code after the coordinator, coordinator prompt unchanged (lesson
+  from query_fr); what is stored and for how long; results m1_a 7/7 scored and m1_b 8/8 scored, 0 SEVERE, but
+  INCONCLUSIVE in both runs (rule needs 11 scored) because the coordinator routes place-less follow-ups to
+  hors_sujet / decomposer → `data/eval/memory_runs/`, session 5 report (`data/logs/session5_report.md`).
+  Discuss: the m09 risk found offline before any run (city_lookup misses "Ben Youssef madrasa"), and the
+  falsy-store bug caught by the offline expiry test.
+- 8.7 Décomposer: cut on 2026-12-02 (deadline), future work.
 - Suggested figure: a table "model decides / code decides" across agents (the trend: less free text over time).
 
 ## 9. Evaluation method
@@ -88,7 +97,9 @@ refusals → eval rule → result → limitations. Source: `docs/technical.md` �
 ## 11. Application (API and interface)
 - Endpoints → `backend/app/api/main.py` docstring.
 - Screenshots: chat with sources + rating; map with journey line; city page; Arabic RTL; phone width.
-- "Continue the journey"; feedback storage.
+- "Continue the journey"; feedback storage; "New conversation" button (memory).
+- Map: journey line drawn city by city (about 7 s, none with reduced motion) + "Revoir le voyage"; hover
+  tooltip with the preview; photo markers for the 3 cards with a licensed image (credit and license shown).
 - Frontend decision (plain HTML/JS, CDN + SRI) and why.
 
 ## 12. Security, privacy, ethics
@@ -101,8 +112,18 @@ refusals → eval rule → result → limitations. Source: `docs/technical.md` �
 - Results → add when done (`data/logs/feedback.db`, `python -m app.db.feedback`).
 
 ## 14. Limitations and future work
-- From `docs/technical.md` §8 / CLAUDE.md §3.4-§3.9.
-- Future: Décomposer, memory, code-level check for Filtrer claims, translation for BM25, offline map.
+- Limitations: from `docs/technical.md` §8 / CLAUDE.md §3.4-§3.9 (cross-lingual BM25, Raconter
+  embellishment, Filtrer f02, Vérifier v2, memory follow-ups routed to hors_sujet, Groq daily limit).
+- Future work:
+  - Décomposer (cut for the deadline);
+  - the 100-question factual eval (`eval_factual.py`, spec ≥ 90%);
+  - user tests with 10+ testers (story rating, want-to-visit);
+  - a second source for every fact;
+  - an Arabic evaluation (routing, retrieval, answers);
+  - a 3D map and 3D monument images;
+  - an offline map (Leaflet and tiles without internet);
+  - memory v2 (follow-ups the coordinator calls hors_sujet, more than one turn);
+  - a code-level check for Filtrer claims; translation for BM25.
 
 ## 15. Conclusion
 - Answer the goal; key numbers with status; lessons learned (e.g. structured outputs + code-built answers
