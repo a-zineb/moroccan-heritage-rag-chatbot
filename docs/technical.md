@@ -1,6 +1,6 @@
 # GenAItext: technical documentation
 
-State on 2026-12-02 (session 5: Comparer runs, conversation memory, map polish). GenAItext is a multilingual, multi-agent RAG chatbot about Moroccan heritage for
+State on 2026-12-02 (after session 5: Comparer passed, conversation memory INCONCLUSIVE accepted, map polish). GenAItext is a multilingual, multi-agent RAG chatbot about Moroccan heritage for
 tourists ("IA textuelle" module, EMSI). Every number in this document comes from `CLAUDE.md` (cited as
 "CLAUDE.md §x"), from a committed run file under `data/eval/` (cited by path), or from a commit (cited by
 id). "Not measured" means the number does not exist yet.
@@ -169,8 +169,8 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 | Vérifier v1 (18 q) | v1_a 15/16 scored, 2 unsupported claims, max 12.46 s | **FAIL**; v1_b skipped | `verifier_runs/v1_a.json`, `v1_a_notes.md` |
 | Vérifier v2 (13 new q) | v2_a 10/13 (FAIL), v2_b 11/13; 0 SEVERE | **not passed** (v2 kept, no v3) | `verifier_runs/v2_a.json`, `v2_b.json`, handchecks |
 | Planifier (12 q, 2 runs) | 11/11 scored each (p09 routing miss), max 2.20 s, hand check ok | **PASSED** | `planifier_runs/p1_a.json`, `p1_b.json`, handchecks |
-| Comparer (12 q, 2 runs, 2026-12-02) | c1_a 11/11 scored, max 3.90 s; c1_b 11/11 scored, max 4.23 s; c04 routing miss in both (phase raconter); no quota row, no retry | **pass before the hand check** (hand checks pending) | `comparer_runs/c1_a.json`, `c1_b.json`, `*_handcheck.md` |
-| Conversation memory (12 two-turn conversations, 2 runs, 2026-12-02) | m1_a 7/7 scored, 0 SEVERE, turn-2 routing misses m02, m03, m07, m11, m12, slow turn m09.t1 24.63 s (no retry); m1_b 8/8 scored, 0 SEVERE, misses m02, m03, m07, m11, slow turns m01.t2 23.14 s and m02.t1 11.19 s (no retry) | **not passed: INCONCLUSIVE in both runs** (7 and 8 scored, rule needs 11); hand checks pending | `memory_runs/m1_a.json`, `m1_b.json`, `*_handcheck.md` |
+| Comparer (12 q, 2 runs, 2026-12-02) | c1_a 11/11 scored, max 3.90 s; c1_b 11/11 scored, max 4.23 s; c04 routing miss in both (phase raconter); no quota row, no retry; hand checks c1_a / c1_b: 0 unsupported claims (b25b812) | **PASSED** | `comparer_runs/c1_a.json`, `c1_b.json`, `*_handcheck.md` |
+| Conversation memory (12 two-turn conversations, 2 runs, 2026-12-02) | m1_a 7/7 scored, 0 SEVERE, turn-2 routing misses m02, m03, m07, m11, m12, slow turn m09.t1 24.63 s (no retry); m1_b 8/8 scored, 0 SEVERE, misses m02, m03, m07, m11, slow turns m01.t2 23.14 s and m02.t1 11.19 s (no retry) | **not passed: INCONCLUSIVE in both runs** (7 and 8 scored, rule needs 11); reviewer decision 2026-12-02: no rerun, INCONCLUSIVE accepted as the documented result (rule not changed after the results); hand checks pending | `memory_runs/m1_a.json`, `m1_b.json`, `*_handcheck.md` |
 | Décomposer | — | **cut** (2026-12-02, future work) | — |
 
 ### 6.3 System
@@ -228,6 +228,9 @@ From CLAUDE.md §3.4-§3.9:
   "¿Y cuánto cuesta?") as hors_sujet or decomposer, and the design never inherits into hors_sujet, so these
   follow-ups get no memory (m1_a / m1_b routing misses). After a low-confidence fallback (hors_sujet, 0.4 →
   Raconter) the story is about an unrelated card. Only one turn is remembered; "the other one" is not resolved.
+  Finding: the coordinator classifies the follow-up turn alone, without the previous turn (turn-2 routing misses
+  m02, m03, m07, m11 in both runs, m12 too in m1_a). Future work (memory v2): give the coordinator the previous
+  turn's context, measured on new questions.
 - city_lookup does not match English names that differ from the French card name ("Ben Youssef madrasa" vs
   "Médersa Ben Youssef"); m09 passed only because the coordinator gave the city itself.
 - Single slow turns without a retry (11-25 s) appeared in the memory runs; cause not diagnosed.

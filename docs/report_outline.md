@@ -68,13 +68,16 @@ refusals → eval rule → result → limitations. Source: `docs/technical.md` �
 - 8.4 Planifier: PASSED, fixes after the runs (kept separate) → CLAUDE.md §3.7, `data/eval/planifier_runs/`.
 - 8.5 Comparer: design written before code (`docs/comparer_design.md`), label rule found by a read-only
   check (c02), offline tests; runs c1_a 11/11 scored (max 3.90 s) and c1_b 11/11 scored (max 4.23 s), c04 a
-  routing miss in both (coordinator phase raconter) → pass before the hand check; state the hand-check result
-  once done (`data/eval/comparer_runs/c1_*.json`, `c1_*_handcheck.md`).
+  routing miss in both (coordinator phase raconter); hand checks 0 unsupported claims (b25b812) → **PASSED**
+  (`data/eval/comparer_runs/c1_*.json`, `c1_*_handcheck.md`).
 - 8.6 Conversation memory v1: design before code (`docs/memory_design.md`, questions m01-m12 committed in
   faeca97 before any code); memory decided by code after the coordinator, coordinator prompt unchanged (lesson
   from query_fr); what is stored and for how long; results m1_a 7/7 scored and m1_b 8/8 scored, 0 SEVERE, but
   INCONCLUSIVE in both runs (rule needs 11 scored) because the coordinator routes place-less follow-ups to
   hors_sujet / decomposer → `data/eval/memory_runs/`, session 5 report (`data/logs/session5_report.md`).
+  Reviewer decision 2026-12-02: no rerun, INCONCLUSIVE accepted as a documented result; the rule was not changed
+  after the results. Finding to explain: the coordinator classifies the follow-up without the previous turn
+  (turn-2 routing misses m02, m03, m07, m11 in both runs). Hand checks m1_a / m1_b: state the result once done.
   Discuss: the m09 risk found offline before any run (city_lookup misses "Ben Youssef madrasa"), and the
   falsy-store bug caught by the offline expiry test.
 - 8.7 Décomposer: cut on 2026-12-02 (deadline), future work.
@@ -122,7 +125,8 @@ refusals → eval rule → result → limitations. Source: `docs/technical.md` �
   - an Arabic evaluation (routing, retrieval, answers);
   - a 3D map and 3D monument images;
   - an offline map (Leaflet and tiles without internet);
-  - memory v2 (follow-ups the coordinator calls hors_sujet, more than one turn);
+  - memory v2: give the coordinator the previous turn's context (follow-ups it now calls hors_sujet /
+    decomposer), more than one turn; measured on new questions;
   - a code-level check for Filtrer claims; translation for BM25.
 
 ## 15. Conclusion
