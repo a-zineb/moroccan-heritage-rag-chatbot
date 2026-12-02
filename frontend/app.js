@@ -9,28 +9,28 @@ const API_URL = "";
 
 // Interface labels per language (the answers themselves come from the guide).
 const LABELS = {
-  fr: { journey: "Continuer le voyage →", nextStep: "Prochaine étape :", askNext: (name) => `Raconte-moi ${name}`,
+  fr: { newChat: "Nouvelle conversation", journey: "Continuer le voyage →", nextStep: "Prochaine étape :", askNext: (name) => `Raconte-moi ${name}`,
         map: "Carte", rate: "Cette réponse vous a-t-elle aidé ?", star: "étoile(s)", comment: "Commentaire (facultatif)",
         sendRating: "Envoyer l'avis", thanks: "Merci pour votre avis !", ratingError: "Avis non envoyé. Réessayez.",
         subtitle: "Guide du patrimoine marocain", language: "Langue", send: "Envoyer",
         placeholder: "Posez une question sur une ville, un monument, une légende…",
         agent: "Agent", city: "Ville", sources: "Sources", thinking: "Le guide réfléchit…",
         error: "Le guide est momentanément indisponible. Réessayez dans un instant." },
-  en: { journey: "Continue the journey →", nextStep: "Next stop:", askNext: (name) => `Tell me about ${name}`,
+  en: { newChat: "New conversation", journey: "Continue the journey →", nextStep: "Next stop:", askNext: (name) => `Tell me about ${name}`,
         map: "Map", rate: "Was this answer helpful?", star: "star(s)", comment: "Comment (optional)",
         sendRating: "Send feedback", thanks: "Thank you for your feedback!", ratingError: "Feedback not sent. Please try again.",
         subtitle: "Guide to Moroccan heritage", language: "Language", send: "Send",
         placeholder: "Ask about a city, a monument, a legend…",
         agent: "Agent", city: "City", sources: "Sources", thinking: "The guide is thinking…",
         error: "The guide is temporarily unavailable. Please try again in a moment." },
-  es: { journey: "Continuar el viaje →", nextStep: "Próxima etapa:", askNext: (name) => `Cuéntame sobre ${name}`,
+  es: { newChat: "Nueva conversación", journey: "Continuar el viaje →", nextStep: "Próxima etapa:", askNext: (name) => `Cuéntame sobre ${name}`,
         map: "Mapa", rate: "¿Te ha sido útil esta respuesta?", star: "estrella(s)", comment: "Comentario (opcional)",
         sendRating: "Enviar opinión", thanks: "¡Gracias por tu opinión!", ratingError: "Opinión no enviada. Inténtalo de nuevo.",
         subtitle: "Guía del patrimonio marroquí", language: "Idioma", send: "Enviar",
         placeholder: "Pregunta sobre una ciudad, un monumento, una leyenda…",
         agent: "Agente", city: "Ciudad", sources: "Fuentes", thinking: "La guía está pensando…",
         error: "La guía no está disponible en este momento. Inténtalo de nuevo." },
-  ar: { journey: "واصل الرحلة ←", nextStep: "المحطة التالية:", askNext: (name) => `احكِ لي عن ${name}`,
+  ar: { newChat: "محادثة جديدة", journey: "واصل الرحلة ←", nextStep: "المحطة التالية:", askNext: (name) => `احكِ لي عن ${name}`,
         map: "الخريطة", rate: "هل كانت هذه الإجابة مفيدة؟", star: "نجوم", comment: "تعليق (اختياري)",
         sendRating: "إرسال التقييم", thanks: "شكرًا على تقييمك!", ratingError: "لم يتم إرسال التقييم. حاول مرة أخرى.",
         subtitle: "دليل التراث المغربي", language: "اللغة", send: "إرسال",
@@ -39,12 +39,26 @@ const LABELS = {
         error: "الدليل غير متاح مؤقتًا. يرجى المحاولة بعد قليل." },
 };
 
+// Conversation memory (docs/memory_design.md): a random session id, 32 hex chars like a uuid4 without
+// dashes, made when the page loads and kept ONLY in this variable (no browser storage, no cookie): reloading
+// the page or pressing "New conversation" starts a new session. The server remembers, per session, only
+// the last answered turn's city and card (30 min), so "And how much is the entrance?" refers to it.
+// crypto.getRandomValues works on http pages too (crypto.randomUUID needs https or localhost).
+function newSessionId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;     // uuid version 4
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;     // uuid variant
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+let sessionId = newSessionId();
+
 // Page elements.
 const form = document.getElementById("chat-form");
 const input = document.getElementById("question");
 const sendButton = document.getElementById("send");
 const messages = document.getElementById("messages");
 const languageSelect = document.getElementById("language");
+const newChatButton = document.getElementById("new-chat");
 
 // Current UI language (sent to the API; the coordinator still detects the question's language).
 function currentLanguage() {
@@ -60,6 +74,7 @@ function applyLanguage() {
   document.getElementById("subtitle").textContent = t.subtitle;
   document.getElementById("language-label").textContent = t.language;
   sendButton.textContent = t.send;
+  newChatButton.textContent = t.newChat;
   input.placeholder = t.placeholder;
   const mapLink = document.getElementById("map-link");
   mapLink.textContent = t.map;
@@ -235,7 +250,7 @@ async function ask(question) {
     const response = await fetch(`${API_URL}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, language: currentLanguage() }),
+      body: JSON.stringify({ question, language: currentLanguage(), session_id: sessionId }),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
@@ -260,6 +275,15 @@ form.addEventListener("submit", (event) => {
   if (!question) return;
   input.value = "";
   ask(question);
+});
+
+// "New conversation": a new session id (the server's memory of the old one is no longer used) and an
+// empty message list.
+newChatButton.addEventListener("click", () => {
+  sessionId = newSessionId();
+  messages.replaceChildren();
+  input.value = "";
+  input.focus();
 });
 
 // Enter sends, Shift+Enter makes a new line.

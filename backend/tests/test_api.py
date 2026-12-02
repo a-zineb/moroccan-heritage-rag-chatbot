@@ -142,6 +142,11 @@ def journey_tests() -> list[bool]:
     js = with_ui.get("/app.js").text + with_ui.get("/map.js").text
     results.append(check("frontend: journey button + next-stop popup, no innerHTML",
                          "addJourney" in js and "nextStop" in js and "innerHTML =" not in js))
+    app_js, page = with_ui.get("/app.js").text, with_ui.get("/").text
+    results.append(check("frontend: session_id sent, kept in a variable only, New conversation button (4 languages)",
+                         "session_id: sessionId" in app_js and "localStorage" not in app_js
+                         and "sessionStorage" not in app_js and "document.cookie" not in app_js
+                         and 'id="new-chat"' in page and app_js.count("newChat:") == 4))
     return results
 
 

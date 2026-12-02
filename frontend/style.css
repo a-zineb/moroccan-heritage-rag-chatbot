@@ -76,6 +76,11 @@ header p { margin: 0; flex: 1; color: var(--muted); }
 
 /* Navigation link between the chat page and the map page. */
 .nav-link { color: var(--accent); font-weight: 600; }
+.new-chat {
+  padding: 4px 10px; font: inherit; font-size: 0.85rem; color: var(--accent);
+  background: transparent; border: 1px solid var(--accent); border-radius: 6px; cursor: pointer;
+}
+.new-chat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Map page: a panel (cities, or the city's cards in leads_to order) beside the map. */
 /* The body is a column (header, then main filling the rest of the screen), so the map height follows
