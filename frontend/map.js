@@ -16,19 +16,19 @@ const CITIES = {
 };
 
 const LABELS = {
-  fr: { nextStop: "Prochaine étape :", subtitle: "Carte du voyage", language: "Langue", chat: "Chat", cities: "Les villes du voyage",
+  fr: { replay: "Revoir le voyage", photo: "Photo :", nextStop: "Prochaine étape :", subtitle: "Carte du voyage", language: "Langue", chat: "Chat", cities: "Les villes du voyage",
         allCities: "← Toutes les villes", ask: "Poser une question", loading: "Chargement de la carte…",
         error: "Impossible de charger les monuments. L'API est-elle lancée ?",
         question: (name) => `Raconte-moi l'histoire de : ${name}`, journey: "Le voyage" },
-  en: { nextStop: "Next stop:", subtitle: "Journey map", language: "Language", chat: "Chat", cities: "Cities on the journey",
+  en: { replay: "Replay the journey", photo: "Photo:", nextStop: "Next stop:", subtitle: "Journey map", language: "Language", chat: "Chat", cities: "Cities on the journey",
         allCities: "← All cities", ask: "Ask about it", loading: "Loading the map…",
         error: "Could not load the monuments. Is the API running?",
         question: (name) => `Tell me the story of ${name}`, journey: "The journey" },
-  es: { nextStop: "Próxima etapa:", subtitle: "Mapa del viaje", language: "Idioma", chat: "Chat", cities: "Ciudades del viaje",
+  es: { replay: "Volver a ver el viaje", photo: "Foto:", nextStop: "Próxima etapa:", subtitle: "Mapa del viaje", language: "Idioma", chat: "Chat", cities: "Ciudades del viaje",
         allCities: "← Todas las ciudades", ask: "Preguntar", loading: "Cargando el mapa…",
         error: "No se pudieron cargar los monumentos. ¿Está la API en marcha?",
         question: (name) => `Cuéntame la historia de ${name}`, journey: "El viaje" },
-  ar: { nextStop: "المحطة التالية:", subtitle: "خريطة الرحلة", language: "اللغة", chat: "المحادثة", cities: "مدن الرحلة",
+  ar: { replay: "إعادة عرض الرحلة", photo: "صورة:", nextStop: "المحطة التالية:", subtitle: "خريطة الرحلة", language: "اللغة", chat: "المحادثة", cities: "مدن الرحلة",
         allCities: "← كل المدن", ask: "اسأل عنه", loading: "جارٍ تحميل الخريطة…",
         error: "تعذر تحميل المعالم. هل الخادم يعمل؟",
         question: (name) => `احكِ لي قصة ${name}`, journey: "الرحلة" },
@@ -91,6 +91,18 @@ let leafletMap = null;   // the Leaflet map, set in main()
 function popupContent(card) {
   const box = document.createElement("div");
   box.className = "popup";
+  if (card.image) {                        // licensed photo (CC BY-SA): always shown WITH its credit + license
+    const figure = document.createElement("figure");
+    figure.className = "popup-photo";
+    const img = document.createElement("img");
+    img.src = card.image;
+    img.alt = card.name;
+    img.loading = "lazy";
+    const caption = document.createElement("figcaption");
+    caption.textContent = `${t.photo} ${card.image_credit} (${card.image_license})`;
+    figure.append(img, caption);
+    box.append(figure);
+  }
   const title = document.createElement("strong");
   title.textContent = card.name;
   const city = document.createElement("div");
@@ -117,6 +129,71 @@ function popupContent(card) {
     box.append(nextStop);
   }
   return box;
+}
+
+// Hover tooltip: the name + the French preview. An ELEMENT, filled with textContent, because Leaflet
+// treats a STRING tooltip as HTML.
+function tooltipContent(card) {
+  const tip = document.createElement("span");
+  tip.className = "map-tip";
+  const name = document.createElement("strong");
+  name.textContent = card.name;
+  const preview = document.createElement("span");
+  preview.lang = "fr";
+  preview.textContent = card.preview;
+  tip.append(name, document.createElement("br"), preview);
+  return tip;
+}
+
+// Photo marker (only the cards whose front matter has a licensed image): a small round photo.
+function photoIcon(card, color) {
+  const img = document.createElement("img");
+  img.src = card.image;
+  img.alt = "";                            // decorative: the tooltip and popup give the name
+  img.className = "photo-marker-img";
+  img.style.borderColor = color;
+  return L.divIcon({ className: "photo-marker", html: img, iconSize: [40, 40], iconAnchor: [20, 20],
+                     popupAnchor: [0, -20], tooltipAnchor: [20, 0] });
+}
+
+// The journey line, drawn city by city (Tanger, then Chefchaouen, ...) in about 7 s. Each city gets
+// the same time; inside a city its points are added one by one. With "reduce motion" set in the
+// system, the whole line is drawn at once (no animation).
+const JOURNEY_MS = 7000;
+let journeyFrame = null;
+
+function reducedMotion() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function drawJourney(line, order) {
+  const points = order.map((c) => [c.lat, c.lon]);
+  if (journeyFrame !== null) cancelAnimationFrame(journeyFrame);
+  journeyFrame = null;
+  if (reducedMotion()) {
+    line.setLatLngs(points);
+    return;
+  }
+  // ends[k] = index just after the last card of the k-th city on the route
+  const ends = [];
+  order.forEach((c, i) => { if (i === order.length - 1 || order[i + 1].city !== c.city) ends.push(i + 1); });
+  const perCity = JOURNEY_MS / ends.length;
+  const start = performance.now();
+  line.setLatLngs([]);
+  const frame = (now) => {
+    const elapsed = now - start;
+    if (elapsed >= JOURNEY_MS) {
+      line.setLatLngs(points);
+      journeyFrame = null;
+      return;
+    }
+    const k = Math.floor(elapsed / perCity);
+    const from = k === 0 ? 0 : ends[k - 1];
+    const share = (elapsed - k * perCity) / perCity;
+    line.setLatLngs(points.slice(0, from + Math.max(1, Math.ceil(share * (ends[k] - from)))));
+    journeyFrame = requestAnimationFrame(frame);
+  };
+  journeyFrame = requestAnimationFrame(frame);
 }
 
 function showStatus(text) {
@@ -200,21 +277,31 @@ async function main() {
   for (const card of cards) {
     const city = CITIES[card.city] || { name: card.city, color: "#555" };
     if (!groups[card.city]) groups[card.city] = L.layerGroup().addTo(map);
-    const marker = L.circleMarker([card.lat, card.lon], {
-      radius: 8, color: "#fff", weight: 2, fillColor: city.color, fillOpacity: 0.9,
-    }).bindPopup(popupContent(card));
-    // Leaflet treats a STRING tooltip as HTML, so we give it an element whose textContent is the name
-    const tip = document.createElement("span");
-    tip.textContent = card.name;
-    marker.bindTooltip(tip);
+    const marker = (card.image
+      ? L.marker([card.lat, card.lon], { icon: photoIcon(card, city.color), alt: card.name })
+      : L.circleMarker([card.lat, card.lon], {
+          radius: 8, color: "#fff", weight: 2, fillColor: city.color, fillOpacity: 0.9,
+        })).bindPopup(popupContent(card));
+    marker.bindTooltip(tooltipContent(card));
     groups[card.city].addLayer(marker);
     markers.set(card.id, marker);
   }
 
-  // The journey: one line through all cards in leads_to order (Tangier -> ... -> Marrakech).
-  const journey = L.polyline(chainOrder(cards).map((c) => [c.lat, c.lon]), {
-    color: "#d98e04", weight: 3, opacity: 0.8, dashArray: "6 6",
-  }).addTo(map);
+  // The journey: one line through all cards in leads_to order (Tangier -> ... -> Marrakech),
+  // drawn city by city; "Replay the journey" draws it again.
+  const order = chainOrder(cards);
+  const journey = L.polyline([], { color: "#d98e04", weight: 3, opacity: 0.8, dashArray: "6 6" }).addTo(map);
+  drawJourney(journey, order);
+  const replay = document.createElement("button");
+  replay.type = "button";
+  replay.id = "replay";
+  replay.className = "replay";
+  replay.textContent = t.replay;
+  replay.addEventListener("click", () => {
+    if (!map.hasLayer(journey)) journey.addTo(map);   // the layer control may have hidden it
+    drawJourney(journey, order);
+  });
+  document.getElementById("panel").appendChild(replay);
 
   const overlays = { [t.journey]: journey };
   for (const [id, group] of Object.entries(groups)) overlays[CITIES[id] ? CITIES[id].name : id] = group;

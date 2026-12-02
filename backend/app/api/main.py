@@ -6,7 +6,9 @@
                      "next": {"id", "name", "bridge"} | null}
     POST /feedback {"question_id": "...", "rating": 1-5, "comment": "..." (optional, <= 1000 chars)}
                  -> {"status": "ok"} | 404 if question_id was never issued by /chat
-    GET  /cards  -> [{"id", "name", "city", "lat", "lon", "preview", "leads_to"}] for every card (the map)
+    GET  /cards  -> [{"id", "name", "city", "lat", "lon", "preview", "leads_to",
+                      "image", "image_credit", "image_license"}] for every card (the map)
+    GET  /images/<city>/<file> -> the licensed photos of data/images (only those named by a card)
     GET  /health -> {"status": "ok", "workflow_loaded": bool}
     GET  /       -> frontend/index.html (same origin as the API, so the page needs no CORS)
 
@@ -53,6 +55,7 @@ from pydantic import BaseModel, Field
 from app.db.feedback import DEFAULT_DB, FeedbackStore
 
 FRONTEND = Path(__file__).resolve().parents[3] / "frontend"
+IMAGES = Path(__file__).resolve().parents[3] / "data" / "images"
 LOCALHOST_ORIGINS = r"^http://(localhost|127\.0\.0\.1)(:\d+)?$"
 
 
@@ -92,6 +95,10 @@ class CardOut(BaseModel):
     lon: float
     preview: str          # French, as written in the card
     leads_to: str | None  # next card id on the journey (None for the last card)
+    # photo marker: only when the card names an image AND its credit AND its license AND the file exists
+    image: str | None = None           # URL path, e.g. /images/rabat-sale/chellah.jpg
+    image_credit: str | None = None    # author + source, shown with the photo (CC BY-SA attribution)
+    image_license: str | None = None
 
 
 class FeedbackRequest(BaseModel):
@@ -106,9 +113,17 @@ def load_card_list() -> list[CardOut]:
     cards, errors = load_cards()
     if errors:                     # same rule as the loader: an invalid card is reported, not served
         print(f"[api] /cards: {len(errors)} card file(s) rejected by the loader")
-    return [CardOut(id=c.meta.id, name=c.meta.name, city=c.meta.city, lat=c.meta.latitude,
-                    lon=c.meta.longitude, preview=c.meta.preview, leads_to=c.meta.leads_to)
-            for c in sorted(cards, key=lambda c: c.meta.id)]
+    out = []
+    for c in sorted(cards, key=lambda c: c.meta.id):
+        m = c.meta
+        photo = (m.image and m.image_credit and m.image_license and "/" not in m.image and "\\" not in m.image
+                 and (IMAGES / m.city / m.image).is_file())
+        out.append(CardOut(id=m.id, name=m.name, city=m.city, lat=m.latitude, lon=m.longitude,
+                           preview=m.preview, leads_to=m.leads_to,
+                           image=f"/images/{m.city}/{m.image}" if photo else None,
+                           image_credit=m.image_credit if photo else None,
+                           image_license=m.image_license if photo else None))
+    return out
 
 
 def create_app(workflow=None, serve_frontend: bool = True, feedback_db: Path = DEFAULT_DB) -> FastAPI:
@@ -175,6 +190,8 @@ def create_app(workflow=None, serve_frontend: bool = True, feedback_db: Path = D
             raise HTTPException(status_code=404, detail="unknown question_id")
         return {"status": "ok"}
 
+    if serve_frontend and IMAGES.is_dir():
+        app.mount("/images", StaticFiles(directory=IMAGES), name="images")   # before "/" (mounted last)
     if serve_frontend and FRONTEND.is_dir():
         # mounted LAST so /chat and /health win; html=True serves index.html at "/"
         app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")

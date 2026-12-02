@@ -147,6 +147,11 @@ def journey_tests() -> list[bool]:
                          "session_id: sessionId" in app_js and "localStorage" not in app_js
                          and "sessionStorage" not in app_js and "document.cookie" not in app_js
                          and 'id="new-chat"' in page and app_js.count("newChat:") == 4))
+    map_js = with_ui.get("/map.js").text
+    results.append(check("map: replay button (4 languages), reduced motion respected, photo credit, no innerHTML",
+                         map_js.count("replay:") == 4 and "prefers-reduced-motion: reduce" in map_js
+                         and "image_credit" in map_js and "image_license" in map_js and "innerHTML" not in map_js
+                         and "tooltipContent(card)" in map_js))
     return results
 
 
@@ -161,8 +166,20 @@ def cards_tests() -> list[bool]:
     r = client.get("/cards")
     cards = r.json()
     results.append(check("GET /cards 200, 42 cards", r.status_code == 200 and len(cards) == 42, len(cards)))
-    results.append(check("fields exactly id/name/city/lat/lon/preview/leads_to",
-                         all(set(c) == {"id", "name", "city", "lat", "lon", "preview", "leads_to"} for c in cards)))
+    results.append(check("fields exactly id/name/city/lat/lon/preview/leads_to/image/image_credit/image_license",
+                         all(set(c) == {"id", "name", "city", "lat", "lon", "preview", "leads_to", "image",
+                                        "image_credit", "image_license"} for c in cards)))
+    photos = sorted(c["id"] for c in cards if c["image"])
+    results.append(check("photo only with credit + license (the 3 Rabat cards)",
+                         photos == ["chellah", "kasbah-oudayas", "tour-hassan"]
+                         and all(c["image_credit"] and c["image_license"] for c in cards if c["image"])
+                         and all(c["image_credit"] is None for c in cards if not c["image"]), photos))
+    with_ui = TestClient(create_app(FakeWorkflow()))
+    img = with_ui.get("/images/rabat-sale/chellah.jpg")
+    results.append(check("GET /images/... serves the photo",
+                         img.status_code == 200 and img.headers["content-type"] == "image/jpeg", img.status_code))
+    results.append(check("GET /images/../ path traversal refused",
+                         with_ui.get("/images/..%2F..%2F.env").status_code == 404))
     results.append(check("every card has numeric lat/lon",
                          all(isinstance(c["lat"], float) and isinstance(c["lon"], float) for c in cards)))
     outside = [c["id"] for c in cards if not (MOROCCO["lat"][0] <= c["lat"] <= MOROCCO["lat"][1]
