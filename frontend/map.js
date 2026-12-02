@@ -158,7 +158,9 @@ function photoIcon(card, color) {
 
 // The journey line, drawn city by city (Tanger, then Chefchaouen, ...) in about 7 s. Each city gets
 // the same time; inside a city its points are added one by one. With "reduce motion" set in the
-// system, the whole line is drawn at once (no animation).
+// system, the AUTOMATIC drawing on load is done at once (no animation); an explicit click on
+// "Replay the journey" always animates (the user asked for it). Bug fixed 2026-12-02: with Windows
+// animations off, the replay button used to redraw the full line at once, so it seemed to do nothing.
 const JOURNEY_MS = 7000;
 let journeyFrame = null;
 
@@ -166,11 +168,11 @@ function reducedMotion() {
   return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function drawJourney(line, order) {
+function drawJourney(line, order, explicit = false) {
   const points = order.map((c) => [c.lat, c.lon]);
   if (journeyFrame !== null) cancelAnimationFrame(journeyFrame);
   journeyFrame = null;
-  if (reducedMotion()) {
+  if (!explicit && reducedMotion()) {
     line.setLatLngs(points);
     return;
   }
@@ -299,7 +301,7 @@ async function main() {
   replay.textContent = t.replay;
   replay.addEventListener("click", () => {
     if (!map.hasLayer(journey)) journey.addTo(map);   // the layer control may have hidden it
-    drawJourney(journey, order);
+    drawJourney(journey, order, true);   // explicit click: always animate
   });
   document.getElementById("panel").appendChild(replay);
 
