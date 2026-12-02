@@ -176,3 +176,14 @@ select { max-width: 100%; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
   clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
+
+/* "La route des légendes" page (legends.html). */
+.legends-main { max-width: 860px; margin: 0 auto; padding: 16px; }
+.legends-intro { color: var(--muted); }
+.legend-city-section { margin: 24px 0; }
+.legend-city-map { font-size: 0.9rem; }
+.legend-card { margin: 12px 0; padding: 12px 14px; background: #fff; border: 1px solid #e5d3ad; border-radius: 10px; }
+.legend-card h3 { margin: 0; }
+.legend-city { margin: 2px 0 6px; color: var(--muted); font-size: 0.9rem; }
+.tell-legend { display: inline-block; margin-top: 4px; padding: 6px 12px; color: #fff; background: var(--accent); border-radius: 6px; text-decoration: none; }
+.tell-legend:focus-visible, .legend-city-map:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

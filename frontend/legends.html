@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- GenAItext "La route des légendes": every legend of the guide, city by city in journey order.
+     Plain HTML/JS, no build step. Data = GET /cards only (the cards' Légendes bullets, word for word):
+     no model text, no Groq call. "Raconte-moi cette légende" PREFILLS the chat, it never sends. -->
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenAItext — La route des légendes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="legends-page">
+  <header>
+    <h1>GenAItext</h1>
+    <p id="subtitle">La route des légendes</p>
+    <a id="chat-link" class="nav-link" href="index.html">Chat</a>
+    <a id="map-link" class="nav-link" href="map.html">Carte</a>
+    <label for="language" id="language-label">Langue</label>
+    <select id="language">
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="ar">العربية</option>
+    </select>
+  </header>
+
+  <main class="legends-main">
+    <p id="intro" class="legends-intro"></p>
+    <p id="status" role="status"></p>
+    <!-- One <section> per city (journey order), filled by legends.js with textContent only. -->
+    <div id="route"></div>
+  </main>
+
+  <script src="legends.js"></script>
+</body>
+</html>

@@ -262,6 +262,15 @@ def legends_tests() -> list[bool]:
     results.append(check("map: legend popup section, badge, layer (4 languages), no innerHTML",
                          "legendSection(card)" in map_js and "legendBadge()" in map_js
                          and map_js.count("legendLayer:") == 4 and "innerHTML" not in map_js))
+    page, leg_js = ui.get("/legends.html"), ui.get("/legends.js").text
+    results.append(check("legends page served, data from /cards only, prefill link, 4 languages, no innerHTML",
+                         page.status_code == 200 and 'src="legends.js"' in page.text
+                         and "fetch(`${API_URL}/cards`)" in leg_js and "/chat" not in leg_js
+                         and leg_js.count("tell:") == 4 and "innerHTML" not in leg_js
+                         and "isSafeUrl(source.url)" in leg_js))
+    results.append(check("legends page linked from the chat and the map (4 languages), route-of-legends layer",
+                         'id="legends-link"' in ui.get("/").text and 'id="legends-link"' in ui.get("/map.html").text
+                         and app_js.count("legendsPage:") == 4 and map_js.count("legendRoute:") == 4))
     return results
 
 
