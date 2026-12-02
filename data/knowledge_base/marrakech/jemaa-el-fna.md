@@ -73,6 +73,12 @@ sources:
   - id: S21
     title: "Kutubiyya Mosque (accès depuis Jemaa el-Fna) — TravelDojo"
     url: "https://www.traveldojo.com/kutubiyya-mosque"
+  - id: S22
+    title: "Visiter la Place Jemaa-el-Fna — Routard"
+    url: "https://www.routard.com/guide_voyage_lieu/4934-place_jemaa_el_fna.htm"
+  - id: S23
+    title: "La place Jemaa el Fna — Lonely Planet"
+    url: "https://www.lonelyplanet.fr/destinations/afrique/maroc/marrakech/que-faire/place-djemaa-el-fna"
 last_verified: 2026-11-23
 ---
 
@@ -90,6 +96,7 @@ last_verified: 2026-11-23
 
 ## Légendes
 - Selon une explication du nom, une épidémie de peste aurait décimé une partie de la population, et même le roi, empêchant la construction d'une mosquée : la place serait devenue « Jemaa el-Fna », la place de la mosquée anéantie. D'autres la traduisent par « place des trépassés ». [S3, S4]
+- L'origine du nom de la place est discutée ; selon une explication populaire, il signifierait « l'assemblée des morts », en souvenir des exécutions publiques qui s'y seraient déroulées. [S22, S23]
 
 ## Infos pratiques
 - Meilleur moment : arriver à la tombée du jour pour voir la place se transformer ; vers 16h, les charrettes commencent à installer les stands du soir. [S11, S13]

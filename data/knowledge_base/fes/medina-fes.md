@@ -31,6 +31,12 @@ sources:
   - id: S8
     title: "The City in the Islamic World: heritage preservation in Fez — IEMed"
     url: "https://www.iemed.org/?p=111272"
+  - id: S9
+    title: "Fez, Morocco — Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Fes"
+  - id: S10
+    title: "History of Fez & Morocco — Algila Fès"
+    url: "https://www.algilafes.com/en/fez-middle-atlas/fes/history/33"
 last_verified: 2026-11-24
 ---
 
@@ -46,7 +52,7 @@ last_verified: 2026-11-24
 - Depuis 1989, une agence publique, l'ADER-Fès, conduit des projets de sauvegarde et de restauration de la médina. [S8]
 
 ## Légendes
-- (aucune légende vérifiée pour ce lieu)
+- Selon la tradition, on aurait trouvé une pioche (fa's en arabe) en creusant les fondations de la ville, d'où son nom ; une version populaire raconte que son fondateur, Moulay Idriss Ier, traça la ville avec une pioche d'or et d'argent. [S9, S10]
 
 ## Infos pratiques
 - Accès : l'entrée la plus connue est la porte Bab Boujloud, à l'ouest de Fès el-Bali. [S2]

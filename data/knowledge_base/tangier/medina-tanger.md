@@ -43,6 +43,12 @@ sources:
   - id: S11
     title: "Médina de Tanger (durée de visite) — Barceló"
     url: "https://www.barcelo.com/guia-turismo/fr/?p=650642"
+  - id: S12
+    title: "Tanger, mythe et réalités — Routard"
+    url: "https://www.routard.com/fr/mag/reportage/a/tanger-mythe-et-realites"
+  - id: S13
+    title: "Histoire de Tanger — Vikidia"
+    url: "https://fr.vikidia.org/wiki/Histoire_de_Tanger"
 last_verified: 2026-11-24
 ---
 
@@ -59,7 +65,8 @@ last_verified: 2026-11-24
 - Contrairement à ce que l'on dit parfois, ce n'est pas la plus grande médina du monde : celle de Fès est bien plus étendue. [S9]
 
 ## Légendes
-- (aucune légende vérifiée pour ce lieu)
+- Selon une légende berbère, après le déluge, l'arche de Noé dérivait à la recherche de la terre ferme quand une colombe revint, le bec taché d'argile : les passagers auraient crié « Tin jaâ ! » (« la terre est arrivée »), d'où le nom de Tanger. [S12, S13]
+- Une légende grecque attribue la fondation de la ville au géant Antée, fils de Poséidon, qui lui aurait donné le nom de son épouse, Tingis. [S12, S13]
 
 ## Infos pratiques
 - Accès : commencer par le Grand Socco, en suivant les panneaux vers la place du 9 Avril 1947. [S2, S10]
