@@ -29,7 +29,7 @@ card says the lighthouse and its museum are paid, not the cape itself; don't rea
     > Visite : depuis la réouverture, des guides regrettent le manque de panneaux explicatifs ; un guide ou un audioguide aide à comprendre le lieu. [S6]
     > Accès : place Ben Youssef, dans le nord de la médina, au-delà des souks. [S7]
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## c02 [en]
 
@@ -47,7 +47,7 @@ Hand check (Zineb): ___
     **Tombeaux saadiens** (Marrakesh)
     > Horaires et tarif : ouvert tous les jours de 9h à 17h ; une source indique une entrée à 70 DH, à vérifier sur place. [S3]
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## c03 [es]
 
@@ -65,7 +65,7 @@ Hand check (Zineb): ___
     **Jardins de la Ménara** (Marrakech)
     > Horaires : ouvert tous les jours de l'année, environ de 8h30 à 18h (jusqu'à 19h selon une autre source). [S3, S4]
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## c05 [en]
 
@@ -85,7 +85,7 @@ Hand check (Zineb): ___
     > Le palais offert aux États-Unis par le sultan en 1821 : première propriété américaine à l'étranger, aujourd'hui musée et centre culturel.
     My guide does not mark Légation américaine de Tanger as suited to families.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## c06 [es]
 
@@ -103,7 +103,7 @@ Hand check (Zineb): ___
     **Kasbah de Tanger et musée Dar el-Makhzen** (Tánger)
     > Durée : compter environ 1h30 à 2h pour le musée et le palais. [S2]
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## c07 [fr]
 
@@ -121,7 +121,7 @@ Hand check (Zineb): ___
     **Médersa Ben Youssef** (Marrakech)
     > Tarif : l'entrée est payante ; un guide signale un tarif réduit de 30 DH pour certains groupes. Vérifier le prix sur place ou sur le site officiel. [S1, S2]
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## c08 [en]
 
@@ -139,7 +139,7 @@ Hand check (Zineb): ___
     **Grottes d'Hercule** (Tangier)
     > Tarif : l'entrée est payante (environ 8 euros selon un guide) ; on paie dans une petite grotte sur la gauche, en descendant. [S2, S3]
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## c09 [fr]
 
@@ -168,7 +168,7 @@ Hand check (Zineb): ___
     > Meilleure période : fin d'après-midi, pour la lumière sur la pierre et éviter la chaleur. [S7]
     > Étiquette : tenue couvrant épaules et genoux pour entrer dans le mausolée. L'intérieur du minaret n'est pas ouvert au public. [S9]
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## c10 [en]
 
@@ -180,7 +180,7 @@ Hand check (Zineb): ___
 
     My guide has only one of the places you name: Kasbah des Oudayas. The other one is not in it, and I won't replace it with a place with a similar name. Give me two places of my guide to compare.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## c11 [es]
 
@@ -192,7 +192,7 @@ Hand check (Zineb): ___
 
     Comparo dos lugares de mi guía, no dos ciudades. Elige un lugar en cada ciudad; mi ruta pasa por: Tánger, Chefchaouen, Fez, Rabat-Salé, El Jadida, Marrakech.
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
 
 ## c12 [fr]
 
@@ -204,4 +204,4 @@ Hand check (Zineb): ___
 
     Je compare deux lieux à la fois, et vous en citez 3 : Chellah, Kasbah des Oudayas, Tour Hassan. Lesquels voulez-vous comparer ?
 
-Hand check (Zineb): ___
+Hand check (Zineb): ok
