@@ -3,11 +3,13 @@
     POST /chat   {"question": "...", "language": "fr"|"en"|"es"|"ar" (optional),
                   "session_id": 32 hex chars (optional, conversation memory)}
                  -> {"answer", "agent", "city", "sources": [{"id", "title", "url"}], "question_id",
-                     "next": {"id", "name", "bridge"} | null}
+                     "next": {"id", "name", "bridge"} | null, "legends": [Legend]}
     POST /feedback {"question_id": "...", "rating": 1-5, "comment": "..." (optional, <= 1000 chars)}
                  -> {"status": "ok"} | 404 if question_id was never issued by /chat
     GET  /cards  -> [{"id", "name", "city", "lat", "lon", "preview", "leads_to",
-                      "image", "image_credit", "image_license"}] for every card (the map)
+                      "image", "image_credit", "image_license", "legends": [Legend]}] for every card
+    Legend = {"text": the card's Légendes bullet word for word (French, tags removed),
+              "sources": [{"id", "title", "url"}]} (app/kb/legends.py)
     GET  /images/<city>/<file> -> the licensed photos of data/images (only those named by a card)
     GET  /health -> {"status": "ok", "workflow_loaded": bool}
     GET  /       -> frontend/index.html (same origin as the API, so the page needs no CORS)
@@ -35,6 +37,9 @@ Design choices (to defend):
   JS variable only). The Workflow keeps, per session, the last answered turn's city / card / agent / language
   in process memory (30 min, 1000 sessions, lost on restart). The id is never stored in a file: the routing
   log keeps a hash, feedback.db nothing. Without a session_id nothing is remembered.
+- Legends (2026-12-02): CARD TEXT ONLY, never model text. /cards gives every card's Légendes bullets (map,
+  legends page); /chat gives the main card's legends only after an ANSWERED Raconter story (empty otherwise),
+  so the page can show "the legend of this place" next to the story, labelled as a tradition, not a fact.
 - Errors: an unexpected exception returns a generic 500 message; the raw error (which could contain a
   Groq body) is never sent to the browser, only its type is printed in the server console.
 
@@ -78,6 +83,11 @@ class NextStep(BaseModel):
     bridge: str       # French, the card's own sentence
 
 
+class Legend(BaseModel):
+    text: str             # French, the card's Légendes bullet word for word (source tags removed)
+    sources: list[Source]
+
+
 class ChatResponse(BaseModel):
     answer: str
     agent: str
@@ -85,6 +95,7 @@ class ChatResponse(BaseModel):
     sources: list[Source]
     question_id: str
     next: NextStep | None = None
+    legends: list[Legend] = []   # the main card's legends after an answered Raconter story, else []
 
 
 class CardOut(BaseModel):
@@ -99,6 +110,7 @@ class CardOut(BaseModel):
     image: str | None = None           # URL path, e.g. /images/rabat-sale/chellah.jpg
     image_credit: str | None = None    # author + source, shown with the photo (CC BY-SA attribution)
     image_license: str | None = None
+    legends: list[Legend] = []         # card text only (app/kb/legends.py); [] for a placeholder card
 
 
 class FeedbackRequest(BaseModel):
@@ -109,6 +121,7 @@ class FeedbackRequest(BaseModel):
 
 
 def load_card_list() -> list[CardOut]:
+    from app.kb.legends import card_legends
     from app.kb.loader import load_cards
     cards, errors = load_cards()
     if errors:                     # same rule as the loader: an invalid card is reported, not served
@@ -122,7 +135,8 @@ def load_card_list() -> list[CardOut]:
                            preview=m.preview, leads_to=m.leads_to,
                            image=f"/images/{m.city}/{m.image}" if photo else None,
                            image_credit=m.image_credit if photo else None,
-                           image_license=m.image_license if photo else None))
+                           image_license=m.image_license if photo else None,
+                           legends=[Legend(**lg) for lg in card_legends(c)]))
     return out
 
 
@@ -147,6 +161,13 @@ def create_app(workflow=None, serve_frontend: bool = True, feedback_db: Path = D
         if not card_cache:         # read the 42 files on the first call only
             card_cache.extend(load_card_list())
         return card_cache
+
+    def story_legends(r: dict) -> list[Legend]:
+        """The main card's legends, only after an ANSWERED Raconter story (the card the story is about)."""
+        if r.get("agent") != "raconter" or not r.get("answered") or not r.get("card_id"):
+            return []
+        card = next((c for c in cards() if c.id == r["card_id"]), None)
+        return list(card.legends) if card else []
 
     @app.get("/health")
     def health() -> dict:
@@ -176,7 +197,8 @@ def create_app(workflow=None, serve_frontend: bool = True, feedback_db: Path = D
                                      for s in r.get("sources", [])],
                             question_id=question_id,
                             next=(NextStep(id=r["next"]["id"], name=r["next"]["name"], bridge=r["bridge"])
-                                  if r.get("next") and r.get("bridge") else None))
+                                  if r.get("next") and r.get("bridge") else None),
+                            legends=story_legends(r))
 
     @app.post("/feedback")
     def feedback(req: FeedbackRequest) -> dict:

@@ -19,19 +19,27 @@ const LABELS = {
   fr: { replay: "Revoir le voyage", photo: "Photo :", nextStop: "Prochaine étape :", subtitle: "Carte du voyage", language: "Langue", chat: "Chat", cities: "Les villes du voyage",
         allCities: "← Toutes les villes", ask: "Poser une question", loading: "Chargement de la carte…",
         error: "Impossible de charger les monuments. L'API est-elle lancée ?",
-        question: (name) => `Raconte-moi l'histoire de : ${name}`, journey: "Le voyage" },
+        question: (name) => `Raconte-moi l'histoire de : ${name}`, journey: "Le voyage",
+        legend: "Légende", legendLabel: "Tradition, pas un fait établi", legendLayer: "📜 Lieux à légende",
+        hasLegend: "Ce lieu a une légende" },
   en: { replay: "Replay the journey", photo: "Photo:", nextStop: "Next stop:", subtitle: "Journey map", language: "Language", chat: "Chat", cities: "Cities on the journey",
         allCities: "← All cities", ask: "Ask about it", loading: "Loading the map…",
         error: "Could not load the monuments. Is the API running?",
-        question: (name) => `Tell me the story of ${name}`, journey: "The journey" },
+        question: (name) => `Tell me the story of ${name}`, journey: "The journey",
+        legend: "Legend", legendLabel: "Tradition, not an established fact", legendLayer: "📜 Places with a legend",
+        hasLegend: "This place has a legend" },
   es: { replay: "Volver a ver el viaje", photo: "Foto:", nextStop: "Próxima etapa:", subtitle: "Mapa del viaje", language: "Idioma", chat: "Chat", cities: "Ciudades del viaje",
         allCities: "← Todas las ciudades", ask: "Preguntar", loading: "Cargando el mapa…",
         error: "No se pudieron cargar los monumentos. ¿Está la API en marcha?",
-        question: (name) => `Cuéntame la historia de ${name}`, journey: "El viaje" },
+        question: (name) => `Cuéntame la historia de ${name}`, journey: "El viaje",
+        legend: "Leyenda", legendLabel: "Tradición, no un hecho comprobado", legendLayer: "📜 Lugares con leyenda",
+        hasLegend: "Este lugar tiene una leyenda" },
   ar: { replay: "إعادة عرض الرحلة", photo: "صورة:", nextStop: "المحطة التالية:", subtitle: "خريطة الرحلة", language: "اللغة", chat: "المحادثة", cities: "مدن الرحلة",
         allCities: "← كل المدن", ask: "اسأل عنه", loading: "جارٍ تحميل الخريطة…",
         error: "تعذر تحميل المعالم. هل الخادم يعمل؟",
-        question: (name) => `احكِ لي قصة ${name}`, journey: "الرحلة" },
+        question: (name) => `احكِ لي قصة ${name}`, journey: "الرحلة",
+        legend: "أسطورة", legendLabel: "رواية متوارثة، وليست حقيقة ثابتة", legendLayer: "📜 أماكن ذات أسطورة",
+        hasLegend: "لهذا المكان أسطورة" },
 };
 
 // URL parameters: ?city=fes (city page) and ?lang=en (UI language). Unknown values are ignored.
@@ -114,7 +122,9 @@ function popupContent(card) {
   const ask = document.createElement("a");
   ask.href = pageUrl("index.html", { q: t.question(card.name) });
   ask.textContent = t.ask;
-  box.append(title, city, preview, ask);
+  box.append(title, city, preview);
+  if (card.legends && card.legends.length) box.append(legendSection(card));
+  box.append(ask);
   const next = byId.get(card.leads_to);
   if (next) {                              // none for the last card (jardin-majorelle)
     const nextStop = document.createElement("button");
@@ -129,6 +139,43 @@ function popupContent(card) {
     box.append(nextStop);
   }
   return box;
+}
+
+// Popup section "Legend": the card's Légendes bullets word for word (French, card text only), with the
+// label "tradition, not an established fact". textContent only.
+function legendSection(card) {
+  const section = document.createElement("div");
+  section.className = "popup-legend";
+  const head = document.createElement("div");
+  head.className = "popup-legend-title";
+  head.textContent = `📜 ${t.legend}`;
+  const label = document.createElement("div");
+  label.className = "legend-label";
+  label.textContent = t.legendLabel;
+  section.append(head, label);
+  for (const legend of card.legends) {
+    const quote = document.createElement("blockquote");
+    quote.className = "legend-text";
+    quote.lang = "fr";
+    quote.textContent = legend.text;
+    section.append(quote);
+  }
+  return section;
+}
+
+// Badge "📜" for a card with legends (city page list); the emoji is hidden from screen readers, which get
+// the sentence "This place has a legend" instead.
+function legendBadge() {
+  const badge = document.createElement("span");
+  badge.className = "legend-badge";
+  const icon = document.createElement("span");
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = "📜";
+  const sr = document.createElement("span");
+  sr.className = "visually-hidden";
+  sr.textContent = t.hasLegend;
+  badge.append(icon, sr);
+  return badge;
 }
 
 // Hover tooltip: the name + the French preview. An ELEMENT, filled with textContent, because Leaflet
@@ -226,6 +273,7 @@ function fillPanel(cards, markers, map) {
     button.type = "button";
     button.className = "panel-card";
     button.textContent = card.name;
+    if (card.legends && card.legends.length) button.append(" ", legendBadge());
     button.addEventListener("click", () => {      // centre the map on it and open its popup
       map.setView(markers.get(card.id).getLatLng(), Math.max(map.getZoom(), 15));
       markers.get(card.id).openPopup();
@@ -305,7 +353,21 @@ async function main() {
   });
   document.getElementById("panel").appendChild(replay);
 
-  const overlays = { [t.journey]: journey };
+  // "Places with a legend": a 📜 badge next to every card that has a Légendes bullet (click = its popup).
+  const legendLayer = L.layerGroup().addTo(map);
+  for (const card of cards.filter((c) => c.legends && c.legends.length)) {
+    const icon = document.createElement("span");
+    icon.className = "legend-marker";
+    icon.textContent = "📜";
+    const badge = L.marker([card.lat, card.lon], {
+      icon: L.divIcon({ className: "legend-marker-wrap", html: icon, iconSize: [22, 22], iconAnchor: [-6, 24] }),
+      alt: `${card.name}: ${t.hasLegend}`, keyboard: false,
+    });
+    badge.on("click", () => markers.get(card.id).openPopup());
+    legendLayer.addLayer(badge);
+  }
+
+  const overlays = { [t.journey]: journey, [t.legendLayer]: legendLayer };
   for (const [id, group] of Object.entries(groups)) overlays[CITIES[id] ? CITIES[id].name : id] = group;
   L.control.layers(null, overlays, { collapsed: true }).addTo(map);
   fillPanel(cards, markers, map);

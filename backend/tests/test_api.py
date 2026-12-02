@@ -53,7 +53,7 @@ def main() -> None:
     r = client.post("/chat", json={"question": "Raconte-moi le Chellah", "language": "es"})
     body = r.json()
     results.append(check("POST /chat 200 + fields", r.status_code == 200 and
-                         set(body) == {"answer", "agent", "city", "sources", "question_id", "next"}, body))
+                         set(body) == {"answer", "agent", "city", "sources", "question_id", "next", "legends"}, body))
     results.append(check("answer/agent/city", (body["answer"], body["agent"], body["city"]) ==
                          ("Réponse de test", "raconter", "rabat-sale")))
     results.append(check("sources as links", body["sources"] == [
@@ -96,6 +96,7 @@ def main() -> None:
     results += feedback_tests()
     results += cards_tests()
     results += journey_tests()
+    results += legends_tests()
     print(f"\n{sum(results)}/{len(results)} OK")
 
 
@@ -168,7 +169,7 @@ def cards_tests() -> list[bool]:
     results.append(check("GET /cards 200, 42 cards", r.status_code == 200 and len(cards) == 42, len(cards)))
     results.append(check("fields exactly id/name/city/lat/lon/preview/leads_to/image/image_credit/image_license",
                          all(set(c) == {"id", "name", "city", "lat", "lon", "preview", "leads_to", "image",
-                                        "image_credit", "image_license"} for c in cards)))
+                                        "image_credit", "image_license", "legends"} for c in cards)))
     photos = sorted(c["id"] for c in cards if c["image"])
     results.append(check("photo only with credit + license (the 3 Rabat cards)",
                          photos == ["chellah", "kasbah-oudayas", "tour-hassan"]
@@ -211,6 +212,56 @@ def cards_tests() -> list[bool]:
                          and r.text.count('crossorigin=""') == 2))
     r = with_ui.get("/cards")
     results.append(check("/cards still works with the frontend mounted", r.status_code == 200 and len(r.json()) == 42))
+    return results
+
+
+class StoryWorkflow(FakeWorkflow):
+    """A fake Raconter answer about a REAL card (legends come from the card files, never from the model)."""
+    def __init__(self, agent="raconter", answered=True, card_id="chellah"):
+        super().__init__()
+        self.extra = {"agent": agent, "answered": answered, "card_id": card_id}
+
+    def run(self, question, default_language="fr", session_id=None):
+        return {**super().run(question, default_language, session_id), **self.extra}
+
+
+def legends_tests() -> list[bool]:
+    """Legends = the cards' Légendes bullets word for word (real KB files, no Groq, no index)."""
+    from app.kb.loader import KB_DIR
+    results = []
+    cards = TestClient(create_app(FakeWorkflow(), serve_frontend=False)).get("/cards").json()
+    with_legends = [c for c in cards if c["legends"]]
+    results.append(check("/cards: 13 cards with legends, 18 legends in all",
+                         len(with_legends) == 13 and sum(len(c["legends"]) for c in cards) == 18,
+                         (len(with_legends), sum(len(c["legends"]) for c in cards))))
+    verbatim = all(lg["text"] in (KB_DIR / c["city"] / f"{c['id']}.md").read_text(encoding="utf-8")
+                   and "[S" not in lg["text"] and lg["sources"]
+                   and all(s["url"].startswith(("https://", "http://")) for s in lg["sources"])
+                   for c in cards for lg in c["legends"])
+    results.append(check("every legend is in its card file word for word, no tag, >= 1 http(s) source", verbatim))
+    by_id = {c["id"]: c for c in cards}
+    results.append(check("placeholder card (cafe-hafa) -> no legend", by_id["cafe-hafa"]["legends"] == []))
+
+    body = TestClient(create_app(StoryWorkflow(), serve_frontend=False)).post("/chat", json={"question": "x"}).json()
+    results.append(check("/chat after an answered Raconter story -> the main card's legends",
+                         body["legends"] == by_id["chellah"]["legends"] and len(body["legends"]) == 2,
+                         len(body["legends"])))
+    for label, wf in [("refused story", StoryWorkflow(answered=False)),
+                      ("Vérifier answer", StoryWorkflow(agent="verifier")),
+                      ("card without legend", StoryWorkflow(card_id="cafe-hafa")),
+                      ("unknown card id", StoryWorkflow(card_id="nope")),
+                      ("no card id", StoryWorkflow(card_id=None))]:
+        body = TestClient(create_app(wf, serve_frontend=False)).post("/chat", json={"question": "x"}).json()
+        results.append(check(f"/chat {label} -> legends []", body["legends"] == [], body["legends"]))
+    ui = TestClient(create_app(FakeWorkflow()))
+    app_js, map_js = ui.get("/app.js").text, ui.get("/map.js").text
+    results.append(check("chat: collapsible legend section (4 languages), label, quoted with textContent",
+                         "addLegends" in app_js and app_js.count("legendTitle:") == 4
+                         and app_js.count("legendLabel:") == 4 and 'createElement("details")' in app_js
+                         and "innerHTML =" not in app_js))
+    results.append(check("map: legend popup section, badge, layer (4 languages), no innerHTML",
+                         "legendSection(card)" in map_js and "legendBadge()" in map_js
+                         and map_js.count("legendLayer:") == 4 and "innerHTML" not in map_js))
     return results
 
 

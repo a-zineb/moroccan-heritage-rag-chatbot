@@ -15,6 +15,7 @@ const LABELS = {
         subtitle: "Guide du patrimoine marocain", language: "Langue", send: "Envoyer",
         placeholder: "Posez une question sur une ville, un monument, une légende…",
         agent: "Agent", city: "Ville", sources: "Sources", thinking: "Le guide réfléchit…",
+        legendTitle: "📜 La légende de ce lieu", legendLabel: "Tradition, pas un fait établi",
         error: "Le guide est momentanément indisponible. Réessayez dans un instant." },
   en: { newChat: "New conversation", journey: "Continue the journey →", nextStep: "Next stop:", askNext: (name) => `Tell me about ${name}`,
         map: "Map", rate: "Was this answer helpful?", star: "star(s)", comment: "Comment (optional)",
@@ -22,6 +23,7 @@ const LABELS = {
         subtitle: "Guide to Moroccan heritage", language: "Language", send: "Send",
         placeholder: "Ask about a city, a monument, a legend…",
         agent: "Agent", city: "City", sources: "Sources", thinking: "The guide is thinking…",
+        legendTitle: "📜 The legend of this place", legendLabel: "Tradition, not an established fact",
         error: "The guide is temporarily unavailable. Please try again in a moment." },
   es: { newChat: "Nueva conversación", journey: "Continuar el viaje →", nextStep: "Próxima etapa:", askNext: (name) => `Cuéntame sobre ${name}`,
         map: "Mapa", rate: "¿Te ha sido útil esta respuesta?", star: "estrella(s)", comment: "Comentario (opcional)",
@@ -29,6 +31,7 @@ const LABELS = {
         subtitle: "Guía del patrimonio marroquí", language: "Idioma", send: "Enviar",
         placeholder: "Pregunta sobre una ciudad, un monumento, una leyenda…",
         agent: "Agente", city: "Ciudad", sources: "Fuentes", thinking: "La guía está pensando…",
+        legendTitle: "📜 La leyenda de este lugar", legendLabel: "Tradición, no un hecho comprobado",
         error: "La guía no está disponible en este momento. Inténtalo de nuevo." },
   ar: { newChat: "محادثة جديدة", journey: "واصل الرحلة ←", nextStep: "المحطة التالية:", askNext: (name) => `احكِ لي عن ${name}`,
         map: "الخريطة", rate: "هل كانت هذه الإجابة مفيدة؟", star: "نجوم", comment: "تعليق (اختياري)",
@@ -36,6 +39,7 @@ const LABELS = {
         subtitle: "دليل التراث المغربي", language: "اللغة", send: "إرسال",
         placeholder: "اسأل عن مدينة أو معلم أو أسطورة…",
         agent: "الوكيل", city: "المدينة", sources: "المصادر", thinking: "الدليل يفكر…",
+        legendTitle: "📜 أسطورة هذا المكان", legendLabel: "رواية متوارثة، وليست حقيقة ثابتة",
         error: "الدليل غير متاح مؤقتًا. يرجى المحاولة بعد قليل." },
 };
 
@@ -157,6 +161,45 @@ function addJourney(bubble, next) {
   bubble.appendChild(box);
 }
 
+// "The legend of this place": after a story, the main card's Légendes bullets, WORD FOR WORD from the card
+// (French; the API sends card text only, never model text), in a collapsible <details>, labelled as a
+// tradition, not an established fact, each with its own sources. All texts via textContent.
+function addLegends(bubble, legends) {
+  const t = LABELS[currentLanguage()];
+  const box = document.createElement("details");
+  box.className = "legends";
+  const summary = document.createElement("summary");
+  summary.textContent = t.legendTitle;
+  const label = document.createElement("p");
+  label.className = "legend-label";
+  label.textContent = t.legendLabel;
+  box.append(summary, label);
+  for (const legend of legends) {
+    const quote = document.createElement("blockquote");
+    quote.className = "legend-text";
+    quote.lang = "fr";                     // the cards are written in French
+    quote.textContent = legend.text;
+    box.appendChild(quote);
+    const refs = document.createElement("p");
+    refs.className = "legend-sources";
+    legend.sources.forEach((source, i) => {
+      if (i) refs.append(" · ");
+      if (isSafeUrl(source.url)) {
+        const link = document.createElement("a");
+        link.href = source.url;
+        link.textContent = source.title;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        refs.appendChild(link);
+      } else {
+        refs.append(source.title);
+      }
+    });
+    box.appendChild(refs);
+  }
+  bubble.appendChild(box);
+}
+
 // Under each answer: 1-5 stars + optional comment -> POST /feedback {question_id, rating, comment}.
 // Clicking a star only selects it; the "send" button sends. After success the widget is replaced by a
 // "thanks" line. All texts via textContent.
@@ -256,6 +299,7 @@ async function ask(question) {
     const data = await response.json();
     pending.textContent = data.answer;
     addDetails(pending, data);
+    if (data.legends && data.legends.length) addLegends(pending, data.legends);
     if (data.next) addJourney(pending, data.next);
     if (data.question_id) addRating(pending, data.question_id);
   } catch (err) {
