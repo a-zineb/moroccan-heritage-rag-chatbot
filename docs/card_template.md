@@ -32,7 +32,7 @@ la recherche et afficher la carte. Le bas contient le texte, découpé en sectio
 | `leads_to` | non | `id` de la fiche suivante dans le parcours |
 | `bridge` | si `leads_to` | Phrase qui fait le lien vers la suite |
 | `image` | non | Nom du fichier image |
-| `image_credit`, `image_license` | si `image` | Auteur et licence |
+| `image_credit`, `image_license`, `image_source` | si `image` | Auteur ("Auteur, via Wikimedia Commons"), licence libre (CC0, domaine public, CC BY, CC BY-SA) + lien, page Commons du fichier |
 | `sources` | oui | Liste numérotée des sources |
 | `last_verified` | oui | Date de vérification des infos pratiques |
 
@@ -55,6 +55,7 @@ bridge: ""
 image:
 image_credit:
 image_license:
+image_source:
 sources:
   - id: S1
     title: ""
@@ -102,6 +103,7 @@ bridge: "Plus au sud sur la côte, une femme devient légende."
 image: [À VÉRIFIER]
 image_credit: [À VÉRIFIER]
 image_license: [À VÉRIFIER]
+image_source: [À VÉRIFIER]
 sources:
   - id: S1
     title: "Republic of Salé — Wikipedia"
