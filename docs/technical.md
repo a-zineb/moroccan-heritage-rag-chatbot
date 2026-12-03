@@ -69,7 +69,13 @@ graph TD
   `/cards` only). Session 7 redesign (d1369d5): heritage colours, CSS-only zellige band, system serif font (no
   font download), route chips, welcome examples that prefill, answer cards with an agent badge; every text pair
   ≥ 4.5:1 (WCAG AA, computed); all text through `textContent`; `dir="auto"` keeps French answers LTR in the
-  Arabic page.
+  Arabic page. Session 8 (2026-12-03): tab bar Chat | Map | Route of legends + Back (`nav.js`, 26c2024); the
+  chat keeps this tab's conversations in **sessionStorage** (`conversations.js`, reviewer decision 2026-12-03:
+  data not HTML, validated on read, max 20, no localStorage, no cookie, 16fda40); history sidebar (phone: drawer,
+  Escape closes, focus managed; switching reuses the conversation's own session_id, e35cd9f); an inline SVG
+  emblem drawn for the project (8-pointed star, DOM calls, no image file), horseshoe-arch tops in CSS only, 6
+  welcome city cards (first card's preview from `/cards`, link to the city map), fade-in of new messages (none
+  with reduced motion), eab0806.
 
 ## 2. Knowledge base
 
@@ -187,7 +193,8 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 |---|---|---|---|
 | Latency, 172 log records (2026-11-22 → 12-01) | median 2.21 s; 15 ≥ 5 s, 12 of them 429 retry waits | — (spec target < 5 s) | CLAUDE.md §3.3 (`scripts/latency_report.py`) |
 | Latency since 2026-11-30 (64 records) | p95 3.26 s, 1 ≥ 5 s (verifier, 12.46 s) | — | CLAUDE.md §3.3 |
-| API offline tests | 76/76 (2026-12-03: + legends on the real KB, legends page, redesign static checks) | — | `tests/test_api.py` |
+| API offline tests | 78/78 (2026-12-03, session 8: + tab bar, sessionStorage rule, history, emblem / city cards / arch); session 7: 76/76 | — | `tests/test_api.py` |
+| UI checks session 8 (headless Edge, 2026-12-03) | tab bar 3 pages × fr/ar × 375/1440 + Back (direct and after navigation); chat kept across map and Back, reload, New conversation = new id, tampered storage ignored, 0 localStorage / cookie; history: 2 conversations, switch reuses the first id for the next /chat, delete; phone drawer full height, focus on ✕, Escape returns focus; 4 pages fr/ar 375/1440 no horizontal scroll; 0 console errors | not yet checked by hand in a real browser or with a live Groq answer | session 8 report |
 | UI checks (headless Edge, 2026-12-03) | replay with reduced motion forced on (click animates), legends section/popup/layer, legends page, 4 pages × fr/ar × 375/1440 px: no horizontal scroll, keyboard focus ring on every Tab stop, 0 console errors | not yet checked by hand in a real browser or with a live Groq answer | session 7 report |
 | Memory offline tests | workflow 15/15 cases, `eval_memory --offline` 45/45, session store 12/12 (fake model outputs: test the code, not the model) | — | `app/graph/workflow.py --offline`, `scripts/eval_memory.py --offline`, `app/memory/session_store.py` |
 | Layout (headless Edge, 2026-12-02) | chat (fr, ar) and map (overview fr, Rabat-Salé ar) at 375 and 1440 px: no horizontal scroll, 43 map layers (39 circles + 3 photo markers + journey line), photo markers 40×40 | not yet checked by hand; the journey animation itself could not be observed headless | session 5 report |
