@@ -10,6 +10,7 @@ const ConversationStore = (() => {
   const MAX_CONVERSATIONS = 20;            // the oldest one is dropped beyond this
   const MAX_MESSAGES = 100;                // per conversation (a guard; a real chat is much shorter)
   const ID = /^[0-9a-f]{32}$/;             // the same session id format the API accepts
+  const IMAGE = /^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.jpe?g$/i;   // our own photos only (served by the API)
   const TITLE_CHARS = 60;
 
   const isString = (v) => typeof v === "string";
@@ -30,8 +31,12 @@ const ConversationStore = (() => {
       : [];
     const next = d.next && isString(d.next.name) && isString(d.next.bridge)
       ? { id: str(d.next.id, 100), name: str(d.next.name, 300), bridge: str(d.next.bridge, 2000) } : null;
+    const p = d.photo;
+    const photo = p && isString(p.url) && IMAGE.test(p.url) && isString(p.credit) && isString(p.license)
+      && isString(p.source) ? { url: p.url, alt: str(p.alt, 300), credit: str(p.credit, 500),
+                                license: str(p.license, 500), source: str(p.source, 2000) } : null;
     return {
-      answer: str(d.answer), agent: str(d.agent, 40), city: isString(d.city) ? str(d.city, 40) : null,
+      photo, answer: str(d.answer), agent: str(d.agent, 40), city: isString(d.city) ? str(d.city, 40) : null,
       sources, legends, next, question_id: isString(d.question_id) && ID.test(d.question_id) ? d.question_id : null,
     };
   }
@@ -103,5 +108,5 @@ const ConversationStore = (() => {
     if (state.current === id) state.current = null;
   }
 
-  return { load, save, append, remove, cleanData, titleOf, KEY, MAX_CONVERSATIONS };
+  return { load, save, append, remove, cleanData, titleOf, KEY, MAX_CONVERSATIONS, IMAGE };
 })();

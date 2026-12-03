@@ -17,22 +17,22 @@ const CITIES = {
 };
 
 const LABELS = {
-  fr: { title: "La route des légendes", language: "Langue", chat: "Chat", map: "Carte",
+  fr: { title: "La route des légendes", photo: "Photo :", language: "Langue", chat: "Chat", map: "Carte",
         intro: "Les légendes de mon guide, ville par ville, dans l'ordre du voyage. Ce sont des traditions racontées sur ces lieux, citées mot pour mot (en français), pas des faits établis.",
         label: "Tradition, pas un fait établi", sources: "Sources :", tell: "Raconte-moi cette légende",
         question: (name) => `Raconte-moi la légende de ${name}`, cityMap: "Voir sur la carte",
         loading: "Chargement des légendes…", error: "Impossible de charger les légendes. L'API est-elle lancée ?" },
-  en: { title: "The route of legends", language: "Language", chat: "Chat", map: "Map",
+  en: { title: "The route of legends", photo: "Photo:", language: "Language", chat: "Chat", map: "Map",
         intro: "The legends of my guide, city by city, in journey order. They are traditions told about these places, quoted word for word (in French), not established facts.",
         label: "Tradition, not an established fact", sources: "Sources:", tell: "Tell me this legend",
         question: (name) => `Tell me the legend of ${name}`, cityMap: "See on the map",
         loading: "Loading the legends…", error: "Could not load the legends. Is the API running?" },
-  es: { title: "La ruta de las leyendas", language: "Idioma", chat: "Chat", map: "Mapa",
+  es: { title: "La ruta de las leyendas", photo: "Foto:", language: "Idioma", chat: "Chat", map: "Mapa",
         intro: "Las leyendas de mi guía, ciudad por ciudad, en el orden del viaje. Son tradiciones contadas sobre estos lugares, citadas palabra por palabra (en francés), no hechos comprobados.",
         label: "Tradición, no un hecho comprobado", sources: "Fuentes:", tell: "Cuéntame esta leyenda",
         question: (name) => `Cuéntame la leyenda de ${name}`, cityMap: "Ver en el mapa",
         loading: "Cargando las leyendas…", error: "No se pudieron cargar las leyendas. ¿Está la API en marcha?" },
-  ar: { title: "طريق الأساطير", language: "اللغة", chat: "المحادثة", map: "الخريطة",
+  ar: { title: "طريق الأساطير", photo: "صورة:", language: "اللغة", chat: "المحادثة", map: "الخريطة",
         intro: "أساطير دليلي، مدينة بعد مدينة، حسب ترتيب الرحلة. إنها روايات متوارثة عن هذه الأماكن، منقولة حرفيًا (بالفرنسية)، وليست حقائق ثابتة.",
         label: "رواية متوارثة، وليست حقيقة ثابتة", sources: "المصادر:", tell: "احكِ لي هذه الأسطورة",
         question: (name) => `احكِ لي أسطورة ${name}`, cityMap: "عرض على الخريطة",
@@ -104,6 +104,31 @@ function applyLanguage() {
   });
 }
 
+// Our own photos only (a path served by the API), always shown WITH credit, license and the Commons page.
+const IMAGE_PATH = /^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.jpe?g$/i;
+function photoFigure(card, className, label) {
+  if (!card.image || !IMAGE_PATH.test(card.image) || !card.image_credit || !card.image_license) return null;
+  const figure = document.createElement("figure");
+  figure.className = className;
+  const img = document.createElement("img");
+  img.src = card.image;
+  img.alt = card.name;
+  img.loading = "lazy";
+  const caption = document.createElement("figcaption");
+  caption.append(`${label} ${card.image_credit} · ${card.image_license}`);
+  if (isSafeUrl(card.image_source)) {
+    caption.append(" · ");
+    const link = document.createElement("a");
+    link.href = card.image_source;
+    link.textContent = "Wikimedia Commons";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    caption.appendChild(link);
+  }
+  figure.append(img, caption);
+  return figure;
+}
+
 function legendCard(card) {
   const article = document.createElement("article");
   article.className = "legend-card";
@@ -115,6 +140,8 @@ function legendCard(card) {
   const label = document.createElement("p");
   label.className = "legend-label";
   label.textContent = t.label;
+  const photo = photoFigure(card, "legend-photo", t.photo);   // thumbnail of the place (session 9)
+  if (photo) article.append(photo);
   article.append(title, city, label);
   for (const legend of card.legends) {
     const quote = document.createElement("blockquote");

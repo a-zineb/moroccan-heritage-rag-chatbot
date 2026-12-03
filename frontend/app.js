@@ -9,7 +9,7 @@ const API_URL = "";
 
 // Interface labels per language (the answers themselves come from the guide).
 const LABELS = {
-  fr: { newChat: "Nouvelle conversation", history: "Conversations", historyEmpty: "Aucune conversation pour l'instant.", deleteConv: "Supprimer la conversation", close: "Fermer", journey: "Continuer le voyage →", nextStep: "Prochaine étape :", askNext: (name) => `Raconte-moi ${name}`,
+  fr: { newChat: "Nouvelle conversation", photo: "Photo :", photoCredits: "Photos :", history: "Conversations", historyEmpty: "Aucune conversation pour l'instant.", deleteConv: "Supprimer la conversation", close: "Fermer", journey: "Continuer le voyage →", nextStep: "Prochaine étape :", askNext: (name) => `Raconte-moi ${name}`,
         map: "Carte", rate: "Cette réponse vous a-t-elle aidé ?", star: "étoile(s)", comment: "Commentaire (facultatif)",
         sendRating: "Envoyer l'avis", thanks: "Merci pour votre avis !", ratingError: "Avis non envoyé. Réessayez.",
         subtitle: "Guide du patrimoine marocain", language: "Langue", send: "Envoyer",
@@ -18,7 +18,7 @@ const LABELS = {
         route: "Le voyage", welcomeTitle: "Bienvenue sur la route du patrimoine", welcomeText: "De Tanger à Marrakech : six villes, une seule route. Choisissez une ville sur la carte, ou posez une question sur un monument ou une légende.", examplesTitle: "Exemples de questions (ils remplissent la question, à vous d'envoyer) :", citiesTitle: "Les six villes du voyage", stepLabel: "Étape", agents: { raconter: "Conteur", verifier: "Vérification", planifier: "Programme", comparer: "Comparaison", filtrer: "Sélection", hors_sujet: "Hors sujet" },
         legendTitle: "📜 La légende de ce lieu", legendLabel: "Tradition, pas un fait établi",
         error: "Le guide est momentanément indisponible. Réessayez dans un instant." },
-  en: { newChat: "New conversation", history: "Conversations", historyEmpty: "No conversation yet.", deleteConv: "Delete the conversation", close: "Close", journey: "Continue the journey →", nextStep: "Next stop:", askNext: (name) => `Tell me about ${name}`,
+  en: { newChat: "New conversation", photo: "Photo:", photoCredits: "Photos:", history: "Conversations", historyEmpty: "No conversation yet.", deleteConv: "Delete the conversation", close: "Close", journey: "Continue the journey →", nextStep: "Next stop:", askNext: (name) => `Tell me about ${name}`,
         map: "Map", rate: "Was this answer helpful?", star: "star(s)", comment: "Comment (optional)",
         sendRating: "Send feedback", thanks: "Thank you for your feedback!", ratingError: "Feedback not sent. Please try again.",
         subtitle: "Guide to Moroccan heritage", language: "Language", send: "Send",
@@ -27,7 +27,7 @@ const LABELS = {
         route: "The journey", welcomeTitle: "Welcome to the heritage route", welcomeText: "From Tangier to Marrakesh: six cities, one route. Pick a city on the map, or ask about a monument or a legend.", examplesTitle: "Example questions (they fill in the question; you press Send):", citiesTitle: "The six cities of the journey", stepLabel: "Stop", agents: { raconter: "Storyteller", verifier: "Fact check", planifier: "Itinerary", comparer: "Comparison", filtrer: "Selection", hors_sujet: "Off topic" },
         legendTitle: "📜 The legend of this place", legendLabel: "Tradition, not an established fact",
         error: "The guide is temporarily unavailable. Please try again in a moment." },
-  es: { newChat: "Nueva conversación", history: "Conversaciones", historyEmpty: "Aún no hay conversaciones.", deleteConv: "Eliminar la conversación", close: "Cerrar", journey: "Continuar el viaje →", nextStep: "Próxima etapa:", askNext: (name) => `Cuéntame sobre ${name}`,
+  es: { newChat: "Nueva conversación", photo: "Foto:", photoCredits: "Fotos:", history: "Conversaciones", historyEmpty: "Aún no hay conversaciones.", deleteConv: "Eliminar la conversación", close: "Cerrar", journey: "Continuar el viaje →", nextStep: "Próxima etapa:", askNext: (name) => `Cuéntame sobre ${name}`,
         map: "Mapa", rate: "¿Te ha sido útil esta respuesta?", star: "estrella(s)", comment: "Comentario (opcional)",
         sendRating: "Enviar opinión", thanks: "¡Gracias por tu opinión!", ratingError: "Opinión no enviada. Inténtalo de nuevo.",
         subtitle: "Guía del patrimonio marroquí", language: "Idioma", send: "Enviar",
@@ -36,7 +36,7 @@ const LABELS = {
         route: "El viaje", welcomeTitle: "Bienvenido a la ruta del patrimonio", welcomeText: "De Tánger a Marrakech: seis ciudades, una sola ruta. Elige una ciudad en el mapa o pregunta sobre un monumento o una leyenda.", examplesTitle: "Preguntas de ejemplo (rellenan la pregunta; tú la envías):", citiesTitle: "Las seis ciudades del viaje", stepLabel: "Etapa", agents: { raconter: "Narrador", verifier: "Verificación", planifier: "Itinerario", comparer: "Comparación", filtrer: "Selección", hors_sujet: "Fuera de tema" },
         legendTitle: "📜 La leyenda de este lugar", legendLabel: "Tradición, no un hecho comprobado",
         error: "La guía no está disponible en este momento. Inténtalo de nuevo." },
-  ar: { newChat: "محادثة جديدة", history: "المحادثات", historyEmpty: "لا توجد محادثات بعد.", deleteConv: "حذف المحادثة", close: "إغلاق", journey: "واصل الرحلة ←", nextStep: "المحطة التالية:", askNext: (name) => `احكِ لي عن ${name}`,
+  ar: { newChat: "محادثة جديدة", photo: "صورة:", photoCredits: "الصور:", history: "المحادثات", historyEmpty: "لا توجد محادثات بعد.", deleteConv: "حذف المحادثة", close: "إغلاق", journey: "واصل الرحلة ←", nextStep: "المحطة التالية:", askNext: (name) => `احكِ لي عن ${name}`,
         map: "الخريطة", rate: "هل كانت هذه الإجابة مفيدة؟", star: "نجوم", comment: "تعليق (اختياري)",
         sendRating: "إرسال التقييم", thanks: "شكرًا على تقييمك!", ratingError: "لم يتم إرسال التقييم. حاول مرة أخرى.",
         subtitle: "دليل التراث المغربي", language: "اللغة", send: "إرسال",
@@ -128,6 +128,7 @@ function applyLanguage() {
   document.getElementById("welcome-title").textContent = t.welcomeTitle;
   document.getElementById("welcome-text").textContent = t.welcomeText;
   document.getElementById("examples-title").textContent = t.examplesTitle;
+  showPhotoCredits();
   updateCityCards();
 }
 
@@ -199,17 +200,53 @@ async function loadCityPreviews() {
     const response = await fetch(`${API_URL}/cards`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const cards = await response.json();
+    const credits = [];
     for (const id of ROUTE) {
       const own = cards.filter((c) => c.city === id);
       const targets = new Set(own.map((c) => c.leads_to));
       const first = own.find((c) => !targets.has(c.id));
       const card = cityCards.get(id);
       if (first && card && typeof first.preview === "string") card.desc.textContent = first.preview;
+      if (first && card && first.image && isSafeImage(first.image) && first.image_credit && first.image_license) {
+        const img = document.createElement("img");   // the photo of the city's first card, over the zellige tile
+        img.className = "city-photo";
+        img.src = first.image;
+        img.alt = first.name;
+        img.loading = "lazy";
+        card.link.querySelector(".city-tile").prepend(img);
+        credits.push(first);
+      }
     }
+    showPhotoCredits(credits);
     updateCityCards();
   } catch (err) {
     console.warn("GenAItext /cards (welcome) not loaded:", err);   // the cards still show the city names
   }
+}
+
+// The welcome city photos' attribution, under the cards: "Photos: Médina de Tanger: Author, via Wikimedia
+// Commons (CC BY-SA 4.0 …) · …". Kept in a variable so a language change only rewrites the label.
+let welcomeCredits = [];
+function showPhotoCredits(list) {
+  if (list) welcomeCredits = list;
+  const box = document.getElementById("photo-credits");
+  box.replaceChildren();
+  if (!welcomeCredits.length) return;
+  box.append(`${LABELS[currentLanguage()].photoCredits} `);
+  welcomeCredits.forEach((card, i) => {
+    if (i) box.append(" · ");
+    box.append(`${card.name} : ${card.image_credit} (${card.image_license})`);
+    if (isSafeUrl(card.image_source)) {
+      box.append(" ");
+      const link = document.createElement("a");
+      link.href = card.image_source;
+      link.textContent = "↗";
+      link.setAttribute("aria-label", `Wikimedia Commons : ${card.name}`);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      box.appendChild(link);
+    }
+  });
 }
 
 // The welcome panel is shown only while the conversation is empty.
@@ -306,6 +343,41 @@ function isSafeUrl(url) {
   } catch {
     return false;
   }
+}
+
+// Our own photos only: a path served by the API (data/images), never an outside address.
+function isSafeImage(url) {
+  return typeof url === "string" && ConversationStore.IMAGE.test(url);
+}
+
+// "Photo: Author, via Wikimedia Commons · CC BY-SA 4.0 (link) · Wikimedia Commons ↗" (textContent + a safe link).
+function photoCaption(caption, photo) {
+  const t = LABELS[currentLanguage()];
+  caption.append(`${t.photo} ${photo.credit} · ${photo.license}`);
+  if (isSafeUrl(photo.source)) {
+    caption.append(" · ");
+    const link = document.createElement("a");
+    link.href = photo.source;
+    link.textContent = "Wikimedia Commons";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    caption.appendChild(link);
+  }
+}
+
+// After a story: the main card's photo under the avatar, ALWAYS with its credit, license and source.
+function addPhoto(bubble, photo) {
+  if (!isSafeImage(photo.url)) return;
+  const figure = document.createElement("figure");
+  figure.className = "answer-photo";
+  const img = document.createElement("img");
+  img.src = photo.url;
+  img.alt = photo.alt;                     // the card's name
+  img.loading = "lazy";
+  const caption = document.createElement("figcaption");
+  photoCaption(caption, photo);
+  figure.append(img, caption);
+  bubble.insertBefore(figure, bubble.querySelector(".answer-body"));
 }
 
 // Under an answer: the agent used, the city, and the sources as links ([S1] title).
@@ -500,6 +572,7 @@ function showThanks(box) {
 // answer AND for a stored one (restore): `stored` is the message object kept by conversations.js.
 function renderBot(bubble, data, stored) {
   renderAnswer(bubble, data);
+  if (data.photo) addPhoto(bubble, data.photo);
   addDetails(bubble, data);
   if (data.legends && data.legends.length) addLegends(bubble, data.legends);
   if (data.next) addJourney(bubble, data.next);

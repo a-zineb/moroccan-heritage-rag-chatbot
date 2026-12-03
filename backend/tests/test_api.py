@@ -2,6 +2,7 @@
 
 Run from genaitext\\backend:   python -m tests.test_api
 """
+import re
 import sqlite3
 import tempfile
 from pathlib import Path
@@ -53,7 +54,7 @@ def main() -> None:
     r = client.post("/chat", json={"question": "Raconte-moi le Chellah", "language": "es"})
     body = r.json()
     results.append(check("POST /chat 200 + fields", r.status_code == 200 and
-                         set(body) == {"answer", "agent", "city", "sources", "question_id", "next", "legends"}, body))
+                         set(body) == {"answer", "agent", "city", "sources", "question_id", "next", "legends", "photo"}, body))
     results.append(check("answer/agent/city", (body["answer"], body["agent"], body["city"]) ==
                          ("Réponse de test", "raconter", "rabat-sale")))
     results.append(check("sources as links", body["sources"] == [
@@ -97,6 +98,7 @@ def main() -> None:
     results += cards_tests()
     results += journey_tests()
     results += legends_tests()
+    results += photo_tests()
     print(f"\n{sum(results)}/{len(results)} OK")
 
 
@@ -181,20 +183,30 @@ def cards_tests() -> list[bool]:
     r = client.get("/cards")
     cards = r.json()
     results.append(check("GET /cards 200, 42 cards", r.status_code == 200 and len(cards) == 42, len(cards)))
-    results.append(check("fields exactly id/name/city/lat/lon/preview/leads_to/image/image_credit/image_license",
+    results.append(check("fields exactly id/name/city/lat/lon/preview/leads_to/image/image_credit/image_license/image_source",
                          all(set(c) == {"id", "name", "city", "lat", "lon", "preview", "leads_to", "image",
-                                        "image_credit", "image_license", "legends"} for c in cards)))
+                                        "image_credit", "image_license", "image_source", "legends"} for c in cards)))
     photos = sorted(c["id"] for c in cards if c["image"])
-    results.append(check("photo only with credit + license (the 3 Rabat cards)",
-                         photos == ["chellah", "kasbah-oudayas", "tour-hassan"]
-                         and all(c["image_credit"] and c["image_license"] for c in cards if c["image"])
-                         and all(c["image_credit"] is None for c in cards if not c["image"]), photos))
+    no_photo = sorted(c["id"] for c in cards if not c["image"])
+    results.append(check("photo only with credit + license + Commons source (40 cards; ras-el-maa, tombeaux-pheniciens none)",
+                         len(photos) == 40 and no_photo == ["ras-el-maa", "tombeaux-pheniciens"]
+                         and all(c["image_credit"] and c["image_license"]
+                                 and c["image_source"].startswith("https://commons.wikimedia.org/wiki/File:")
+                                 and c["image"] == f"/images/{c['city']}/{c['id']}.jpg" for c in cards if c["image"])
+                         and all(c["image_credit"] is None and c["image_source"] is None for c in cards if not c["image"]),
+                         (len(photos), no_photo)))
+    results.append(check("only free licenses: CC0, Public domain, CC BY, CC BY-SA (never NC / ND)",
+                         all(re.match(r"^(CC0|Public domain|CC BY(-SA)? \d(\.\d)?)\b", c["image_license"])
+                             and not re.search(r"\b(NC|ND)\b", c["image_license"]) for c in cards if c["image"]),
+                         [c["image_license"] for c in cards if c["image"]][:3]))
     with_ui = TestClient(create_app(FakeWorkflow()))
     img = with_ui.get("/images/rabat-sale/chellah.jpg")
     results.append(check("GET /images/... serves the photo",
                          img.status_code == 200 and img.headers["content-type"] == "image/jpeg", img.status_code))
-    results.append(check("GET /images/../ path traversal refused",
-                         with_ui.get("/images/..%2F..%2F.env").status_code == 404))
+    results.append(check("GET /images/../ path traversal refused (3 forms)",
+                         with_ui.get("/images/..%2F..%2F.env").status_code == 404
+                         and with_ui.get("/images/%2e%2e/%2e%2e/backend/app/api/main.py").status_code == 404
+                         and with_ui.get("/images/../../.env").status_code == 404))
     results.append(check("every card has numeric lat/lon",
                          all(isinstance(c["lat"], float) and isinstance(c["lon"], float) for c in cards)))
     outside = [c["id"] for c in cards if not (MOROCCO["lat"][0] <= c["lat"] <= MOROCCO["lat"][1]
@@ -237,6 +249,55 @@ class StoryWorkflow(FakeWorkflow):
 
     def run(self, question, default_language="fr", session_id=None):
         return {**super().run(question, default_language, session_id), **self.extra}
+
+
+def photo_tests() -> list[bool]:
+    """Image policy (2026-12-03): a photo only with credit + license + source, in /cards and in /chat (Raconter)."""
+    from pydantic import ValidationError
+    from app.kb.schema import CardMeta
+    results = []
+    base = dict(id="x", name="X", city="fes", activities=["artisanat"], profiles=["famille"], latitude=34.0,
+                longitude=-5.0, preview="Un aperçu assez long.", sources=[{"id": "S1", "title": "t",
+                "url": "https://example.org"}], last_verified="2026-12-03", image="x.jpg", image_credit="A",
+                image_license="CC BY-SA 4.0")
+    for missing in ("image_credit", "image_license", "image_source"):
+        meta = {**base, "image_source": "https://commons.wikimedia.org/wiki/File:X.jpg"}
+        meta.pop(missing)
+        try:
+            CardMeta(**meta)
+            ok = False
+        except ValidationError:
+            ok = True
+        results.append(check(f"schema: an image without {missing} is rejected", ok))
+    results.append(check("schema: image_source must be a URL",
+                         _raises(lambda: CardMeta(**{**base, "image_source": "not a url"}))))
+    body = TestClient(create_app(StoryWorkflow(), serve_frontend=False)).post("/chat", json={"question": "x"}).json()
+    p = body["photo"]
+    results.append(check("/chat after a Raconter story: the main card's photo with alt, credit, license, source",
+                         p and p["url"] == "/images/rabat-sale/chellah.jpg" and p["alt"] == "Chellah"
+                         and p["credit"] and p["license"] and p["source"].startswith("https://commons.wikimedia.org/"), p))
+    for label, wf in (("other agent", StoryWorkflow(agent="verifier")), ("refusal", StoryWorkflow(answered=False)),
+                      ("card without photo", StoryWorkflow(card_id="ras-el-maa")), ("no card", StoryWorkflow(card_id=None))):
+        body = TestClient(create_app(wf, serve_frontend=False)).post("/chat", json={"question": "x"}).json()
+        results.append(check(f"/chat {label} -> photo null", body["photo"] is None, body["photo"]))
+    ui = TestClient(create_app(FakeWorkflow()))
+    app_js, leg_js, map_js, conv_js = (ui.get(f).text for f in ("/app.js", "/legends.js", "/map.js", "/conversations.js"))
+    results.append(check("frontend photos: answer header, welcome city cards + credits, legends thumbnails, map popups; "
+                         "own /images paths only, alt = card name, lazy",
+                         "addPhoto(bubble, data.photo)" in app_js and "city-photo" in app_js
+                         and 'id="photo-credits"' in ui.get("/").text and "photoFigure(card, \"legend-photo\"" in leg_js
+                         and "photoFigure(card, \"popup-photo\"" in map_js and "IMAGE.test(p.url)" in conv_js
+                         and all('loading = "lazy"' in js and "img.alt = " in js for js in (app_js, leg_js, map_js))
+                         and all("innerHTML" not in js for js in (leg_js, map_js, conv_js))))
+    return results
+
+
+def _raises(fn) -> bool:
+    try:
+        fn()
+        return False
+    except Exception:
+        return True
 
 
 def legends_tests() -> list[bool]:

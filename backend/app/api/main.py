@@ -3,14 +3,17 @@
     POST /chat   {"question": "...", "language": "fr"|"en"|"es"|"ar" (optional),
                   "session_id": 32 hex chars (optional, conversation memory)}
                  -> {"answer", "agent", "city", "sources": [{"id", "title", "url"}], "question_id",
-                     "next": {"id", "name", "bridge"} | null, "legends": [Legend]}
+                     "next": {"id", "name", "bridge"} | null, "legends": [Legend], "photo": Photo | null}
     POST /feedback {"question_id": "...", "rating": 1-5, "comment": "..." (optional, <= 1000 chars)}
                  -> {"status": "ok"} | 404 if question_id was never issued by /chat
     GET  /cards  -> [{"id", "name", "city", "lat", "lon", "preview", "leads_to",
-                      "image", "image_credit", "image_license", "legends": [Legend]}] for every card
+                      "image", "image_credit", "image_license", "image_source", "legends": [Legend]}] for every card
     Legend = {"text": the card's Légendes bullet word for word (French, tags removed),
               "sources": [{"id", "title", "url"}]} (app/kb/legends.py)
-    GET  /images/<city>/<file> -> the licensed photos of data/images (only those named by a card)
+    Photo = {"url", "alt" (card name), "credit", "license", "source" (Commons file page)}: the main card's photo
+            after an answered Raconter story, else null. Image policy (2026-12-03): Wikimedia Commons, free
+            licenses only (CC0, PD, CC BY, CC BY-SA), a photo is served only WITH its credit, license and source.
+    GET  /images/<city>/<file> -> the licensed photos of data/images
     GET  /health -> {"status": "ok", "workflow_loaded": bool}
     GET  /       -> frontend/index.html (same origin as the API, so the page needs no CORS)
 
@@ -88,6 +91,14 @@ class Legend(BaseModel):
     sources: list[Source]
 
 
+class Photo(BaseModel):
+    url: str              # /images/<city>/<card-id>.jpg
+    alt: str              # the card's name
+    credit: str           # "Author, via Wikimedia Commons"
+    license: str          # short name + link
+    source: str           # the Commons file page
+
+
 class ChatResponse(BaseModel):
     answer: str
     agent: str
@@ -96,6 +107,7 @@ class ChatResponse(BaseModel):
     question_id: str
     next: NextStep | None = None
     legends: list[Legend] = []   # the main card's legends after an answered Raconter story, else []
+    photo: Photo | None = None   # the main card's photo after an answered Raconter story, else null
 
 
 class CardOut(BaseModel):
@@ -106,10 +118,11 @@ class CardOut(BaseModel):
     lon: float
     preview: str          # French, as written in the card
     leads_to: str | None  # next card id on the journey (None for the last card)
-    # photo marker: only when the card names an image AND its credit AND its license AND the file exists
+    # photo: only when the card names an image AND its credit, license and source AND the file exists
     image: str | None = None           # URL path, e.g. /images/rabat-sale/chellah.jpg
     image_credit: str | None = None    # author + source, shown with the photo (CC BY-SA attribution)
     image_license: str | None = None
+    image_source: str | None = None    # Wikimedia Commons file page of the photo
     legends: list[Legend] = []         # card text only (app/kb/legends.py); [] for a placeholder card
 
 
@@ -129,13 +142,15 @@ def load_card_list() -> list[CardOut]:
     out = []
     for c in sorted(cards, key=lambda c: c.meta.id):
         m = c.meta
-        photo = (m.image and m.image_credit and m.image_license and "/" not in m.image and "\\" not in m.image
+        photo = (m.image and m.image_credit and m.image_license and m.image_source
+                 and "/" not in m.image and "\\" not in m.image
                  and (IMAGES / m.city / m.image).is_file())
         out.append(CardOut(id=m.id, name=m.name, city=m.city, lat=m.latitude, lon=m.longitude,
                            preview=m.preview, leads_to=m.leads_to,
                            image=f"/images/{m.city}/{m.image}" if photo else None,
                            image_credit=m.image_credit if photo else None,
                            image_license=m.image_license if photo else None,
+                           image_source=str(m.image_source) if photo else None,
                            legends=[Legend(**lg) for lg in card_legends(c)]))
     return out
 
@@ -169,6 +184,16 @@ def create_app(workflow=None, serve_frontend: bool = True, feedback_db: Path = D
         card = next((c for c in cards() if c.id == r["card_id"]), None)
         return list(card.legends) if card else []
 
+    def story_photo(r: dict) -> Photo | None:
+        """The main card's photo (with its credit, license, source), only after an ANSWERED Raconter story."""
+        if r.get("agent") != "raconter" or not r.get("answered") or not r.get("card_id"):
+            return None
+        card = next((c for c in cards() if c.id == r["card_id"]), None)
+        if not card or not card.image:
+            return None
+        return Photo(url=card.image, alt=card.name, credit=card.image_credit, license=card.image_license,
+                     source=card.image_source)
+
     @app.get("/health")
     def health() -> dict:
         return {"status": "ok", "workflow_loaded": holder["workflow"] is not None}
@@ -198,7 +223,7 @@ def create_app(workflow=None, serve_frontend: bool = True, feedback_db: Path = D
                             question_id=question_id,
                             next=(NextStep(id=r["next"]["id"], name=r["next"]["name"], bridge=r["bridge"])
                                   if r.get("next") and r.get("bridge") else None),
-                            legends=story_legends(r))
+                            legends=story_legends(r), photo=story_photo(r))
 
     @app.post("/feedback")
     def feedback(req: FeedbackRequest) -> dict:

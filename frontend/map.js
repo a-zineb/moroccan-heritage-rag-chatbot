@@ -110,21 +110,46 @@ const byId = new Map();
 const markers = new Map();
 let leafletMap = null;   // the Leaflet map, set in main()
 
+// Our own photos only (a path served by the API), always shown WITH credit, license and the Commons page.
+const IMAGE_PATH = /^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.jpe?g$/i;
+function photoFigure(card, className, label) {
+  if (!card.image || !IMAGE_PATH.test(card.image) || !card.image_credit || !card.image_license) return null;
+  const figure = document.createElement("figure");
+  figure.className = className;
+  const img = document.createElement("img");
+  img.src = card.image;
+  img.alt = card.name;
+  img.loading = "lazy";
+  const caption = document.createElement("figcaption");
+  caption.append(`${label} ${card.image_credit} · ${card.image_license}`);
+  if (isSafeUrl(card.image_source)) {
+    caption.append(" · ");
+    const link = document.createElement("a");
+    link.href = card.image_source;
+    link.textContent = "Wikimedia Commons";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    caption.appendChild(link);
+  }
+  figure.append(img, caption);
+  return figure;
+}
+
+// Only http(s) links are clickable (a "javascript:" URL would run code).
+function isSafeUrl(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" || u.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 function popupContent(card) {
   const box = document.createElement("div");
   box.className = "popup";
-  if (card.image) {                        // licensed photo (CC BY-SA): always shown WITH its credit + license
-    const figure = document.createElement("figure");
-    figure.className = "popup-photo";
-    const img = document.createElement("img");
-    img.src = card.image;
-    img.alt = card.name;
-    img.loading = "lazy";
-    const caption = document.createElement("figcaption");
-    caption.textContent = `${t.photo} ${card.image_credit} (${card.image_license})`;
-    figure.append(img, caption);
-    box.append(figure);
-  }
+  const photo = photoFigure(card, "popup-photo", t.photo);   // free-licensed photo, always with its credit
+  if (photo) box.append(photo);
   const title = document.createElement("strong");
   title.textContent = card.name;
   const city = document.createElement("div");
@@ -212,6 +237,7 @@ function photoIcon(card, color) {
   const img = document.createElement("img");
   img.src = card.image;
   img.alt = "";                            // decorative: the tooltip and popup give the name
+  img.loading = "lazy";
   img.className = "photo-marker-img";
   img.style.borderColor = color;
   return L.divIcon({ className: "photo-marker", html: img, iconSize: [40, 40], iconAnchor: [20, 20],
