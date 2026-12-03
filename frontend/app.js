@@ -68,9 +68,10 @@ const EXAMPLES = [
 ];
 
 // Conversation memory (docs/memory_design.md): a random session id, 32 hex chars like a uuid4 without
-// dashes, made when the page loads and kept ONLY in this variable (no browser storage, no cookie): reloading
-// the page or pressing "New conversation" starts a new session. The server remembers, per session, only
-// the last answered turn's city and card (30 min), so "And how much is the entrance?" refers to it.
+// dashes. The server remembers, per session, only the last answered turn's city and card (30 min), so "And how
+// much is the entrance?" refers to it. Since 2026-12-03 (reviewer decision) the id and the conversation's
+// messages are kept in sessionStorage by conversations.js (this tab only, deleted when the tab closes; no
+// localStorage, no cookie): going to the map and back restores the chat; "New conversation" starts a new id.
 // crypto.getRandomValues works on http pages too (crypto.randomUUID needs https or localhost).
 function newSessionId() {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -78,7 +79,10 @@ function newSessionId() {
   bytes[8] = (bytes[8] & 0x3f) | 0x80;     // uuid variant
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
-let sessionId = newSessionId();
+const store = ConversationStore.load();
+let sessionId = store.conversations.some((c) => c.id === store.current) ? store.current : newSessionId();
+store.current = sessionId;
+ConversationStore.save(store);
 
 // Page elements.
 const form = document.getElementById("chat-form");
@@ -141,14 +145,14 @@ function updateWelcome() {
 
 // Add one message bubble. textContent (never innerHTML) for any text that comes from the user or the
 // API: the browser shows it as text, so it can never inject HTML or scripts into the page.
-function addMessage(kind, text) {
+function addMessage(kind, text, scroll = true) {
   const div = document.createElement("div");
   div.className = `message ${kind}`;
   div.dir = "auto";                        // a French question in the Arabic UI stays left-to-right
   div.textContent = text;
   messages.appendChild(div);
   updateWelcome();
-  div.scrollIntoView({ behavior: "smooth", block: "end" });
+  if (scroll) div.scrollIntoView({ behavior: "smooth", block: "end" });
   return div;
 }
 
@@ -329,7 +333,7 @@ function addLegends(bubble, legends) {
 // Under each answer: 1-5 stars + optional comment -> POST /feedback {question_id, rating, comment}.
 // Clicking a star only selects it; the "send" button sends. After success the widget is replaced by a
 // "thanks" line. All texts via textContent.
-function addRating(bubble, questionId) {
+function addRating(bubble, questionId, onRated) {
   const t = LABELS[currentLanguage()];
   const box = document.createElement("div");
   box.className = "rating";
@@ -394,11 +398,8 @@ function addRating(bubble, questionId) {
         body: JSON.stringify({ question_id: questionId, rating, comment: comment.value.trim() || null }),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      box.replaceChildren();               // remove the stars and the comment box
-      const thanks = document.createElement("div");
-      thanks.className = "rating-thanks";
-      thanks.textContent = t.thanks;
-      box.appendChild(thanks);
+      showThanks(box);                     // remove the stars and the comment box
+      if (onRated) onRated();
     } catch (err) {
       console.error("GenAItext /feedback failed:", err);
       status.textContent = t.ratingError;
@@ -409,9 +410,58 @@ function addRating(bubble, questionId) {
   bubble.appendChild(box);
 }
 
-// Send the question to the API and show the answer.
+function showThanks(box) {
+  box.replaceChildren();
+  const thanks = document.createElement("div");
+  thanks.className = "rating-thanks";
+  thanks.textContent = LABELS[currentLanguage()].thanks;
+  box.appendChild(thanks);
+}
+
+// One answer = the card (agent badge + text), then city, sources, legends, journey and rating. Used for a new
+// answer AND for a stored one (restore): `stored` is the message object kept by conversations.js.
+function renderBot(bubble, data, stored) {
+  renderAnswer(bubble, data);
+  addDetails(bubble, data);
+  if (data.legends && data.legends.length) addLegends(bubble, data.legends);
+  if (data.next) addJourney(bubble, data.next);
+  if (!data.question_id) return;
+  if (stored.rated) {
+    const box = document.createElement("div");
+    box.className = "rating";
+    showThanks(box);
+    bubble.appendChild(box);
+  } else {
+    addRating(bubble, data.question_id, () => { stored.rated = true; ConversationStore.save(store); });
+  }
+}
+
+function showError(bubble) {
+  bubble.classList.remove("thinking");
+  bubble.textContent = LABELS[currentLanguage()].error;
+  bubble.classList.add("error");
+}
+
+// Rebuild the current conversation from sessionStorage (data -> DOM, textContent only).
+function restore() {
+  messages.replaceChildren();
+  const conv = store.conversations.find((c) => c.id === sessionId);
+  for (const m of conv ? conv.messages : []) {
+    if (m.role === "user") addMessage("user", m.text, false);
+    else if (m.role === "error") showError(addMessage("bot", "", false));
+    else renderBot(addMessage("bot", "", false), m.data, m);
+  }
+  updateWelcome();
+  if (messages.lastElementChild) messages.lastElementChild.scrollIntoView({ block: "end" });
+}
+
+// Send the question to the API and show the answer. The question and the answer are stored (data only) in the
+// conversation that was current when it was asked.
 async function ask(question) {
   const t = LABELS[currentLanguage()];
+  const conversation = sessionId;
+  ConversationStore.append(store, conversation, { role: "user", text: question });
+  ConversationStore.save(store);
   addMessage("user", question);
   const pending = addMessage("bot", "");
   setThinking(pending, t.thinking);
@@ -420,21 +470,20 @@ async function ask(question) {
     const response = await fetch(`${API_URL}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, language: currentLanguage(), session_id: sessionId }),
+      body: JSON.stringify({ question, language: currentLanguage(), session_id: conversation }),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    renderAnswer(pending, data);
-    addDetails(pending, data);
-    if (data.legends && data.legends.length) addLegends(pending, data.legends);
-    if (data.next) addJourney(pending, data.next);
-    if (data.question_id) addRating(pending, data.question_id);
+    const data = ConversationStore.cleanData(await response.json());
+    if (!data) throw new Error("bad answer");
+    const stored = ConversationStore.append(store, conversation, { role: "bot", data, rated: false });
+    ConversationStore.save(store);
+    if (conversation === sessionId) renderBot(pending, data, stored);
   } catch (err) {
     // network error, API down, or a 4xx/5xx: one friendly message, details only in the console
     console.error("GenAItext /chat failed:", err);
-    pending.classList.remove("thinking");
-    pending.textContent = t.error;
-    pending.classList.add("error");
+    ConversationStore.append(store, conversation, { role: "error" });
+    ConversationStore.save(store);
+    if (conversation === sessionId) showError(pending);
   } finally {
     sendButton.disabled = false;
     input.focus();
@@ -453,6 +502,8 @@ form.addEventListener("submit", (event) => {
 // empty message list.
 newChatButton.addEventListener("click", () => {
   sessionId = newSessionId();
+  store.current = sessionId;               // listed in the history once its first question is asked
+  ConversationStore.save(store);
   messages.replaceChildren();
   updateWelcome();
   input.value = "";
@@ -476,5 +527,5 @@ if (params.get("q")) input.value = params.get("q").slice(0, 1000);   // same lim
 languageSelect.addEventListener("change", applyLanguage);
 buildExamples();
 applyLanguage();
-updateWelcome();
+restore();
 if (params.get("q")) input.focus();

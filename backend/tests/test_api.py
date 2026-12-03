@@ -144,9 +144,17 @@ def journey_tests() -> list[bool]:
     results.append(check("frontend: journey button + next-stop popup, no innerHTML",
                          "addJourney" in js and "nextStop" in js and "innerHTML =" not in js))
     app_js, page = with_ui.get("/app.js").text, with_ui.get("/").text
-    results.append(check("frontend: session_id sent, kept in a variable only, New conversation button (4 languages)",
-                         "session_id: sessionId" in app_js and "localStorage" not in app_js
-                         and "sessionStorage" not in app_js and "document.cookie" not in app_js
+    conv_js = with_ui.get("/conversations.js").text
+    all_js = "".join(with_ui.get(f).text for f in ("/app.js", "/conversations.js", "/nav.js", "/map.js", "/legends.js"))
+    # reviewer decision 2026-12-03: sessionStorage ALLOWED (this tab's conversations + session_id, data not HTML,
+    # max 20); localStorage and cookies still forbidden everywhere
+    results.append(check("frontend: session_id sent, conversations in sessionStorage only (max 20, data not HTML), "
+                         "no localStorage / cookie, New conversation button (4 languages)",
+                         "session_id: conversation" in app_js and "sessionStorage" in conv_js
+                         and "sessionStorage." not in app_js and "MAX_CONVERSATIONS = 20" in conv_js
+                         and "localStorage." not in all_js and "document.cookie" not in all_js
+                         and "innerHTML" not in conv_js and "cleanData" in app_js
+                         and 'src="conversations.js"' in page
                          and 'id="new-chat"' in page and app_js.count("newChat:") == 4))
     map_js = with_ui.get("/map.js").text
     results.append(check("map: replay button (4 languages), reduced motion respected, photo credit, no innerHTML",
@@ -283,10 +291,10 @@ def legends_tests() -> list[bool]:
                          all(p.count('data-city="') == 6 and 'id="route-chips"' in p for p in pages)
                          and "fonts.googleapis" not in css + "".join(pages) and "@import" not in css
                          and "@font-face" not in css
-                         and sum(p.count("<script") for p in pages) == 7))   # nav.js x3, app.js, leaflet + map.js, legends.js
+                         and sum(p.count("<script") for p in pages) == 8))   # nav.js x3, conversations.js + app.js, leaflet + map.js, legends.js
     results.append(check("redesign: welcome panel with 6 prefill examples, agent badge, quotes, reduced motion",
                          'id="welcome"' in pages[0] and app_js.count("const EXAMPLES = [") == 1
-                         and "renderAnswer(pending, data)" in app_js and "agent-badge" in app_js
+                         and "renderAnswer(bubble, data)" in app_js and "agent-badge" in app_js
                          and 'createElement("blockquote")' in app_js and "innerHTML =" not in app_js
                          and "prefers-reduced-motion: reduce" in css and ":focus-visible" in css))
     return results
