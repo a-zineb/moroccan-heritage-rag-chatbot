@@ -37,7 +37,9 @@ and where they are in the repo. The report text itself is to be written by Zineb
 ## 5. Knowledge base
 - Card format, facts vs legends, source tags → `docs/card_template.md`, one example card.
 - Figure: the journey (`leads_to` chain) → map screenshot (`frontend/map.html`) or the chain in CLAUDE.md §3.2.
-- Numbers: 42 cards, 555 chunks, 6 cities → CLAUDE.md §3.2.
+- Numbers: 42 cards, 559 chunks, 6 cities, 18 legends on 13 cards → CLAUDE.md §3.2.
+- Legends batch (reviewer-sourced, one duplicate skipped) and its retrieval check (`e_legends`: same totals,
+  0 main cards lost) → CLAUDE.md §3.3, `docs/legends_batch.md`.
 - Card workflow (questions written before indexing) → CLAUDE.md §3.2.
 - Open item: single-source fact → CLAUDE.md §3.8.
 
@@ -99,9 +101,16 @@ refusals → eval rule → result → limitations. Source: `docs/technical.md` �
 
 ## 11. Application (API and interface)
 - Endpoints → `backend/app/api/main.py` docstring.
-- Screenshots: chat with sources + rating; map with journey line; city page; Arabic RTL; phone width.
+- Screenshots: chat with sources + rating; map with journey line; city page; Arabic RTL; phone width →
+  `docs/figures/chat_welcome_fr.png`, `chat_welcome_ar.png`, `chat_welcome_fr_375.png`, `chat_answers_fr.png`,
+  `chat_answers_ar.png` (saved answers replayed, not live), `map_redesign.png`, `legends_page.png`.
+- Legends shown from the card text only (never model text): chat section "La légende de ce lieu" with the label
+  "tradition, pas un fait établi", map popup section + badge + layers, page "La route des légendes".
+- Visual design (session 7): heritage theme, CSS-only zellige, system fonts, AA contrast, keyboard focus, RTL
+  bidi (`dir="auto"`); why no framework and no font CDN.
 - "Continue the journey"; feedback storage; "New conversation" button (memory).
-- Map: journey line drawn city by city (about 7 s, none with reduced motion) + "Revoir le voyage"; hover
+- Map: journey line drawn city by city (about 7 s, none with reduced motion on load) + "Revoir le voyage" (an
+  explicit click always animates, fixed in session 7); hover
   tooltip with the preview; photo markers for the 3 cards with a licensed image (credit and license shown).
 - Frontend decision (plain HTML/JS, CDN + SRI) and why.
 

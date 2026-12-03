@@ -59,14 +59,22 @@ graph TD
   own city when there is a card), card, agent, language; no text; 30 min; at most 1000 sessions; lost on restart.
 - **Logs.** One record per question in `data/logs/routing.jsonl` and `routing.db` (SQLite, stdlib `sqlite3`;
   SQLAlchemy is blocked, CLAUDE.md §1.5), with the prompt SHAs of every agent.
-- **API** (`app/api/main.py`): `POST /chat`, `POST /feedback`, `GET /cards`, `GET /health`; it also serves
+- **API** (`app/api/main.py`): `POST /chat`, `POST /feedback`, `GET /cards`, `GET /health`; `/cards` and `/chat`
+  also return `legends` (the cards' Légendes bullets word for word, `app/kb/legends.py`; `/chat` only after an
+  answered Raconter story: card text, never model text). It also serves
   the static frontend. One question runs at a time (a lock), because Qdrant local mode allows one client.
 - **Frontend** (`frontend/`): plain HTML/JS/CSS, no framework and no build step (reviewer decision
-  2026-12-01, CLAUDE.md §2.1). Leaflet 1.9.4 from a CDN with an SRI hash; OpenStreetMap tiles.
+  2026-12-01, CLAUDE.md §2.1). Leaflet 1.9.4 from a CDN with an SRI hash; OpenStreetMap tiles. Pages: chat
+  (`index.html`), map (`map.html`, city pages, legend layers), "La route des légendes" (`legends.html`, from
+  `/cards` only). Session 7 redesign (d1369d5): heritage colours, CSS-only zellige band, system serif font (no
+  font download), route chips, welcome examples that prefill, answer cards with an agent badge; every text pair
+  ≥ 4.5:1 (WCAG AA, computed); all text through `textContent`; `dir="auto"` keeps French answers LTR in the
+  Arabic page.
 
 ## 2. Knowledge base
 
-- **Size:** 42 cards (7 per city), 555 chunks (CLAUDE.md §3.2). Cities: Tangier, Chefchaouen, Fès,
+- **Size:** 42 cards (7 per city), 559 chunks, 18 legends on 13 cards (CLAUDE.md §3.2; reviewer legends batch
+  6247832: retrieval totals unchanged, `e_legends` vs `e_fes_kbfix`: 0 hit@1 changes, 0 main cards lost). Cities: Tangier, Chefchaouen, Fès,
   Rabat-Salé, El Jadida, Marrakech.
 - **Card format** (`docs/card_template.md`, `app/kb/schema.py`): Markdown with YAML front matter
   (`id`, `name`, `city`, `activities`, `profiles`, `latitude`, `longitude`, `preview` ≤ 160 characters,
@@ -151,7 +159,7 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 
 | What | Result | Status | Source |
 |---|---|---|---|
-| Retrieval, variant e + V1, 135 questions | hit@1 81% (80.7%, recomputed from the file), hit@5 100%, MRR 0.90, main card 97% (131/135); main card EN 98%, ES 97%, FR 96% | current baseline | `retrieval_runs/e_fes_kbfix.json`, CLAUDE.md §3.3 |
+| Retrieval, variant e + V1, 135 questions | hit@1 81% (80.7%, recomputed from the file), hit@5 100%, MRR 0.90, main card 97% (131/135); main card EN 98%, ES 97%, FR 96% | baseline before the legends batch; `e_legends` (559 chunks) has the same totals, 0 main cards lost | `retrieval_runs/e_fes_kbfix.json`, `e_legends.json`, CLAUDE.md §3.3 |
 | Variant experiment a → e, 51 questions | hit@1 73% → 80% (EN 70 → 80, ES 43 → 71, FR 83 unchanged), hit@5 100%, 0 losses; dense-only (d) rejected | variant e adopted | `retrieval_runs/a.json`, `d.json`, `e.json`, CLAUDE.md §3.3 |
 | Main-card guard (after Fès) | V1 131 vs majority 123 | keep V1 | CLAUDE.md §3.4 |
 | Routing, 100 questions, 2 runs | phase accuracy 94.8% (91/96) and 93.8% (90/96), mean 94.3%: the 4 questions tagged `ambiguous` are excluded from accuracy by `eval_routing.py`; language 100% | — (spec target ≥ 85%) | `routing_runs/r1_a.json`, `r1_b.json`, CLAUDE.md §3.3 |
@@ -179,7 +187,8 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 |---|---|---|---|
 | Latency, 172 log records (2026-11-22 → 12-01) | median 2.21 s; 15 ≥ 5 s, 12 of them 429 retry waits | — (spec target < 5 s) | CLAUDE.md §3.3 (`scripts/latency_report.py`) |
 | Latency since 2026-11-30 (64 records) | p95 3.26 s, 1 ≥ 5 s (verifier, 12.46 s) | — | CLAUDE.md §3.3 |
-| API offline tests | 61/61 (2026-12-02: + session_id, photos, map checks) | — | `tests/test_api.py` |
+| API offline tests | 76/76 (2026-12-03: + legends on the real KB, legends page, redesign static checks) | — | `tests/test_api.py` |
+| UI checks (headless Edge, 2026-12-03) | replay with reduced motion forced on (click animates), legends section/popup/layer, legends page, 4 pages × fr/ar × 375/1440 px: no horizontal scroll, keyboard focus ring on every Tab stop, 0 console errors | not yet checked by hand in a real browser or with a live Groq answer | session 7 report |
 | Memory offline tests | workflow 15/15 cases, `eval_memory --offline` 45/45, session store 12/12 (fake model outputs: test the code, not the model) | — | `app/graph/workflow.py --offline`, `scripts/eval_memory.py --offline`, `app/memory/session_store.py` |
 | Layout (headless Edge, 2026-12-02) | chat (fr, ar) and map (overview fr, Rabat-Salé ar) at 375 and 1440 px: no horizontal scroll, 43 map layers (39 circles + 3 photo markers + journey line), photo markers 40×40 | not yet checked by hand; the journey animation itself could not be observed headless | session 5 report |
 | Factual accuracy on 100 questions (spec ≥ 90%) | — | **not measured** (`eval_factual.py` not written) | CLAUDE.md §4 Phase 7 |
