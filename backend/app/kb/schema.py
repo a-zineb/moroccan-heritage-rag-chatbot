@@ -31,6 +31,7 @@ class CardMeta(BaseModel):
     image: str | None = None
     image_credit: str | None = None
     image_license: str | None = None
+    image_source: HttpUrl | None = None            # the photo's Wikimedia Commons file page (session 9)
     sources: list[Source] = Field(min_length=1)
     last_verified: date
 
@@ -39,8 +40,10 @@ class CardMeta(BaseModel):
         # Some fields only make sense together.
         if self.leads_to and not self.bridge:
             raise ValueError("leads_to needs a bridge sentence")
-        if self.image and not (self.image_credit and self.image_license):
-            raise ValueError("image needs image_credit and image_license")
+        # Image policy (2026-12-03): free licenses only, attribution shown, so a photo always comes with
+        # its author, its license and the page it comes from.
+        if self.image and not (self.image_credit and self.image_license and self.image_source):
+            raise ValueError("image needs image_credit, image_license and image_source")
         return self
 
 

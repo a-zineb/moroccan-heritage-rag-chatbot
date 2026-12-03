@@ -9,6 +9,10 @@ longitude: -6.8483
 preview: "Le tombeau de marbre blanc et de tuiles vertes où reposent le roi de l'indépendance et ses deux fils, gardé par la garde royale."
 leads_to: jardin-essais-botaniques
 bridge: "Plus au sud, un paysagiste français a planté en 1914 un jardin-laboratoire où poussent des centaines d'espèces venues du monde entier."
+image: mausolee-mohammed-v.jpg
+image_credit: "JCB1975, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Mausol%C3%A9e_Mohammed_V_by_night.jpg"
 sources:
   - id: S1
     title: "Mausoleum of Mohammed V — Wikipedia"

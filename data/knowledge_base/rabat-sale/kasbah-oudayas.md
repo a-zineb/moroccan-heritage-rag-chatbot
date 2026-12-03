@@ -12,6 +12,7 @@ bridge: "De l'autre côté du Bouregreg, Salé fut la jumelle corsaire de Rabat 
 image: kasbah-oudayas.jpg
 image_credit: "Pline, Wikimedia Commons (File:Bab Oudaïa porte de la Kasbah des Oudaias P1060309.JPG)"
 image_license: "CC BY-SA 3.0"
+image_source: "https://commons.wikimedia.org/wiki/File:Bab_Ouda%C3%AFa_porte_de_la_Kasbah_des_Oudaias_P1060309.JPG"
 sources:
   - id: S1
     title: "Kasbah of the Udayas — Wikipedia"

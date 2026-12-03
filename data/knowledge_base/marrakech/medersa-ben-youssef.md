@@ -9,6 +9,10 @@ longitude: -7.9861
 preview: "La grande école coranique de Marrakech, rebâtie par les Saadiens en 1565 : cour de marbre, stucs, cèdre sculpté et 130 chambres d'étudiants."
 leads_to: palais-bahia
 bridge: "Plus au sud, dans la médina, un ancien esclave devenu grand vizir s'est fait bâtir un palais aux jardins secrets."
+image: medersa-ben-youssef.jpg
+image_credit: "Marco Almbauer, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Medersa_Ben_Youssef_Madrasa_Marrakesh_4.jpg"
 sources:
   - id: S1
     title: "Ben Youssef Madrasa — Wikipedia"

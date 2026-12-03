@@ -9,6 +9,10 @@ longitude: -5.17681
 preview: "Des cascades et des bassins naturels au cœur du parc national de Talassemtane, à environ 50 minutes de Chefchaouen."
 leads_to: pont-de-dieu
 bridge: "Depuis le même barrage, un autre sentier mène à une arche de roche si haute qu'on a du mal à la croire naturelle."
+image: akchour.jpg
+image_credit: "Ritahouari, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Cascades_d%27Akchour.jpg"
 sources:
   - id: S1
     title: "Talassemtane National Park — Lonely Planet"

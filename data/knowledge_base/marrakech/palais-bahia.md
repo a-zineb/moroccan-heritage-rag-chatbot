@@ -9,6 +9,10 @@ longitude: -7.9831
 preview: "Le palais de deux grands vizirs du XIXe siècle : cours de marbre, riads plantés, plafonds peints et l'histoire d'un ancien esclave devenu ministre."
 leads_to: tombeaux-saadiens
 bridge: "Tout près, dans la kasbah, des tombeaux royaux murés pendant des siècles n'ont été retrouvés qu'en 1917."
+image: palais-bahia.jpg
+image_credit: "Matt Kieffer from London, United Kingdom, via Wikimedia Commons"
+image_license: "CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Palais_de_la_Bahia,_Marrakech_(24317824390).jpg"
 sources:
   - id: S1
     title: "Bahia Palace — Wikipedia"

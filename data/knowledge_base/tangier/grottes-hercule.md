@@ -9,6 +9,10 @@ longitude: -5.9393
 preview: "Des grottes face à l'Atlantique dont l'ouverture dessine la carte de l'Afrique, liées à la légende d'Hercule."
 leads_to: medina-chefchaouen
 bridge: "Plus au sud-est, dans les montagnes du Rif, une petite ville aux ruelles peintes en bleu fut fondée en 1471 pour résister aux Portugais."
+image: grottes-hercule.jpg
+image_credit: "رشيدة رقي, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Grotte_d%27Hercule_Tanger.jpg"
 sources:
   - id: S1
     title: "Les grottes d'Hercule de Tanger : un site façonné par la nature — Le360"

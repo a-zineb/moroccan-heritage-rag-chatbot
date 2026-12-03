@@ -9,6 +9,10 @@ longitude: -4.98389
 preview: "La « Porte bleue », grande entrée de Fès el-Bali construite en 1913 : faïences bleues à l'extérieur, vertes à l'intérieur."
 leads_to: medersa-bou-inania
 bridge: "À quelques pas, en descendant la Talaa Kebira, se cache la plus belle école coranique de la ville, bâtie par un sultan mérinide."
+image: bab-boujloud.jpg
+image_credit: "Momed.salhi, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Bab_boujloud_fes.jpg"
 sources:
   - id: S1
     title: "Bab Bou Jeloud — Wikipedia"

@@ -9,6 +9,10 @@ longitude: -6.827250
 preview: "Une école de savants du XIVe siècle, minuscule et somptueuse, avec vue sur Salé et Rabat depuis son toit."
 leads_to: cite-portugaise-mazagan
 bridge: "Plus au sud sur la côte, une femme qui défiait les Portugais est devenue une légende."
+image: medersa-merinide-sale.jpg
+image_credit: "Saralamphotographymorocco, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Mederssa_Sal%C3%A9.jpg"
 sources:
   - id: S1
     title: "Madrasa of Abu al-Hasan — Wikipedia"

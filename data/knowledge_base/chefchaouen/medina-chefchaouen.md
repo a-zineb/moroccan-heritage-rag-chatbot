@@ -9,6 +9,10 @@ longitude: -5.26972
 preview: "La « perle bleue » du Rif, fondée en 1471 : ses ruelles peintes en bleu, la porte Bab el-Aïn et l'héritage des réfugiés d'al-Andalus."
 leads_to: kasbah-chefchaouen
 bridge: "Au cœur de la médina, sur la grande place, une forteresse couleur terre cuite garde la mémoire de la fondation de la ville."
+image: medina-chefchaouen.jpg
+image_credit: "Doalex, via Wikimedia Commons"
+image_license: "CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)"
+image_source: "https://commons.wikimedia.org/wiki/File:Medina_of_Chefchaouen_3.jpg"
 sources:
   - id: S1
     title: "Chefchaouen — Wikipedia"

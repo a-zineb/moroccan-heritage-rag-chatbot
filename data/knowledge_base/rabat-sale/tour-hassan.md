@@ -12,6 +12,7 @@ bridge: "Juste en face, sous un toit de tuiles vertes, reposent le roi de l'indÃ
 image: tour-hassan.jpg
 image_credit: "Bernard Gagnon, Wikimedia Commons (File:Hassan_Tower.jpg)"
 image_license: "CC BY-SA 3.0"
+image_source: "https://commons.wikimedia.org/wiki/File:Hassan_Tower.jpg"
 sources:
   - id: S1
     title: "Hassan Tower â€” Wikipedia"

@@ -9,6 +9,10 @@ longitude: -7.9887
 preview: "La nécropole royale de la dynastie saadienne, murée pendant près de 250 ans et redécouverte en 1917, avec la salle des Douze Colonnes."
 leads_to: menara
 bridge: "À l'ouest de la ville, une immense oliveraie almohade entoure un bassin où se reflètent un pavillon et, par temps clair, l'Atlas."
+image: tombeaux-saadiens.jpg
+image_credit: "Rc1959, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Les.Colonies.fran%C3%A7aises.Helio.Sadag.1931.Flammarion.Maroc._Marrakech._Tombeaux_des_ch%C3%A9rifs_saadiens,_qui_r%C3%A9gn%C3%A8rent_au_XVI%C3%A8_si%C3%A8cle.jpg"
 sources:
   - id: S1
     title: "Saadian Tombs — Wikipedia"

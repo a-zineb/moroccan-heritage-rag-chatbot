@@ -9,6 +9,10 @@ longitude: -5.9234
 preview: "La pointe nord-ouest de l'Afrique, où l'Atlantique rencontre la Méditerranée, et son phare de 1864 devenu musée."
 leads_to: grottes-hercule
 bridge: "Un peu plus au sud, au-dessus de la plage, une grotte dont l'ouverture sur l'océan dessine la carte de l'Afrique."
+image: cap-spartel.jpg
+image_credit: "Ahmed.magdy, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Phare_Cap_Spartel_,Tangier_lighthouse.jpg"
 sources:
   - id: S1
     title: "Cap Spartel, Tanger — Cityzeum"

@@ -9,6 +9,10 @@ longitude: -5.8186
 preview: "Le café en terrasses sur la falaise du Marshan, ouvert en 1921, où l'on boit un thé à la menthe face au détroit et aux côtes espagnoles."
 leads_to: cap-spartel
 bridge: "À l'ouest de la ville, au bout du continent, un phare de 1864 veille là où l'Atlantique rencontre la Méditerranée."
+image: cafe-hafa.jpg
+image_credit: "Ideophagous, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Hafa,_Tangier_(78873).jpg"
 sources:
   - id: S1
     title: "Tangier's legendary café Hafa turns 100 — La Prensa Latina (EFE, 2021)"

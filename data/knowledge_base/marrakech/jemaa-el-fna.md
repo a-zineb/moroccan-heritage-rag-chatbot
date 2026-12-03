@@ -9,6 +9,10 @@ longitude: -7.9892
 preview: "Le cœur de la médina : conteurs, musiciens et stands de nourriture, la place qui a inspiré le patrimoine oral et immatériel de l'UNESCO."
 leads_to: medersa-ben-youssef
 bridge: "Au nord, au-delà des souks, une école coranique aux stucs et aux cèdres sculptés a accueilli des générations d'étudiants."
+image: jemaa-el-fna.jpg
+image_credit: "Jean-Marc Astesana from Voisins le Bretonneux, France, via Wikimedia Commons"
+image_license: "CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Place_Jemaa_El_Fna_(Marrakech)_(177225575).jpg"
 sources:
   - id: S1
     title: "Jemaa el-Fnaa — Wikipedia"

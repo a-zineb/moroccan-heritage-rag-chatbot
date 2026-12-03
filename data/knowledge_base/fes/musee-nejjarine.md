@@ -9,6 +9,10 @@ longitude: -4.97595
 preview: "Un fondouk du XVIIIe siècle restauré, devenu musée du bois sculpté, avec une terrasse sur les toits de la médina."
 leads_to: tanneries-chouara
 bridge: "En suivant l'odeur du cuir, on arrive aux terrasses qui dominent les cuves colorées de la plus grande tannerie de Fès."
+image: musee-nejjarine.jpg
+image_credit: "Salah Ghrissi, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Porte_du_mus%C3%A9e_Nejjarine.jpg"
 sources:
   - id: S1
     title: "Musée Nejjarine — Barceló"

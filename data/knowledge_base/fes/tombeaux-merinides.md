@@ -9,6 +9,10 @@ longitude: -4.97924
 preview: "Des tombeaux du XIVe siècle en ruine sur la colline au nord de la médina : le plus beau panorama de Fès, surtout au coucher du soleil."
 leads_to: tour-hassan
 bridge: "À l'ouest, sur la côte atlantique, un minaret inachevé du XIIe siècle se dresse face au fleuve, à l'entrée de Rabat."
+image: tombeaux-merinides.jpg
+image_credit: "Médiathèque de l'architecture et du patrimoine ( image ), via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Tombeaux_des_M%C3%A9rinides_-_Tombeaux_des_M%C3%A9rinides_-_F%C3%A8s_-_M%C3%A9diath%C3%A8que_de_l%27architecture_et_du_patrimoine_-_AP62T080472.jpg"
 sources:
   - id: S1
     title: "Marinid Tombs — Wikipedia"

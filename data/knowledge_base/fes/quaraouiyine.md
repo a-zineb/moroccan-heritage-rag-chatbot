@@ -9,6 +9,10 @@ longitude: -4.97333
 preview: "Fondée en 859 par Fatima al-Fihri, c'est le cœur spirituel de Fès, considérée comme la plus ancienne université encore en activité."
 leads_to: musee-nejjarine
 bridge: "Tout près, sur la place des menuisiers, un ancien caravansérail du XVIIIe siècle expose l'art du bois sculpté."
+image: quaraouiyine.jpg
+image_credit: "Hiroki Ogawa, via Wikimedia Commons"
+image_license: "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Mosquee_et_Universite_Karaouiyne_Fez_el_Bali_Fez_Morocco_-_panoramio.jpg"
 sources:
   - id: S1
     title: "University of al-Qarawiyyin — Wikipedia"

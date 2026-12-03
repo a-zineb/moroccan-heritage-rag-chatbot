@@ -9,6 +9,10 @@ longitude: -5.81068
 preview: "Le palais offert aux États-Unis par le sultan en 1821 : première propriété américaine à l'étranger, aujourd'hui musée et centre culturel."
 leads_to: kasbah-tanger
 bridge: "En montant vers le point le plus haut de la médina, la kasbah garde le palais des gouverneurs et une porte peinte par Matisse."
+image: legation-americaine.jpg
+image_credit: "Diego Delso, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Museo_del_Antiguo_Legado_Estadounidense,_T%C3%A1nger,_Marruecos,_2015-12-11,_DD_44-46_HDR.JPG"
 sources:
   - id: S1
     title: "American Legation, Tangier — Wikipedia"

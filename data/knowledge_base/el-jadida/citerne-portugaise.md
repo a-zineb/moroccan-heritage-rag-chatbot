@@ -9,6 +9,10 @@ longitude: -8.5016
 preview: "Une ancienne salle d'armes portugaise devenue citerne, où 25 piliers se reflètent dans l'eau sous un puits de lumière. Fermée pour travaux."
 leads_to: eglise-assomption
 bridge: "Juste à côté, une église de style manuélin rappelle les messes des soldats portugais face à l'Atlantique."
+image: citerne-portugaise.jpg
+image_credit: "Guilandre, via Wikimedia Commons"
+image_license: "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:La_Citerne_portugaise.jpg"
 sources:
   - id: S1
     title: "Portuguese Cistern — Showcaves.com"

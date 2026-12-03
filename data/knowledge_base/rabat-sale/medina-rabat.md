@@ -9,6 +9,10 @@ longitude: -6.8350
 preview: "La vieille ville bâtie par les réfugiés andalous au XVIIe siècle : souks couverts, rue des Consuls et murailles, à deux pas de l'océan."
 leads_to: kasbah-oudayas
 bridge: "Au bout de la rue des Consuls, derrière une grande porte almohade, se cache le premier cœur de Rabat, perché au-dessus de l'océan."
+image: medina-rabat.jpg
+image_credit: "Petar Milošević, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Fountaine,_Medina_of_Rabat_(%D9%86%D8%A7%D9%81%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%A7%D9%84%D8%B9%D8%AA%D9%8A%D9%82%D8%A9_%D8%A8%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7).jpg"
 sources:
   - id: S1
     title: "Andalusian wall of Rabat — Wikipedia"

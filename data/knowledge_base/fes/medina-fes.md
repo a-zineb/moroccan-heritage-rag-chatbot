@@ -9,6 +9,10 @@ longitude: -4.9778
 preview: "La plus ancienne partie de Fès, fondée par les Idrissides entre 789 et 808 : un labyrinthe de ruelles inscrit à l'UNESCO depuis 1981."
 leads_to: bab-boujloud
 bridge: "À l'ouest de la vieille ville, une porte monumentale couverte de faïences bleues sert aujourd'hui d'entrée principale."
+image: medina-fes.jpg
+image_credit: "R Prazeres, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Fes_medina_walls_DSCF2751.jpg"
 sources:
   - id: S1
     title: "Médina de Fès — UNESCO, Centre du patrimoine mondial"

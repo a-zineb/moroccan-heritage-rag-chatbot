@@ -9,6 +9,10 @@ longitude: -8.5520
 preview: "La grande plage au sud d'El Jadida : sable doré, surf, eau fraîche et l'un des plus beaux couchers de soleil de la côte."
 leads_to: moulay-abdallah
 bridge: "Un peu plus au sud, l'ancien ribat de Tit accueille chaque été l'un des plus grands moussems de cavaliers du Maroc."
+image: sidi-bouzid.jpg
+image_credit: "Snipervga, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Sidi_Bouzid_El_Jadida_.jpg"
 sources:
   - id: S1
     title: "Sidi Bouzid — Lonely Planet"

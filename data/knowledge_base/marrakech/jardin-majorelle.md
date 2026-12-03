@@ -7,6 +7,10 @@ profiles: [couple, famille, passionne_histoire]
 latitude: 31.6417
 longitude: -8.0033
 preview: "Le jardin du peintre Jacques Majorelle, sauvé par Yves Saint Laurent et Pierre Bergé : bleu Majorelle, cactus, palmiers et musée berbère."
+image: jardin-majorelle.jpg
+image_credit: "Viault, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Le_jardin_des_majorelle_16.JPG"
 sources:
   - id: S1
     title: "Jardin Majorelle — Lonely Planet"

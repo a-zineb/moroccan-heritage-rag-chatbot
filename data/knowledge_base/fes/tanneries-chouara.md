@@ -9,6 +9,10 @@ longitude: -4.970948
 preview: "La plus grande tannerie de Fès : des cuves de couleurs vues depuis les terrasses des boutiques de cuir, un brin de menthe sous le nez."
 leads_to: tombeaux-merinides
 bridge: "Pour voir toute la médina d'un coup d'œil, il faut monter sur la colline au nord, où des tombeaux en ruine dominent la ville."
+image: tanneries-chouara.jpg
+image_credit: "Guallendra, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:F%C3%A8s_tannerie_Chouara_souk.jpg"
 sources:
   - id: S1
     title: "Chouara Tannery — Wikipedia"

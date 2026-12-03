@@ -9,6 +9,10 @@ longitude: -7.993541
 preview: "La plus grande mosquée de Marrakech et son minaret almohade de 77 mètres, repère de toute la ville, avec ses jardins ouverts à tous."
 leads_to: jemaa-el-fna
 bridge: "À quelques minutes à pied, une grande place s'anime chaque soir de conteurs, de musiciens et de stands fumants."
+image: koutoubia.jpg
+image_credit: "Baca12, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_de_la_Koutoubia_-_marakesh.jpg"
 sources:
   - id: S1
     title: "Kutubiyya Mosque — Wikipedia"

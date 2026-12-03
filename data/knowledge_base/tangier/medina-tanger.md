@@ -9,6 +9,10 @@ longitude: -5.8127
 preview: "La porte d'entrée de Tanger : le Grand Socco, la porte Bab Fass, le Petit Socco et ses cafés, dans une ville qui fut zone internationale."
 leads_to: legation-americaine
 bridge: "À quelques ruelles, un palais offert par un sultan est devenu la toute première propriété des États-Unis hors de leur territoire."
+image: medina-tanger.jpg
+image_credit: "Unknown author, via Wikimedia Commons"
+image_license: "CC BY-SA 1.0 (https://creativecommons.org/licenses/by-sa/1.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Tanger_m%C3%A9dina.JPG"
 sources:
   - id: S1
     title: "Grand Socco — Wikipedia"

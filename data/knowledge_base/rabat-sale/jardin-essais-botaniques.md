@@ -9,6 +9,10 @@ longitude: -6.8390
 preview: "Un jardin-laboratoire de 1914 au cœur de Rabat : 17 hectares, plus de 600 espèces de plantes et un jardin andalou ombragé."
 leads_to: chellah
 bridge: "Au sud, derrière une porte mérinide, des ruines romaines et des cigognes veillent sur une nécropole royale bien plus ancienne."
+image: jardin-essais-botaniques.jpg
+image_credit: "Karbayman97, via Wikimedia Commons"
+image_license: "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Jardin_d%27essais_botaniques_rabat.jpg"
 sources:
   - id: S1
     title: "Botanical Trial Garden — Visit Rabat"

@@ -9,6 +9,10 @@ longitude: -9.0333
 preview: "Une lagune calme protégée de l'Atlantique, classée zone humide Ramsar, célèbre pour ses huîtres, ses flamants roses et sa kasbah saadienne."
 leads_to: koutoubia
 bridge: "Plus au sud-est, à l'intérieur des terres, un minaret almohade de 77 mètres veille sur la ville rouge."
+image: oualidia.jpg
+image_credit: "Hugues, via Wikimedia Commons"
+image_license: "CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Lagune_Oualidia-01-chugues.jpg"
 sources:
   - id: S1
     title: "El Jadida and around (Oualidia) — Rough Guides"

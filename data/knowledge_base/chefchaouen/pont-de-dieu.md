@@ -9,6 +9,10 @@ longitude: -5.175592
 preview: "Une arche naturelle de calcaire rouge au-dessus des gorges de l'oued Farda, à une courte randonnée d'Akchour, dans le parc de Talassemtane."
 leads_to: medina-fes
 bridge: "Au sud, au pied du Moyen Atlas, s'étend la plus ancienne médina impériale du Maroc, fondée à la fin du VIIIe siècle."
+image: pont-de-dieu.jpg
+image_credit: "GuHKS, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Akchour,_Chefchaouen_2.jpg"
 sources:
   - id: S1
     title: "Pont de Dieu — Showcaves"

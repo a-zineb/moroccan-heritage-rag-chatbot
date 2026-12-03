@@ -9,6 +9,10 @@ longitude: -8.5019
 preview: "Une forteresse portugaise de la Renaissance posée sur l'Atlantique, avec ses remparts, ses bastions et une légende de résistance."
 leads_to: citerne-portugaise
 bridge: "Sous les ruelles de la cité, une immense salle voûtée remplie d'eau et de lumière attend les visiteurs dans le silence."
+image: cite-portugaise-mazagan.jpg
+image_credit: "Xpelli, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Minaret_of_the_Great_Mosque_of_Mazagan,_Portuguese_City_of_El_Jadida_-_Oct_2026.jpg"
 sources:
   - id: S1
     title: "El Jadida — Wikipedia"

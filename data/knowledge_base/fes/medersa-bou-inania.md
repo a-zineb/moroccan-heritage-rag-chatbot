@@ -9,6 +9,10 @@ longitude: -4.98278
 preview: "Chef-d'œuvre de l'art mérinide, bâti vers 1350 par le sultan Abou Inan : à la fois école coranique et mosquée du vendredi."
 leads_to: quaraouiyine
 bridge: "Plus bas, au cœur de la médina, une femme venue de Kairouan fonda au IXe siècle la mosquée qui deviendrait une université."
+image: medersa-bou-inania.jpg
+image_credit: "Anonymous Unknown author, via Wikimedia Commons"
+image_license: "Public domain (https://commons.wikimedia.org/wiki/File:M%C3%A9dersa_Bou_Inania,_cour_int%C3%A9rieure_et_minaret_B335222103_02_FP7952834.jpg)"
+image_source: "https://commons.wikimedia.org/wiki/File:M%C3%A9dersa_Bou_Inania,_cour_int%C3%A9rieure_et_minaret_B335222103_02_FP7952834.jpg"
 sources:
   - id: S1
     title: "Bou Inania Madrasa — Wikipedia"

@@ -9,6 +9,10 @@ longitude: -5.2530
 preview: "Une mosquée blanche des années 1920 sur la colline à l'est de la ville, à 20–30 minutes à pied : la plus belle vue au coucher du soleil."
 leads_to: akchour
 bridge: "Plus loin dans les montagnes du Rif, le parc national de Talassemtane cache des cascades et des bassins naturels."
+image: mosquee-espagnole.jpg
+image_credit: "Houssain tork, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_Bouzaafar_%C3%A0_Chefchaouen.jpg"
 sources:
   - id: S1
     title: "Spanish Mosque — GPSmyCity"

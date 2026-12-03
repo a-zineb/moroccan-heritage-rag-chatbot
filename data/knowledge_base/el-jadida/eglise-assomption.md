@@ -9,6 +9,10 @@ longitude: -8.5013
 preview: "L'ancienne église paroissiale des Portugais de Mazagan, de style manuélin, aujourd'hui désacralisée et devenue espace culturel."
 leads_to: azemmour
 bridge: "Plus au nord, au bord de l'oued Oum Er-Rbia, une médina blanche a elle aussi connu les Portugais avant El Jadida."
+image: eglise-assomption.jpg
+image_credit: "Jklamo, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Notre-Dame-de-l%27AssomptionJadida.jpg"
 sources:
   - id: S1
     title: "Church of the Assumption (El Jadida) — Wikipedia"

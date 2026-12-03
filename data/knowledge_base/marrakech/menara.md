@@ -9,6 +9,10 @@ longitude: -8.0236
 preview: "Une immense oliveraie almohade autour d'un grand bassin et de son pavillon, avec vue sur l'Atlas : un jardin public gratuit et calme."
 leads_to: jardin-majorelle
 bridge: "Au nord, dans la ville nouvelle, un peintre français a créé un jardin d'un bleu éclatant que Yves Saint Laurent a sauvé."
+image: menara.jpg
+image_credit: "Bernard Gagnon, via Wikimedia Commons"
+image_license: "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Jardins_de_la_M%C3%A9nara.jpg"
 sources:
   - id: S1
     title: "Menara Gardens — Wikipedia"

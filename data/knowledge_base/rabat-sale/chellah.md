@@ -12,6 +12,7 @@ bridge: "Au nord, derrière les remparts, des réfugiés venus d'Andalousie ont 
 image: chellah.jpg
 image_credit: "Davide Cesare Veniani, Wikimedia Commons (File:Rabat,_Chellah_ruins_7.jpg)"
 image_license: "CC BY-SA 3.0"
+image_source: "https://commons.wikimedia.org/wiki/File:Rabat,_Chellah_ruins_7.jpg"
 sources:
   - id: S1
     title: "Chellah — Wikipedia"

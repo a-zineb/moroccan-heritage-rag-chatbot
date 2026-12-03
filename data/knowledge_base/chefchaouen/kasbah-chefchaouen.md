@@ -9,6 +9,10 @@ longitude: -5.2627
 preview: "La forteresse couleur terre cuite de la place Outa el-Hammam : jardin andalou, ancienne prison, musée ethnographique et tour panoramique."
 leads_to: grande-mosquee-chefchaouen
 bridge: "Juste à côté, sur la même place, un minaret octogonal rare au Maroc domine les cafés et les terrasses."
+image: kasbah-chefchaouen.jpg
+image_credit: "Boubloub, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Morocco_Chefchaouen_prison.jpg"
 sources:
   - id: S1
     title: "Chefchaouen (Kasbah, fondation) — Wikiwand"

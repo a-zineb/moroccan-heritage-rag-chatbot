@@ -9,6 +9,10 @@ longitude: -8.5870
 preview: "L'ancien ribat de Tit, berceau de la famille soufie Amghar, qui accueille chaque mois d'août un immense moussem de tbourida."
 leads_to: oualidia
 bridge: "Plus au sud, une lagune calme, protégée de l'océan, est célèbre pour ses huîtres et ses oiseaux."
+image: moulay-abdallah.jpg
+image_credit: "Xpelli, via Wikimedia Commons"
+image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+image_source: "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Moulay_Abdellah_and_mosque_minaret_at_Ribat_Tit_-_Oct_2026.jpg"
 sources:
   - id: S1
     title: "Nouvelles recherches archéologiques sur le ribāṭ de Tīṭ — Hespéris-Tamuda (2017)"
