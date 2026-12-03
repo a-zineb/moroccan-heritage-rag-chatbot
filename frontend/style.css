@@ -49,6 +49,23 @@ a { color: var(--blue); }
     repeating-conic-gradient(from 45deg, var(--saffron) 0 25%, var(--blue) 0 50%);
   background-size: 16px 16px, 16px 16px;
 }
+/* Tab bar (nav.js): Chat | Map | Route of legends; the active tab looks like a sand tab joined to the page */
+.tabbar {
+  max-width: 1100px; margin: 0 auto; padding: 8px 16px 0;
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 12px;
+}
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.tab {
+  display: inline-block; padding: 6px 14px; color: #fff; font-weight: 600; text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.45); border-bottom: none; border-radius: 10px 10px 0 0;
+}
+.tab:hover { background: rgba(255, 255, 255, 0.12); }
+.tab.active { color: var(--blue-deep); background: var(--sand); border-color: var(--sand); }
+.back-button {
+  margin-bottom: 4px; padding: 4px 12px; font: inherit; font-size: 0.9rem; color: var(--blue-deep); cursor: pointer;
+  background: #ffe9b0; border: none; border-radius: 999px;
+}
+.back-button:hover { background: #fff; }
 .header-inner {
   max-width: 1100px; margin: 0 auto; padding: 14px 16px 8px;
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
@@ -57,7 +74,6 @@ a { color: var(--blue); }
 .site-header h1 { margin: 0; font-family: var(--display); font-size: 1.8rem; letter-spacing: 0.02em; color: #fff; }
 .site-header p { margin: 0; color: #f3e6cc; }
 .header-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.site-header .nav-link { color: #fff; font-weight: 600; text-underline-offset: 3px; }
 .site-header label { color: #f3e6cc; }
 .site-header select { padding: 4px 6px; font: inherit; border-radius: 6px; border: 1px solid #fff; }
 .site-header :focus-visible { outline-color: #ffd36b; }

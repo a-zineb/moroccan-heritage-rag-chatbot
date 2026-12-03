@@ -268,16 +268,22 @@ def legends_tests() -> list[bool]:
                          and "fetch(`${API_URL}/cards`)" in leg_js and "/chat" not in leg_js
                          and leg_js.count("tell:") == 4 and "innerHTML" not in leg_js
                          and "isSafeUrl(source.url)" in leg_js))
-    results.append(check("legends page linked from the chat and the map (4 languages), route-of-legends layer",
-                         'id="legends-link"' in ui.get("/").text and 'id="legends-link"' in ui.get("/map.html").text
-                         and app_js.count("legendsPage:") == 4 and map_js.count("legendRoute:") == 4))
+    nav_js = ui.get("/nav.js").text
+    results.append(check("tab bar on the 3 pages (nav.js, 4 languages, active tab, Back on map/legends), route-of-legends layer",
+                         all('id="tabbar"' in ui.get(p).text and 'src="nav.js"' in ui.get(p).text
+                             for p in ("/", "/map.html", "/legends.html"))
+                         and nav_js.count("legends:") == 4 and nav_js.count("back:") == 4
+                         and 'aria-current", "page"' in nav_js and "history.back()" in nav_js
+                         and "innerHTML" not in nav_js and 'GenNav.render("chat"' in app_js
+                         and 'GenNav.render("map"' in map_js and 'GenNav.render("legends"' in ui.get("/legends.js").text
+                         and map_js.count("legendRoute:") == 4))
     css = ui.get("/style.css").text
     pages = [ui.get(p).text for p in ("/", "/map.html", "/legends.html")]
     results.append(check("redesign: route chips (6 cities) on the 3 pages, no font/CSS CDN, no new script",
                          all(p.count('data-city="') == 6 and 'id="route-chips"' in p for p in pages)
                          and "fonts.googleapis" not in css + "".join(pages) and "@import" not in css
                          and "@font-face" not in css
-                         and sum(p.count("<script") for p in pages) == 4))   # app.js, leaflet + map.js, legends.js
+                         and sum(p.count("<script") for p in pages) == 7))   # nav.js x3, app.js, leaflet + map.js, legends.js
     results.append(check("redesign: welcome panel with 6 prefill examples, agent badge, quotes, reduced motion",
                          'id="welcome"' in pages[0] and app_js.count("const EXAMPLES = [") == 1
                          and "renderAnswer(pending, data)" in app_js and "agent-badge" in app_js

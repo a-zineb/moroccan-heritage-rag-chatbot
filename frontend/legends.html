@@ -11,14 +11,14 @@
 </head>
 <body class="legends-page">
   <header class="site-header">
+    <!-- Tab bar (all pages): Chat | Map | Route of legends, + "Back" on map and legends. Drawn by nav.js. -->
+    <nav id="tabbar" class="tabbar" aria-label="Pages du guide"></nav>
     <div class="header-inner">
       <div class="brand">
         <h1>GenAItext</h1>
         <p id="subtitle">La route des légendes</p>
       </div>
       <div class="header-nav">
-        <a id="chat-link" class="nav-link" href="index.html">Chat</a>
-        <a id="map-link" class="nav-link" href="map.html">Carte</a>
         <label for="language" id="language-label">Langue</label>
         <select id="language">
           <option value="fr">Français</option>
@@ -46,6 +46,7 @@
     <div id="route"></div>
   </main>
 
+  <script src="nav.js"></script>
   <script src="legends.js"></script>
 </body>
 </html>

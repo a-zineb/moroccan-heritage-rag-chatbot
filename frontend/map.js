@@ -21,25 +21,25 @@ const LABELS = {
         error: "Impossible de charger les monuments. L'API est-elle lancée ?",
         question: (name) => `Raconte-moi l'histoire de : ${name}`, journey: "Le voyage",
         legend: "Légende", legendLabel: "Tradition, pas un fait établi", legendLayer: "📜 Lieux à légende",
-        hasLegend: "Ce lieu a une légende", legendsPage: "Route des légendes", legendRoute: "📜 Route des légendes" },
+        hasLegend: "Ce lieu a une légende", legendRoute: "📜 Route des légendes" },
   en: { replay: "Replay the journey", photo: "Photo:", nextStop: "Next stop:", subtitle: "Journey map", language: "Language", chat: "Chat", cities: "Cities on the journey",
         allCities: "← All cities", ask: "Ask about it", loading: "Loading the map…",
         error: "Could not load the monuments. Is the API running?",
         question: (name) => `Tell me the story of ${name}`, journey: "The journey",
         legend: "Legend", legendLabel: "Tradition, not an established fact", legendLayer: "📜 Places with a legend",
-        hasLegend: "This place has a legend", legendsPage: "Route of legends", legendRoute: "📜 Route of legends" },
+        hasLegend: "This place has a legend", legendRoute: "📜 Route of legends" },
   es: { replay: "Volver a ver el viaje", photo: "Foto:", nextStop: "Próxima etapa:", subtitle: "Mapa del viaje", language: "Idioma", chat: "Chat", cities: "Ciudades del viaje",
         allCities: "← Todas las ciudades", ask: "Preguntar", loading: "Cargando el mapa…",
         error: "No se pudieron cargar los monumentos. ¿Está la API en marcha?",
         question: (name) => `Cuéntame la historia de ${name}`, journey: "El viaje",
         legend: "Leyenda", legendLabel: "Tradición, no un hecho comprobado", legendLayer: "📜 Lugares con leyenda",
-        hasLegend: "Este lugar tiene una leyenda", legendsPage: "Ruta de las leyendas", legendRoute: "📜 Ruta de las leyendas" },
+        hasLegend: "Este lugar tiene una leyenda", legendRoute: "📜 Ruta de las leyendas" },
   ar: { replay: "إعادة عرض الرحلة", photo: "صورة:", nextStop: "المحطة التالية:", subtitle: "خريطة الرحلة", language: "اللغة", chat: "المحادثة", cities: "مدن الرحلة",
         allCities: "← كل المدن", ask: "اسأل عنه", loading: "جارٍ تحميل الخريطة…",
         error: "تعذر تحميل المعالم. هل الخادم يعمل؟",
         question: (name) => `احكِ لي قصة ${name}`, journey: "الرحلة",
         legend: "أسطورة", legendLabel: "رواية متوارثة، وليست حقيقة ثابتة", legendLayer: "📜 أماكن ذات أسطورة",
-        hasLegend: "لهذا المكان أسطورة", legendsPage: "طريق الأساطير", legendRoute: "📜 طريق الأساطير" },
+        hasLegend: "لهذا المكان أسطورة", legendRoute: "📜 طريق الأساطير" },
 };
 
 // URL parameters: ?city=fes (city page) and ?lang=en (UI language). Unknown values are ignored.
@@ -75,12 +75,7 @@ function applyLanguage() {
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.getElementById("subtitle").textContent = t.subtitle;
   document.getElementById("language-label").textContent = t.language;
-  const chat = document.getElementById("chat-link");
-  chat.textContent = t.chat;
-  chat.href = pageUrl("index.html");
-  const legendsLink = document.getElementById("legends-link");
-  legendsLink.textContent = t.legendsPage;
-  legendsLink.href = pageUrl("legends.html");
+  GenNav.render("map", lang);               // tab bar + Back (nav.js)
   const select = document.getElementById("language");
   select.value = lang;
   // changing the language reloads the page with ?lang=..., keeping the city

@@ -96,12 +96,7 @@ function applyLanguage() {
   document.getElementById("subtitle").textContent = t.title;
   document.getElementById("language-label").textContent = t.language;
   document.getElementById("intro").textContent = t.intro;
-  const chat = document.getElementById("chat-link");
-  chat.textContent = t.chat;
-  chat.href = pageUrl("index.html");
-  const map = document.getElementById("map-link");
-  map.textContent = t.map;
-  map.href = pageUrl("map.html");
+  GenNav.render("legends", lang);           // tab bar + Back (nav.js)
   const select = document.getElementById("language");
   select.value = lang;
   select.addEventListener("change", () => {
