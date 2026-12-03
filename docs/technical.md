@@ -230,8 +230,10 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 - **Web page:** every text from the API is inserted with `textContent` (no HTML injection); only http(s) links
   are clickable; Leaflet is pinned with an SRI hash; CORS allows only localhost; errors return a generic message.
 - **No surprise API calls:** map and journey links PREFILL a question, they never send it.
-- **Conversation memory:** the session id lives only in a JS variable (no browser storage, no cookie); the server
-  keeps city / card / agent / language in process memory (30 min); the routing log keeps a 12-character hash of
+- **Conversation memory:** the page keeps the session id and this tab's conversations in **sessionStorage** (reviewer
+  decision 2026-12-03, 16fda40): data only (question text and the API's answer fields), never HTML, checked when read
+  back, at most 20 conversations, deleted when the tab closes; no localStorage, no cookie. The server keeps city /
+  card / agent / language in process memory (30 min); the routing log keeps a 12-character hash of
   the id, never the id; `feedback.db` stores nothing about the session.
 - **Photos:** 34 cards, Wikimedia Commons, free licenses only, each checked by hand; the credit, license and Commons
   link are always shown with the photo (§2).
