@@ -9,10 +9,6 @@ longitude: -5.8137
 preview: "La citadelle au sommet de la médina : le palais Dar el-Makhzen devenu musée, ses jardins andalous et la porte Bab el-Assa peinte par Matisse."
 leads_to: tombeaux-pheniciens
 bridge: "Juste au-delà des remparts, sur la falaise du Marshan, des tombes creusées dans la roche font face au détroit de Gibraltar."
-image: kasbah-tanger.jpg
-image_credit: "Rachidourkia, via Wikimedia Commons"
-image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
-image_source: "https://commons.wikimedia.org/wiki/File:La_kasbah_de_Tanger_Mus%C3%A9e_des_cultures_M%C3%A9diterran%C3%A9ennes_3.jpg"
 sources:
   - id: S1
     title: "Musée de la Kasbah des cultures méditerranéennes — Lonely Planet (FR)"

@@ -9,10 +9,6 @@ longitude: -5.262333
 preview: "La plus ancienne mosquée de la ville, au minaret octogonal, sur la place centrale bordée de cafés où bat le cœur de Chefchaouen."
 leads_to: ras-el-maa
 bridge: "Quelques ruelles plus haut, à la porte nord-est de la médina, l'eau de la montagne jaillit en cascades."
-image: grande-mosquee-chefchaouen.jpg
-image_credit: "M.elmahi, via Wikimedia Commons"
-image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
-image_source: "https://commons.wikimedia.org/wiki/File:Chefchaouen_Place_Outa_EL_Hamam.jpg"
 sources:
   - id: S1
     title: "Grand Mosque of Chefchaouen — Wikipedia"

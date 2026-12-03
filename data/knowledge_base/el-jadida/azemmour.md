@@ -9,10 +9,6 @@ longitude: -8.3422
 preview: "Une médina blanche au bord de l'Oum Er-Rbia, occupée par les Portugais, patrie d'un explorateur de l'Amérique et refuge d'artistes."
 leads_to: sidi-bouzid
 bridge: "De retour vers le sud, au-delà d'El Jadida, une longue plage de sable attend les familles jusqu'au coucher du soleil."
-image: azemmour.jpg
-image_credit: "Bertrand SOUBEYRAND, via Wikimedia Commons"
-image_license: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
-image_source: "https://commons.wikimedia.org/wiki/File:Azemmour_mobilit%C3%A9_urbaine-photo_Bertrand_SOUBEYRAND.jpg"
 sources:
   - id: S1
     title: "Azemmour — Wikipedia"
