@@ -47,8 +47,11 @@
     <!-- City links (all cities) or the city's cards in leads_to order (city page). Filled by map.js. -->
     <nav id="panel" aria-label="Villes">
       <h2 id="panel-title"></h2>
-      <ol id="panel-list"></ol>
-      <p id="panel-status" role="status"></p>
+      <!-- only this part scrolls, below the arch: the arch frame (#panel) never clips the list (fix 2026-12-03) -->
+      <div id="panel-scroll" class="panel-scroll">
+        <ol id="panel-list"></ol>
+        <p id="panel-status" role="status"></p>
+      </div>
     </nav>
     <div id="map" role="region" aria-label="Carte"></div>
   </main>

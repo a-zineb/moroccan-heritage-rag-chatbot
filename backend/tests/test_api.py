@@ -99,6 +99,7 @@ def main() -> None:
     results += journey_tests()
     results += legends_tests()
     results += photo_tests()
+    results += map_fix_tests()
     print(f"\n{sum(results)}/{len(results)} OK")
 
 
@@ -253,6 +254,24 @@ class StoryWorkflow(FakeWorkflow):
 
     def run(self, question, default_language="fr", session_id=None):
         return {**super().run(question, default_language, session_id), **self.extra}
+
+
+def map_fix_tests() -> list[bool]:
+    """Browser-test fixes (Zineb, 2026-12-03). Static checks; the real check is the headless one in the session report."""
+    results = []
+    ui = TestClient(create_app(FakeWorkflow()))
+    map_js, css, html = ui.get("/map.js").text, ui.get("/style.css").text, ui.get("/map.html").text
+    results.append(check("replay on a city page animates THAT city (drawJourney gets the city, on load and on click)",
+                         "drawJourney(journey, order, false, cityParam)" in map_js
+                         and "drawJourney(journey, order, true, cityParam)" in map_js and "function animateStretch" in map_js
+                         and "Math.max(0, (now - start) / CITY_MS)" in map_js))
+    results.append(check("arch panel: frame never scrolls (overflow: clip), only #panel-scroll scrolls, replay outside it",
+                         'id="panel-scroll"' in html and "overflow: clip" in css and ".panel-scroll {" in css
+                         and 'document.getElementById("panel").appendChild(replay)' in map_js))
+    results.append(check("no-photo card: emblem marker (same 40 px frame), no plain circle marker",
+                         "function emblemIcon" in map_js and "GenNav.emblem(" in map_js and "circleMarker" not in map_js
+                         and "innerHTML" not in map_js))
+    return results
 
 
 def photo_tests() -> list[bool]:

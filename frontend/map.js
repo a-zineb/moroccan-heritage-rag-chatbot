@@ -244,24 +244,45 @@ function photoIcon(card, color) {
                      popupAnchor: [0, -20], tooltipAnchor: [20, 0] });
 }
 
+// A card WITHOUT a photo: the site emblem in the same 40 px round frame (an empty dot looked broken).
+function emblemIcon(color) {
+  const box = document.createElement("span");
+  box.className = "emblem-marker";
+  box.style.borderColor = color;
+  box.append(GenNav.emblem(34));           // SVG built with DOM calls (no markup string)
+  return L.divIcon({ className: "photo-marker", html: box, iconSize: [40, 40], iconAnchor: [20, 20],
+                     popupAnchor: [0, -20], tooltipAnchor: [20, 0] });
+}
+
 // The journey line, drawn city by city (Tanger, then Chefchaouen, ...) in about 7 s. Each city gets
 // the same time; inside a city its points are added one by one. With "reduce motion" set in the
 // system, the AUTOMATIC drawing on load is done at once (no animation); an explicit click on
 // "Replay the journey" always animates (the user asked for it). Bug fixed 2026-12-02: with Windows
 // animations off, the replay button used to redraw the full line at once, so it seemed to do nothing.
+//
+// Bug fixed 2026-12-03: on a CITY page the replay still drew the whole route in 7 s (about 1.2 s per city), so
+// the visible city was redrawn in about a second and the remaining time was spent off-screen (in Marrakech, the
+// last city, the line even vanished for about 6 s). Now a city page animates only its own stretch, from the last
+// stop of the previous city, over CITY_MS; the rest of the route is shown at once.
 const JOURNEY_MS = 7000;
+const CITY_MS = 4000;
 let journeyFrame = null;
 
 function reducedMotion() {
   return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function drawJourney(line, order, explicit = false) {
+function drawJourney(line, order, explicit = false, city = null) {
   const points = order.map((c) => [c.lat, c.lon]);
   if (journeyFrame !== null) cancelAnimationFrame(journeyFrame);
   journeyFrame = null;
   if (!explicit && reducedMotion()) {
     line.setLatLngs(points);
+    return;
+  }
+  const inCity = order.map((c, i) => (c.city === city ? i : -1)).filter((i) => i >= 0);
+  if (inCity.length) {
+    animateStretch(line, points, Math.max(0, inCity[0] - 1), inCity[inCity.length - 1] + 1);
     return;
   }
   // ends[k] = index just after the last card of the k-th city on the route
@@ -283,6 +304,35 @@ function drawJourney(line, order, explicit = false) {
     line.setLatLngs(points.slice(0, from + Math.max(1, Math.ceil(share * (ends[k] - from)))));
     journeyFrame = requestAnimationFrame(frame);
   };
+  journeyFrame = requestAnimationFrame(frame);
+}
+
+// Draw points[from .. to-1] over CITY_MS, the last segment growing smoothly; the route before `from` is shown at
+// once and the rest of the route is added at the end.
+function animateStretch(line, points, from, to) {
+  const stretch = points.slice(from, to);
+  const steps = stretch.length - 1;
+  if (steps < 1) {
+    line.setLatLngs(points);
+    return;
+  }
+  const before = points.slice(0, from);
+  const start = performance.now();
+  const frame = (now) => {
+    const f = Math.max(0, (now - start) / CITY_MS);   // the first frame's time can be just BEFORE `start`
+    if (f >= 1) {
+      line.setLatLngs(points);
+      journeyFrame = null;
+      return;
+    }
+    const pos = f * steps;
+    const i = Math.floor(pos);
+    const r = pos - i;
+    const [a, b] = [stretch[i], stretch[i + 1]];
+    line.setLatLngs([...before, ...stretch.slice(0, i + 1), [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r]]);
+    journeyFrame = requestAnimationFrame(frame);
+  };
+  line.setLatLngs(before);
   journeyFrame = requestAnimationFrame(frame);
 }
 
@@ -368,11 +418,8 @@ async function main() {
   for (const card of cards) {
     const city = CITIES[card.city] || { name: card.city, color: "#555" };
     if (!groups[card.city]) groups[card.city] = L.layerGroup().addTo(map);
-    const marker = (card.image
-      ? L.marker([card.lat, card.lon], { icon: photoIcon(card, city.color), alt: card.name })
-      : L.circleMarker([card.lat, card.lon], {
-          radius: 8, color: "#fff", weight: 2, fillColor: city.color, fillOpacity: 0.9,
-        })).bindPopup(popupContent(card));
+    const icon = card.image ? photoIcon(card, city.color) : emblemIcon(city.color);
+    const marker = L.marker([card.lat, card.lon], { icon, alt: card.name }).bindPopup(popupContent(card));
     marker.bindTooltip(tooltipContent(card));
     groups[card.city].addLayer(marker);
     markers.set(card.id, marker);
@@ -382,7 +429,7 @@ async function main() {
   // drawn city by city; "Replay the journey" draws it again.
   const order = chainOrder(cards);
   const journey = L.polyline([], { color: "#d98e04", weight: 3, opacity: 0.8, dashArray: "6 6" }).addTo(map);
-  drawJourney(journey, order);
+  drawJourney(journey, order, false, cityParam);
   const replay = document.createElement("button");
   replay.type = "button";
   replay.id = "replay";
@@ -390,7 +437,7 @@ async function main() {
   replay.textContent = t.replay;
   replay.addEventListener("click", () => {
     if (!map.hasLayer(journey)) journey.addTo(map);   // the layer control may have hidden it
-    drawJourney(journey, order, true);   // explicit click: always animate
+    drawJourney(journey, order, true, cityParam);   // explicit click: always animate (the open city only)
   });
   document.getElementById("panel").appendChild(replay);
 
