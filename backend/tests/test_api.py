@@ -189,12 +189,11 @@ def cards_tests() -> list[bool]:
                                         "image_credit", "image_license", "image_source", "legends"} for c in cards)))
     photos = sorted(c["id"] for c in cards if c["image"])
     no_photo = sorted(c["id"] for c in cards if not c["image"])
-    # 34 after the hand check (Zineb, 2026-12-03): 6 photos removed, 2 cards never had one
-    results.append(check("photo only with credit + license + Commons source (34 cards; 8 without, incl. the 6 removed)",
-                         len(photos) == 34 and no_photo == ["azemmour", "grande-mosquee-chefchaouen",
+    # 35 (Zineb, 2026-12-03): hand check removed 6 photos, then kasbah-tanger got a new one chosen by hand
+    results.append(check("photo only with credit + license + Commons source (35 cards; 7 without)",
+                         len(photos) == 35 and no_photo == ["azemmour", "grande-mosquee-chefchaouen",
                                                             "jardin-essais-botaniques", "kasbah-chefchaouen",
-                                                            "kasbah-tanger", "pont-de-dieu", "ras-el-maa",
-                                                            "tombeaux-pheniciens"]
+                                                            "pont-de-dieu", "ras-el-maa", "tombeaux-pheniciens"]
                          and all(c["image_credit"] and c["image_license"]
                                  and c["image_source"].startswith("https://commons.wikimedia.org/wiki/File:")
                                  and c["image"] == f"/images/{c['city']}/{c['id']}.jpg" for c in cards if c["image"])
