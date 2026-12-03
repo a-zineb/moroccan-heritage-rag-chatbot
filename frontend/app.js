@@ -15,6 +15,7 @@ const LABELS = {
         subtitle: "Guide du patrimoine marocain", language: "Langue", send: "Envoyer",
         placeholder: "Posez une question sur une ville, un monument, une légende…",
         agent: "Agent", city: "Ville", sources: "Sources", thinking: "Le guide réfléchit…",
+        route: "Le voyage", welcomeTitle: "Bienvenue sur la route du patrimoine", welcomeText: "De Tanger à Marrakech, posez une question sur une ville, un monument ou une légende. Exemples (ils remplissent la question, à vous d'envoyer) :", agents: { raconter: "Conteur", verifier: "Vérification", planifier: "Programme", comparer: "Comparaison", filtrer: "Sélection", hors_sujet: "Hors sujet" },
         legendTitle: "📜 La légende de ce lieu", legendLabel: "Tradition, pas un fait établi",
         error: "Le guide est momentanément indisponible. Réessayez dans un instant." },
   en: { newChat: "New conversation", journey: "Continue the journey →", nextStep: "Next stop:", askNext: (name) => `Tell me about ${name}`,
@@ -23,6 +24,7 @@ const LABELS = {
         subtitle: "Guide to Moroccan heritage", language: "Language", send: "Send",
         placeholder: "Ask about a city, a monument, a legend…",
         agent: "Agent", city: "City", sources: "Sources", thinking: "The guide is thinking…",
+        route: "The journey", welcomeTitle: "Welcome to the heritage route", welcomeText: "From Tangier to Marrakesh, ask about a city, a monument or a legend. Examples (they fill in the question; you press Send):", agents: { raconter: "Storyteller", verifier: "Fact check", planifier: "Itinerary", comparer: "Comparison", filtrer: "Selection", hors_sujet: "Off topic" },
         legendTitle: "📜 The legend of this place", legendLabel: "Tradition, not an established fact",
         error: "The guide is temporarily unavailable. Please try again in a moment." },
   es: { newChat: "Nueva conversación", journey: "Continuar el viaje →", nextStep: "Próxima etapa:", askNext: (name) => `Cuéntame sobre ${name}`,
@@ -31,6 +33,7 @@ const LABELS = {
         subtitle: "Guía del patrimonio marroquí", language: "Idioma", send: "Enviar",
         placeholder: "Pregunta sobre una ciudad, un monumento, una leyenda…",
         agent: "Agente", city: "Ciudad", sources: "Fuentes", thinking: "La guía está pensando…",
+        route: "El viaje", welcomeTitle: "Bienvenido a la ruta del patrimonio", welcomeText: "De Tánger a Marrakech, pregunta sobre una ciudad, un monumento o una leyenda. Ejemplos (rellenan la pregunta; tú la envías):", agents: { raconter: "Narrador", verifier: "Verificación", planifier: "Itinerario", comparer: "Comparación", filtrer: "Selección", hors_sujet: "Fuera de tema" },
         legendTitle: "📜 La leyenda de este lugar", legendLabel: "Tradición, no un hecho comprobado",
         error: "La guía no está disponible en este momento. Inténtalo de nuevo." },
   ar: { newChat: "محادثة جديدة", journey: "واصل الرحلة ←", nextStep: "المحطة التالية:", askNext: (name) => `احكِ لي عن ${name}`,
@@ -39,9 +42,30 @@ const LABELS = {
         subtitle: "دليل التراث المغربي", language: "اللغة", send: "إرسال",
         placeholder: "اسأل عن مدينة أو معلم أو أسطورة…",
         agent: "الوكيل", city: "المدينة", sources: "المصادر", thinking: "الدليل يفكر…",
+        route: "الرحلة", welcomeTitle: "مرحبًا بك في طريق التراث", welcomeText: "من طنجة إلى مراكش، اسأل عن مدينة أو معلم أو أسطورة. أمثلة (تملأ السؤال، وأنت من يرسله):", agents: { raconter: "الراوي", verifier: "التحقق", planifier: "البرنامج", comparer: "المقارنة", filtrer: "الاختيار", hors_sujet: "خارج الموضوع" },
         legendTitle: "📜 أسطورة هذا المكان", legendLabel: "رواية متوارثة، وليست حقيقة ثابتة",
         error: "الدليل غير متاح مؤقتًا. يرجى المحاولة بعد قليل." },
 };
+
+// The 6 cities of the route (header chips -> that city's map page). Arabic gets Arabic names.
+const ROUTE = ["tangier", "chefchaouen", "fes", "rabat-sale", "el-jadida", "marrakech"];
+const CITY_NAMES = {
+  latin: { "tangier": "Tanger", "chefchaouen": "Chefchaouen", "fes": "Fès", "rabat-sale": "Rabat-Salé",
+           "el-jadida": "El Jadida", "marrakech": "Marrakech" },
+  ar: { "tangier": "طنجة", "chefchaouen": "شفشاون", "fes": "فاس", "rabat-sale": "الرباط-سلا",
+        "el-jadida": "الجديدة", "marrakech": "مراكش" },
+};
+
+// Welcome examples = questions that worked in committed eval runs (docs/demo_script.md), in their own
+// language. A click PREFILLS the question; it is never sent automatically.
+const EXAMPLES = [
+  "Raconte-moi l'histoire du Chellah.",
+  "¿Es verdad que Hércules se alojó en las grutas de Tánger antes de recoger las manzanas de oro de las Hespérides?",
+  "Que faire en une journée à Fès ?",
+  "Médersa Bou Inania ou médersa Ben Youssef : laquelle visiter ?",
+  "Tell me the story of the Koutoubia.",
+  "Quel temps fera-t-il demain à Paris ?",
+];
 
 // Conversation memory (docs/memory_design.md): a random session id, 32 hex chars like a uuid4 without
 // dashes, made when the page loads and kept ONLY in this variable (no browser storage, no cookie): reloading
@@ -63,6 +87,7 @@ const sendButton = document.getElementById("send");
 const messages = document.getElementById("messages");
 const languageSelect = document.getElementById("language");
 const newChatButton = document.getElementById("new-chat");
+const welcome = document.getElementById("welcome");
 
 // Current UI language (sent to the API; the coordinator still detects the question's language).
 function currentLanguage() {
@@ -83,9 +108,40 @@ function applyLanguage() {
   const mapLink = document.getElementById("map-link");
   mapLink.textContent = t.map;
   mapLink.href = `map.html?lang=${encodeURIComponent(lang)}`;   // the map opens in the same language
+  const names = lang === "ar" ? CITY_NAMES.ar : CITY_NAMES.latin;
+  const chips = document.getElementById("route-chips");
+  chips.setAttribute("aria-label", t.route);
+  for (const link of chips.querySelectorAll("a[data-city]")) {
+    link.textContent = names[link.dataset.city];
+    link.href = `map.html?city=${encodeURIComponent(link.dataset.city)}&lang=${encodeURIComponent(lang)}`;
+  }
+  document.getElementById("welcome-title").textContent = t.welcomeTitle;
+  document.getElementById("welcome-text").textContent = t.welcomeText;
   const legendsLink = document.getElementById("legends-link");
   legendsLink.textContent = t.legendsPage;
   legendsLink.href = `legends.html?lang=${encodeURIComponent(lang)}`;
+}
+
+// Example chips of the welcome panel (built once: the questions do not depend on the UI language).
+function buildExamples() {
+  const box = document.getElementById("examples");
+  for (const question of EXAMPLES) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "example-chip";
+    chip.textContent = question;
+    chip.dir = "auto";
+    chip.addEventListener("click", () => {       // PREFILL only: the user reads it and presses Send
+      input.value = question;
+      input.focus();
+    });
+    box.appendChild(chip);
+  }
+}
+
+// The welcome panel is shown only while the conversation is empty.
+function updateWelcome() {
+  welcome.hidden = messages.children.length > 0;
 }
 
 // Add one message bubble. textContent (never innerHTML) for any text that comes from the user or the
@@ -93,10 +149,76 @@ function applyLanguage() {
 function addMessage(kind, text) {
   const div = document.createElement("div");
   div.className = `message ${kind}`;
+  div.dir = "auto";                        // a French question in the Arabic UI stays left-to-right
   div.textContent = text;
   messages.appendChild(div);
+  updateWelcome();
   div.scrollIntoView({ behavior: "smooth", block: "end" });
   return div;
+}
+
+// "Thinking" indicator: three dots (animated with CSS; still when the system asks for reduced motion).
+function setThinking(bubble, text) {
+  bubble.replaceChildren();
+  bubble.classList.add("thinking");
+  const dots = document.createElement("span");
+  dots.className = "dots";
+  dots.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 3; i++) dots.appendChild(document.createElement("span"));
+  const label = document.createElement("span");
+  label.textContent = text;
+  bubble.append(dots, label);
+}
+
+// The answer as a card: a coloured badge with the agent, then the text. Lines starting with "> " (bullets
+// quoted word for word from the guide) become <blockquote>; "**name**" becomes <strong>. Everything is set
+// with textContent / createElement, so the answer can never inject HTML.
+function inlineBold(parent, line) {
+  line.split("**").forEach((part, i) => {
+    if (!part) return;
+    if (i % 2 === 1) {
+      const strong = document.createElement("strong");
+      strong.textContent = part;
+      parent.appendChild(strong);
+    } else {
+      parent.append(part);
+    }
+  });
+}
+
+function renderAnswer(bubble, data) {
+  const t = LABELS[currentLanguage()];
+  bubble.replaceChildren();
+  bubble.classList.remove("thinking");
+  bubble.classList.add("answer-card");
+  const badge = document.createElement("span");
+  badge.className = `agent-badge agent-${String(data.agent).replace(/[^a-z_]/g, "")}`;
+  badge.textContent = (t.agents && t.agents[data.agent]) || data.agent;
+  bubble.appendChild(badge);
+  const body = document.createElement("div");
+  body.className = "answer-body";
+  let quote = null;
+  for (const line of String(data.answer).split("\n")) {
+    if (line.startsWith("> ")) {
+      if (!quote) {
+        quote = document.createElement("blockquote");
+        quote.lang = "fr";                 // quoted bullets are the guide's French text
+        quote.dir = "ltr";
+        body.appendChild(quote);
+      }
+      const p = document.createElement("p");
+      inlineBold(p, line.slice(2));
+      quote.appendChild(p);
+      continue;
+    }
+    quote = null;
+    if (!line.trim()) continue;
+    const p = document.createElement("p");
+    p.dir = "auto";                        // each paragraph takes the direction of its own text
+    inlineBold(p, line);
+    body.appendChild(p);
+  }
+  bubble.appendChild(body);
 }
 
 // Only http(s) links are shown as links (a "javascript:" URL would run code when clicked).
@@ -112,14 +234,18 @@ function isSafeUrl(url) {
 // Under an answer: the agent used, the city, and the sources as links ([S1] title).
 function addDetails(bubble, data) {
   const t = LABELS[currentLanguage()];
-  const meta = document.createElement("div");
-  meta.className = "meta";
-  meta.textContent = `${t.agent}: ${data.agent}` + (data.city ? ` · ${t.city}: ${data.city}` : "");
-  bubble.appendChild(meta);
+  if (data.city) {
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const names = currentLanguage() === "ar" ? CITY_NAMES.ar : CITY_NAMES.latin;
+    meta.textContent = `📍 ${names[data.city] || data.city}`;
+    meta.setAttribute("aria-label", `${t.city}: ${names[data.city] || data.city}`);
+    bubble.appendChild(meta);
+  }
 
   if (data.sources.length > 0) {
-    const list = document.createElement("ol");
-    list.className = "sources";
+    const list = document.createElement("ul");
+    list.className = "sources source-chips";
     list.setAttribute("aria-label", t.sources);
     for (const source of data.sources) {
       const item = document.createElement("li");
@@ -150,6 +276,7 @@ function addJourney(bubble, next) {
   const bridge = document.createElement("p");
   bridge.className = "journey-bridge";
   bridge.lang = "fr";                      // the bridge is the card's French text
+  bridge.dir = "ltr";
   bridge.textContent = next.bridge;
   const button = document.createElement("button");
   button.type = "button";
@@ -181,6 +308,7 @@ function addLegends(bubble, legends) {
     const quote = document.createElement("blockquote");
     quote.className = "legend-text";
     quote.lang = "fr";                     // the cards are written in French
+    quote.dir = "ltr";
     quote.textContent = legend.text;
     box.appendChild(quote);
     const refs = document.createElement("p");
@@ -290,7 +418,8 @@ function addRating(bubble, questionId) {
 async function ask(question) {
   const t = LABELS[currentLanguage()];
   addMessage("user", question);
-  const pending = addMessage("bot", t.thinking);
+  const pending = addMessage("bot", "");
+  setThinking(pending, t.thinking);
   sendButton.disabled = true;
   try {
     const response = await fetch(`${API_URL}/chat`, {
@@ -300,7 +429,7 @@ async function ask(question) {
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    pending.textContent = data.answer;
+    renderAnswer(pending, data);
     addDetails(pending, data);
     if (data.legends && data.legends.length) addLegends(pending, data.legends);
     if (data.next) addJourney(pending, data.next);
@@ -308,6 +437,7 @@ async function ask(question) {
   } catch (err) {
     // network error, API down, or a 4xx/5xx: one friendly message, details only in the console
     console.error("GenAItext /chat failed:", err);
+    pending.classList.remove("thinking");
     pending.textContent = t.error;
     pending.classList.add("error");
   } finally {
@@ -329,6 +459,7 @@ form.addEventListener("submit", (event) => {
 newChatButton.addEventListener("click", () => {
   sessionId = newSessionId();
   messages.replaceChildren();
+  updateWelcome();
   input.value = "";
   input.focus();
 });
@@ -348,5 +479,7 @@ if (LABELS[params.get("lang")]) languageSelect.value = params.get("lang");
 if (params.get("q")) input.value = params.get("q").slice(0, 1000);   // same limit as the API
 
 languageSelect.addEventListener("change", applyLanguage);
+buildExamples();
 applyLanguage();
+updateWelcome();
 if (params.get("q")) input.focus();

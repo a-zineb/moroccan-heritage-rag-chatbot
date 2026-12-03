@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- GenAItext minimal chat page (Phase 6). No framework, no build tool: this file + app.js + style.css.
+<!-- GenAItext chat page (Phase 6). No framework, no build tool: this file + app.js + style.css.
      Served by the API at http://localhost:8000/ (see frontend/README.md). -->
 <html lang="fr" dir="ltr">
 <head>
@@ -8,30 +8,52 @@
   <title>GenAItext</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header>
-    <h1>GenAItext</h1>
-    <p id="subtitle">Guide du patrimoine marocain</p>
-    <a id="map-link" class="nav-link" href="map.html">Carte</a>
-    <a id="legends-link" class="nav-link" href="legends.html">Route des légendes</a>
-    <!-- Conversation memory: a new session id (the guide forgets the previous place) + an empty chat. -->
-    <button type="button" id="new-chat" class="new-chat">Nouvelle conversation</button>
-    <!-- The UI language: labels change, and "ar" switches the page to right-to-left. -->
-    <label for="language" id="language-label">Langue</label>
-    <select id="language">
-      <option value="fr">Français</option>
-      <option value="en">English</option>
-      <option value="es">Español</option>
-      <option value="ar">العربية</option>
-    </select>
+<body class="chat-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>GenAItext</h1>
+        <p id="subtitle">Guide du patrimoine marocain</p>
+      </div>
+      <div class="header-nav">
+        <a id="map-link" class="nav-link" href="map.html">Carte</a>
+        <a id="legends-link" class="nav-link" href="legends.html">Route des légendes</a>
+        <!-- Conversation memory: a new session id (the guide forgets the previous place) + an empty chat. -->
+        <button type="button" id="new-chat" class="new-chat">Nouvelle conversation</button>
+        <!-- The UI language: labels change, and "ar" switches the page to right-to-left. -->
+        <label for="language" id="language-label">Langue</label>
+        <select id="language">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="ar">العربية</option>
+        </select>
+      </div>
+    </div>
+    <!-- The 6-city route as chips: each opens that city's map page. Names/links set by app.js (language). -->
+    <nav class="route-chips" id="route-chips" aria-label="Le voyage">
+      <a data-city="tangier" href="map.html?city=tangier">Tanger</a>
+      <a data-city="chefchaouen" href="map.html?city=chefchaouen">Chefchaouen</a>
+      <a data-city="fes" href="map.html?city=fes">Fès</a>
+      <a data-city="rabat-sale" href="map.html?city=rabat-sale">Rabat-Salé</a>
+      <a data-city="el-jadida" href="map.html?city=el-jadida">El Jadida</a>
+      <a data-city="marrakech" href="map.html?city=marrakech">Marrakech</a>
+    </nav>
   </header>
 
-  <main>
+  <main class="chat-main">
+    <!-- Welcome panel, shown while the chat is empty: example questions as chips that PREFILL (never send). -->
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <h2 id="welcome-title">Bienvenue sur la route du patrimoine</h2>
+      <p id="welcome-text"></p>
+      <div id="examples" class="examples"></div>
+    </section>
+
     <!-- Every question and answer is appended here by app.js. aria-live: screen readers read new answers. -->
     <section id="messages" aria-live="polite"></section>
 
     <form id="chat-form">
-      <textarea id="question" rows="2" maxlength="1000" required
+      <textarea id="question" rows="2" maxlength="1000" required aria-label="Question"
                 placeholder="Posez une question sur une ville, un monument, une légende…"></textarea>
       <button type="submit" id="send">Envoyer</button>
     </form>

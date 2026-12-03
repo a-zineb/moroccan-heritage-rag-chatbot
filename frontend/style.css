@@ -1,153 +1,254 @@
-/* GenAItext chat page: simple, readable, works on a phone. */
+/* GenAItext: one stylesheet for the chat, map and legends pages.
+   Theme (2026-12-02 redesign): Moroccan heritage colours (Chefchaouen blue, terracotta, saffron, sand), a
+   zellige-like geometric band drawn in CSS only (no image), a serif display font from the SYSTEM fonts (no font
+   download, no CDN). No framework, no build step. Contrast: every text colour below passes WCAG AA (4.5:1)
+   on its background; saffron is only used for decoration and large shapes, never for small text. */
 :root {
-  --bg: #fbf8f3;
-  --text: #2b2b2b;
-  --muted: #6b6b6b;
-  --accent: #1f5f8b;       /* Chefchaouen blue */
-  --user: #e6eef5;
-  --bot: #ffffff;
-  --border: #ddd5c8;
+  --sand: #f7f0e3;         /* page background */
+  --sand-2: #efe3cc;       /* chips, quiet panels */
+  --paper: #fffdf8;        /* cards */
+  --ink: #2b2118;          /* main text */
+  --muted: #5c5045;        /* secondary text (AA on sand and paper) */
+  --blue: #1f5f8b;         /* Chefchaouen blue: links, buttons */
+  --blue-deep: #123e5c;    /* header */
+  --terracotta: #a8471f;
+  --saffron: #e3a21a;      /* decoration only */
+  --saffron-ink: #7a4f00;  /* saffron-family text colour that passes AA */
+  --border: #dccbaa;
+  --focus: #123e5c;
+  --display: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  --arabic: "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic", "Sakkal Majalla", "Traditional Arabic", sans-serif;
 }
 
 * { box-sizing: border-box; }
 
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
-  background: var(--bg);
-  color: var(--text);
+body { margin: 0; font-family: var(--body); background: var(--sand); color: var(--ink); line-height: 1.5; }
+[dir="rtl"] body { font-family: var(--arabic), var(--body); }
+/* French / English / Spanish text inside the Arabic page (answers, quotes, examples) keeps the Latin font */
+[dir="rtl"] body :dir(ltr) { font-family: var(--body); }
+[dir="rtl"] .journey-bridge:dir(ltr) { font-family: var(--display); }
+
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---- Header (all pages): brand, navigation, zellige band, the route as chips ---- */
+.site-header {
+  color: #fff;
+  background-color: var(--blue-deep);
+  /* 8-fold star feel: a conic pattern of faint light wedges over the deep blue (text stays AA: white on it) */
+  background-image: repeating-conic-gradient(from 22.5deg, rgba(255, 255, 255, 0.06) 0 12.5%, transparent 0 25%);
+  background-size: 56px 56px;
 }
+/* the zellige band: diamonds in blue / saffron with sand "nails", like a tile frieze */
+.site-header::after {
+  content: ""; display: block; height: 16px;
+  background-color: var(--blue);
+  background-image:
+    radial-gradient(circle, var(--sand) 0 2.5px, transparent 3px),
+    repeating-conic-gradient(from 45deg, var(--saffron) 0 25%, var(--blue) 0 50%);
+  background-size: 16px 16px, 16px 16px;
+}
+.header-inner {
+  max-width: 1100px; margin: 0 auto; padding: 14px 16px 8px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+}
+.brand { flex: 1 1 auto; min-width: 0; }
+.site-header h1 { margin: 0; font-family: var(--display); font-size: 1.8rem; letter-spacing: 0.02em; color: #fff; }
+.site-header p { margin: 0; color: #f3e6cc; }
+.header-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.site-header .nav-link { color: #fff; font-weight: 600; text-underline-offset: 3px; }
+.site-header label { color: #f3e6cc; }
+.site-header select { padding: 4px 6px; font: inherit; border-radius: 6px; border: 1px solid #fff; }
+.site-header :focus-visible { outline-color: #ffd36b; }
+.new-chat {
+  padding: 5px 12px; font: inherit; font-size: 0.9rem; color: #fff; cursor: pointer;
+  background: transparent; border: 1px solid #fff; border-radius: 999px;
+}
+.new-chat:hover { background: rgba(255, 255, 255, 0.12); }
 
-header, main { max-width: 760px; margin: 0 auto; padding: 16px; }
+.route-chips {
+  max-width: 1100px; margin: 0 auto; padding: 0 16px 12px;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.route-chips a {
+  padding: 3px 12px; font-size: 0.9rem; color: var(--blue-deep); text-decoration: none;
+  background: var(--sand); border-radius: 999px; border: 1px solid var(--saffron);
+}
+.route-chips a:not(:last-child)::after { content: " →"; color: var(--terracotta); }
+[dir="rtl"] .route-chips a:not(:last-child)::after { content: " ←"; }
+.route-chips a:hover, .route-chips a[aria-current="page"] { background: #fff; font-weight: 600; }
 
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-header h1 { margin: 0; color: var(--accent); font-size: 1.6rem; }
-header p { margin: 0; flex: 1; color: var(--muted); }
+/* ---- Chat page ---- */
+.chat-main { max-width: 820px; margin: 0 auto; padding: 16px; }
 
-#messages { display: flex; flex-direction: column; gap: 12px; min-height: 40vh; }
+.welcome {
+  margin: 8px 0 16px; padding: 18px 20px; background: var(--paper);
+  border: 1px solid var(--border); border-top: 4px solid var(--terracotta); border-radius: 12px;
+}
+.welcome h2 { margin: 0 0 6px; font-family: var(--display); color: var(--terracotta); font-size: 1.4rem; }
+.welcome p { margin: 0 0 12px; color: var(--muted); }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.example-chip {
+  padding: 6px 12px; font: inherit; font-size: 0.9rem; text-align: start; color: var(--blue-deep); cursor: pointer;
+  background: var(--sand-2); border: 1px solid var(--border); border-radius: 999px;
+}
+.example-chip:hover { background: #fff; border-color: var(--blue); }
+
+#messages { display: flex; flex-direction: column; gap: 14px; min-height: 30vh; }
 
 .message {
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  white-space: pre-wrap;        /* keep the line breaks of the answer (lists, quoted bullets) */
+  padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px;
   overflow-wrap: anywhere;
 }
-.message.user { background: var(--user); align-self: flex-end; max-width: 85%; }
-.message.bot { background: var(--bot); }
-.message.error { border-color: #b3261e; color: #b3261e; }
+.message.user {
+  align-self: flex-end; max-width: 85%; white-space: pre-wrap;
+  background: #dcebf6; border-color: #b9d3e8; border-end-end-radius: 4px;
+}
+[dir="rtl"] .message.user { align-self: flex-start; }
+.message.bot { background: var(--paper); box-shadow: 0 1px 3px rgba(43, 33, 24, 0.08); }
+.message.error { border-color: #b3261e; color: #b3261e; white-space: pre-wrap; }
 
-.meta { margin-top: 8px; font-size: 0.85rem; color: var(--muted); white-space: normal; }
-.sources { margin: 6px 0 0; padding-inline-start: 20px; font-size: 0.85rem; white-space: normal; }
-.sources a { color: var(--accent); }
+/* answer card: agent badge + text with quoted bullets */
+.answer-card { border-inline-start: 4px solid var(--terracotta); }
+.agent-badge {
+  display: inline-block; margin-bottom: 6px; padding: 2px 10px; font-size: 0.8rem; font-weight: 600;
+  color: #fff; background: #5a5a5a; border-radius: 999px;
+}
+.agent-raconter { background: var(--terracotta); }
+.agent-verifier { background: var(--blue); }
+.agent-planifier { background: #2e6b3a; }
+.agent-comparer { background: #6a3d8f; }
+.agent-filtrer { background: #1d6b6b; }
+.agent-hors_sujet { background: #5a5a5a; }
+.answer-body p { margin: 0 0 8px; }
+.answer-body blockquote, .legend-text {
+  margin: 6px 0 10px; padding: 8px 12px; background: #f3ead8;
+  border-inline-start: 4px solid var(--saffron); border-radius: 6px; font-style: normal;
+}
+.answer-body blockquote p { margin: 0 0 4px; }
+.answer-body blockquote p:last-child { margin: 0; }
 
-#chat-form { display: flex; gap: 8px; margin-top: 16px; }
-#question { flex: 1; padding: 10px; font: inherit; border: 1px solid var(--border); border-radius: 8px; }
+.meta { margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
+.sources { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; }
+.sources li {
+  max-width: 100%; padding: 2px 10px; background: var(--sand-2); border: 1px solid var(--border); border-radius: 999px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.sources a { color: var(--blue-deep); text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+
+/* thinking indicator: three dots (no animation with reduced motion) */
+.thinking { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.dots { display: inline-flex; gap: 4px; }
+.dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); animation: pulse 1.2s infinite ease-in-out; }
+.dots span:nth-child(2) { animation-delay: 0.2s; background: var(--saffron); }
+.dots span:nth-child(3) { animation-delay: 0.4s; background: var(--blue); }
+@keyframes pulse { 0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .dots span { animation: none; opacity: 0.8; } }
+
+#chat-form {
+  position: sticky; bottom: 0; display: flex; gap: 8px; margin-top: 16px; padding: 10px 0;
+  background: linear-gradient(to top, var(--sand) 75%, transparent);
+}
+#question {
+  flex: 1; min-width: 0; padding: 10px 12px; font: inherit; color: var(--ink); background: #fff;
+  border: 1px solid var(--border); border-radius: 12px;
+}
 #send {
-  padding: 0 18px; font: inherit; color: #fff; background: var(--accent);
-  border: none; border-radius: 8px; cursor: pointer;
+  padding: 0 20px; font: inherit; font-weight: 600; color: #fff; background: var(--terracotta);
+  border: none; border-radius: 12px; cursor: pointer;
 }
 #send:disabled { opacity: 0.6; cursor: wait; }
 
-/* Arabic: the page direction is set on <html dir="rtl"> by app.js; flex and padding-inline follow it. */
-[dir="rtl"] .message.user { align-self: flex-start; }
-
-/* Rating under each answer: 5 star buttons, an optional comment, a send button, then "thanks". */
-.rating { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); white-space: normal; }
+/* Rating under each answer */
+.rating { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
 .rating-prompt { font-size: 0.85rem; color: var(--muted); }
 .stars { display: flex; gap: 2px; margin: 4px 0; }
-.star {
-  font-size: 1.5rem; line-height: 1; padding: 2px 4px; color: #c9c2b6;
-  background: none; border: none; cursor: pointer;
-}
-.star.on { color: #d98e04; }
-.star:focus-visible, .rating-send:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.star { font-size: 1.5rem; line-height: 1; padding: 2px 4px; color: #b9ad99; background: none; border: none; cursor: pointer; }
+.star.on { color: #c98a00; }
 .rating-comment {
   display: block; width: 100%; padding: 6px; font: inherit; font-size: 0.9rem;
-  border: 1px solid var(--border); border-radius: 6px;
+  border: 1px solid var(--border); border-radius: 8px;
 }
 .rating-send {
-  margin-top: 6px; padding: 6px 12px; font: inherit; font-size: 0.9rem; color: #fff;
-  background: var(--accent); border: none; border-radius: 6px; cursor: pointer;
+  margin-top: 6px; padding: 6px 14px; font: inherit; font-size: 0.9rem; color: #fff;
+  background: var(--blue); border: none; border-radius: 999px; cursor: pointer;
 }
 .rating-send:disabled { opacity: 0.5; cursor: default; }
 .rating-status { font-size: 0.85rem; color: #b3261e; }
-.rating-thanks { font-size: 0.9rem; color: var(--accent); }
+.rating-thanks { font-size: 0.9rem; color: var(--blue); }
 
-/* Navigation link between the chat page and the map page. */
-.nav-link { color: var(--accent); font-weight: 600; }
-.new-chat {
-  padding: 4px 10px; font: inherit; font-size: 0.85rem; color: var(--accent);
-  background: transparent; border: 1px solid var(--accent); border-radius: 6px; cursor: pointer;
-}
-.new-chat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* Map page: a panel (cities, or the city's cards in leads_to order) beside the map. */
-/* The body is a column (header, then main filling the rest of the screen), so the map height follows
-   the header's real height even when the header wraps on a phone. 100dvh = the visible height on
-   mobile browsers (100vh would include the area under the address bar); 100vh is the fallback. */
-.map-page { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-.map-page header { max-width: none; width: 100%; }
-.map-layout {
-  max-width: none; width: 100%; flex: 1; min-height: 0;
-  display: flex; gap: 16px; padding-top: 0;
-}
-#panel { flex: 0 0 240px; overflow-y: auto; }
-#panel h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--accent); }
-#panel ol { margin: 0; padding-inline-start: 22px; }
-#panel li { margin: 4px 0; }
-#panel a { color: var(--accent); }
-.panel-card {
-  padding: 2px 0; font: inherit; text-align: start; color: var(--accent);
-  background: none; border: none; cursor: pointer; text-decoration: underline;
-  vertical-align: top;   /* the list number stays on the FIRST line of a long name */
-}
-.panel-back { display: inline-block; margin-top: 12px; }
-#panel-status { color: var(--muted); }
-#map { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 10px; }
-
-.popup { max-width: 240px; }
-.popup-city { font-size: 0.8rem; color: var(--muted); }
-.popup p { margin: 6px 0; }
-
-/* ---- Responsive: phone (about 375 px) to laptop (1440 px), never a horizontal scroll. ---- */
-img, video { max-width: 100%; }
-select { max-width: 100%; }
-
-/* Phone / narrow window: the map page stacks the panel ABOVE the map, the panel scrolls on its own
-   (at most 30% of the height) so the map keeps most of the screen. */
-@media (max-width: 700px) {
-  .map-layout { flex-direction: column; gap: 8px; padding: 0 8px 8px; }
-  #panel { flex: 0 0 auto; max-height: 30vh; max-height: 30dvh; }
-  #map { flex: 1; min-height: 260px; }
-}
-
-/* Small phones: tighter spacing, slightly smaller title; the send button keeps a usable width. */
-@media (max-width: 420px) {
-  header, main { padding: 10px; }
-  header { gap: 6px 10px; }
-  header h1 { font-size: 1.3rem; }
-  header p { flex-basis: 100%; order: 1; font-size: 0.9rem; }   /* subtitle on its own line */
-  .message.user { max-width: 92%; }
-  #send { padding: 0 12px; }
-  .star { font-size: 1.7rem; padding: 2px 6px; }               /* bigger touch targets */
-}
-
-/* "Continue the journey" under a story, and the "next stop" button in map popups. */
-.journey { margin-top: 10px; padding: 8px 10px; background: var(--user); border-radius: 8px; white-space: normal; }
-.journey-bridge { margin: 0 0 6px; font-style: italic; }
+/* "Continue the journey" under a story, and the "next stop" button in map popups */
+.journey { margin-top: 10px; padding: 10px 12px; background: #e3eef6; border-radius: 10px; }
+.journey-bridge { margin: 0 0 8px; font-style: italic; font-family: var(--display); }
 .journey-button, .popup-next {
-  padding: 6px 12px; font: inherit; font-size: 0.9rem; color: #fff;
-  background: var(--accent); border: none; border-radius: 6px; cursor: pointer;
+  padding: 6px 14px; font: inherit; font-size: 0.9rem; color: #fff;
+  background: var(--blue); border: none; border-radius: 999px; cursor: pointer;
 }
 .popup-next { margin-top: 4px; font-size: 0.85rem; text-align: start; }
 
-/* Map polish: "Replay the journey", hover tooltip (name + preview), photo markers and popup photos. */
-.replay {
-  margin-top: 10px; padding: 6px 12px; font: inherit; font-size: 0.9rem; color: #fff;
-  background: #d98e04; border: none; border-radius: 6px; cursor: pointer;
+/* Legends (card text only): collapsible section under a story, popup section, badge, map layer, page */
+.legends { margin-top: 10px; padding: 8px 12px; border: 1px solid #e2c27a; border-radius: 10px; background: #fff7e3; }
+.legends summary { cursor: pointer; font-weight: 600; color: var(--saffron-ink); }
+.legend-label { margin: 6px 0; font-size: 0.8rem; font-style: italic; color: var(--saffron-ink); }
+.legend-sources { margin: 0 0 6px; font-size: 0.8rem; color: var(--muted); }
+.popup-legend { margin: 6px 0; padding: 6px 8px; background: #fff7e3; border-radius: 6px; }
+.popup-legend-title { font-weight: 600; color: var(--saffron-ink); }
+.legend-badge { white-space: nowrap; }
+.legend-marker-wrap { background: none; border: none; }
+.legend-marker { font-size: 18px; line-height: 22px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5)); }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-.replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.legends-main { max-width: 860px; margin: 0 auto; padding: 16px; }
+.legends-intro { color: var(--muted); font-size: 1.05rem; }
+.legend-city-section { margin: 28px 0; }
+.legend-city-section h2 {
+  display: inline-block; margin: 0 12px 0 0; font-family: var(--display); color: var(--terracotta);
+  border-bottom: 3px solid var(--saffron);
+}
+[dir="rtl"] .legend-city-section h2 { margin: 0 0 0 12px; }
+.legend-city-map { font-size: 0.9rem; }
+.legend-card {
+  margin: 12px 0; padding: 14px 16px; background: var(--paper);
+  border: 1px solid var(--border); border-inline-start: 4px solid var(--saffron); border-radius: 12px;
+}
+.legend-card h3 { margin: 0; font-family: var(--display); font-size: 1.2rem; }
+.legend-city { margin: 2px 0 6px; color: var(--muted); font-size: 0.9rem; }
+.tell-legend {
+  display: inline-block; margin-top: 4px; padding: 6px 14px; color: #fff; background: var(--terracotta);
+  border-radius: 999px; text-decoration: none;
+}
+
+/* ---- Map page: a panel (cities, or the city's cards in leads_to order) beside the map ---- */
+/* The body is a column (header, then main filling the rest of the screen), so the map height follows the
+   header's real height even when it wraps on a phone. 100dvh = the visible height on mobile browsers. */
+.map-page { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.map-layout { flex: 1; min-height: 0; display: flex; gap: 16px; padding: 12px 16px 16px; }
+#panel {
+  flex: 0 0 250px; overflow-y: auto; padding: 12px 14px; background: var(--paper);
+  border: 1px solid var(--border); border-radius: 12px;
+}
+#panel h2 { margin: 0 0 8px; font-family: var(--display); font-size: 1.25rem; color: var(--terracotta); }
+#panel ol { margin: 0; padding-inline-start: 22px; }
+#panel li { margin: 4px 0; }
+.panel-card {
+  padding: 2px 0; font: inherit; text-align: start; color: var(--blue); cursor: pointer;
+  background: none; border: none; text-decoration: underline; vertical-align: top;
+}
+.panel-back { display: inline-block; margin-top: 12px; }
+#panel-status { color: var(--muted); }
+#map { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 12px; }
+.replay {
+  margin-top: 12px; padding: 6px 14px; font: inherit; font-size: 0.9rem; color: #fff;
+  background: var(--terracotta); border: none; border-radius: 999px; cursor: pointer;
+}
+.popup { max-width: 250px; }
+.popup-city { font-size: 0.8rem; color: var(--muted); }
+.popup p { margin: 6px 0; }
 .map-tip { display: block; max-width: 240px; white-space: normal; }
 .photo-marker { background: none; border: none; }
 /* specific enough to beat Leaflet's ".leaflet-container .leaflet-marker-pane img { width: auto }" */
@@ -158,32 +259,25 @@ select { max-width: 100%; }
 .popup-photo { margin: 0 0 6px; }
 .popup-photo img { display: block; width: 100%; max-height: 150px; object-fit: cover; border-radius: 4px; }
 .popup-photo figcaption { margin-top: 2px; font-size: 0.7rem; color: var(--muted); }
-.journey-button:focus-visible, .popup-next:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Legends (card text only): collapsible section under a story, popup section, badge and map layer. */
-.legends { margin-top: 10px; padding: 8px 10px; border: 1px solid #d9b36c; border-radius: 8px; background: #fff8e8; white-space: normal; }
-.legends summary { cursor: pointer; font-weight: 600; }
-.legends summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.legend-label { margin: 6px 0; font-size: 0.8rem; font-style: italic; color: #6b4a12; }
-.legend-text { margin: 6px 0; padding: 4px 10px; border-inline-start: 3px solid #d98e04; }
-.legend-sources { margin: 0 0 6px; font-size: 0.8rem; }
-.popup-legend { margin: 6px 0; padding: 6px 8px; background: #fff8e8; border-radius: 6px; }
-.popup-legend-title { font-weight: 600; }
-.legend-badge { white-space: nowrap; }
-.legend-marker-wrap { background: none; border: none; }
-.legend-marker { font-size: 18px; line-height: 22px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5)); }
-.visually-hidden {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
-  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+/* ---- Responsive: phone (about 375 px) to laptop (1440 px), never a horizontal scroll ---- */
+img, video { max-width: 100%; }
+select { max-width: 100%; }
+
+@media (max-width: 700px) {
+  .map-layout { flex-direction: column; gap: 8px; padding: 8px; }
+  #panel { flex: 0 0 auto; max-height: 30vh; max-height: 30dvh; }
+  #map { flex: 1; min-height: 260px; }
+  .route-chips a { font-size: 0.8rem; padding: 2px 8px; }
 }
 
-/* "La route des légendes" page (legends.html). */
-.legends-main { max-width: 860px; margin: 0 auto; padding: 16px; }
-.legends-intro { color: var(--muted); }
-.legend-city-section { margin: 24px 0; }
-.legend-city-map { font-size: 0.9rem; }
-.legend-card { margin: 12px 0; padding: 12px 14px; background: #fff; border: 1px solid #e5d3ad; border-radius: 10px; }
-.legend-card h3 { margin: 0; }
-.legend-city { margin: 2px 0 6px; color: var(--muted); font-size: 0.9rem; }
-.tell-legend { display: inline-block; margin-top: 4px; padding: 6px 12px; color: #fff; background: var(--accent); border-radius: 6px; text-decoration: none; }
-.tell-legend:focus-visible, .legend-city-map:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 420px) {
+  .header-inner { padding: 10px 10px 6px; gap: 6px 10px; }
+  .route-chips { padding: 0 10px 10px; gap: 4px; }
+  .route-chips a:not(:last-child)::after { content: ""; }
+  .site-header h1 { font-size: 1.4rem; }
+  .chat-main, .legends-main { padding: 10px; }
+  .message.user { max-width: 92%; }
+  #send { padding: 0 12px; }
+  .star { font-size: 1.7rem; padding: 2px 6px; }   /* bigger touch targets */
+}

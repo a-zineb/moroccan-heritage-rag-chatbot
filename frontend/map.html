@@ -14,18 +14,33 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="map-page">
-  <header>
-    <h1>GenAItext</h1>
-    <p id="subtitle">Carte du voyage</p>
-    <a id="chat-link" class="nav-link" href="index.html">Chat</a>
-    <a id="legends-link" class="nav-link" href="legends.html">Route des légendes</a>
-    <label for="language" id="language-label">Langue</label>
-    <select id="language">
-      <option value="fr">Français</option>
-      <option value="en">English</option>
-      <option value="es">Español</option>
-      <option value="ar">العربية</option>
-    </select>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>GenAItext</h1>
+        <p id="subtitle">Carte du voyage</p>
+      </div>
+      <div class="header-nav">
+        <a id="chat-link" class="nav-link" href="index.html">Chat</a>
+        <a id="legends-link" class="nav-link" href="legends.html">Route des légendes</a>
+        <label for="language" id="language-label">Langue</label>
+        <select id="language">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="ar">العربية</option>
+        </select>
+      </div>
+    </div>
+    <!-- The 6-city route as chips: each opens that city's map page (names/links set by the page script). -->
+    <nav class="route-chips" id="route-chips" aria-label="Le voyage">
+      <a data-city="tangier" href="map.html?city=tangier">Tanger</a>
+      <a data-city="chefchaouen" href="map.html?city=chefchaouen">Chefchaouen</a>
+      <a data-city="fes" href="map.html?city=fes">Fès</a>
+      <a data-city="rabat-sale" href="map.html?city=rabat-sale">Rabat-Salé</a>
+      <a data-city="el-jadida" href="map.html?city=el-jadida">El Jadida</a>
+      <a data-city="marrakech" href="map.html?city=marrakech">Marrakech</a>
+    </nav>
   </header>
 
   <main class="map-layout">

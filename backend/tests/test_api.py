@@ -271,6 +271,18 @@ def legends_tests() -> list[bool]:
     results.append(check("legends page linked from the chat and the map (4 languages), route-of-legends layer",
                          'id="legends-link"' in ui.get("/").text and 'id="legends-link"' in ui.get("/map.html").text
                          and app_js.count("legendsPage:") == 4 and map_js.count("legendRoute:") == 4))
+    css = ui.get("/style.css").text
+    pages = [ui.get(p).text for p in ("/", "/map.html", "/legends.html")]
+    results.append(check("redesign: route chips (6 cities) on the 3 pages, no font/CSS CDN, no new script",
+                         all(p.count('data-city="') == 6 and 'id="route-chips"' in p for p in pages)
+                         and "fonts.googleapis" not in css + "".join(pages) and "@import" not in css
+                         and "@font-face" not in css
+                         and sum(p.count("<script") for p in pages) == 4))   # app.js, leaflet + map.js, legends.js
+    results.append(check("redesign: welcome panel with 6 prefill examples, agent badge, quotes, reduced motion",
+                         'id="welcome"' in pages[0] and app_js.count("const EXAMPLES = [") == 1
+                         and "renderAnswer(pending, data)" in app_js and "agent-badge" in app_js
+                         and 'createElement("blockquote")' in app_js and "innerHTML =" not in app_js
+                         and "prefers-reduced-motion: reduce" in css and ":focus-visible" in css))
     return results
 
 

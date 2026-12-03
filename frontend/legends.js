@@ -73,7 +73,23 @@ function chainOrder(cards) {
   return order;
 }
 
+// Header chips: the 6-city route, each linking to that city's map page (Arabic names in Arabic).
+const CITY_NAMES_AR = { "tangier": "طنجة", "chefchaouen": "شفشاون", "fes": "فاس", "rabat-sale": "الرباط-سلا",
+                        "el-jadida": "الجديدة", "marrakech": "مراكش" };
+const ROUTE_LABEL = { fr: "Le voyage", en: "The journey", es: "El viaje", ar: "الرحلة" };
+function fillRouteChips(current) {
+  const chips = document.getElementById("route-chips");
+  chips.setAttribute("aria-label", ROUTE_LABEL[lang]);
+  for (const link of chips.querySelectorAll("a[data-city]")) {
+    const id = link.dataset.city;
+    link.textContent = lang === "ar" ? CITY_NAMES_AR[id] : CITIES[id].name;
+    link.href = pageUrl("map.html", { city: id });
+    if (id === current) link.setAttribute("aria-current", "page");
+  }
+}
+
 function applyLanguage() {
+  fillRouteChips(null);
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.title = `GenAItext — ${t.title}`;
@@ -109,6 +125,7 @@ function legendCard(card) {
     const quote = document.createElement("blockquote");
     quote.className = "legend-text";
     quote.lang = "fr";                     // the cards are written in French
+    quote.dir = "ltr";
     quote.textContent = legend.text;
     article.append(quote);
     const refs = document.createElement("p");
