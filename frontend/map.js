@@ -388,6 +388,9 @@ async function main() {
   }
   const map = L.map("map");
   leafletMap = map;
+  // Leaflet measures its box once; when the box changes size (window resize, the header wrapping, a phone
+  // turning) it must be told, or parts of the map stay grey. Watch the box itself, not only the window.
+  if (window.ResizeObserver) new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById("map"));
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',

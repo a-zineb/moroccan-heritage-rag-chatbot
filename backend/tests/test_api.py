@@ -271,6 +271,11 @@ def map_fix_tests() -> list[bool]:
     results.append(check("no-photo card: emblem marker (same 40 px frame), no plain circle marker",
                          "function emblemIcon" in map_js and "GenNav.emblem(" in map_js and "circleMarker" not in map_js
                          and "innerHTML" not in map_js))
+    results.append(check("map page: compact header scoped to .map-page (chat / legends unchanged), map >= 60dvh on a phone, "
+                         "ResizeObserver -> invalidateSize (no grey tiles)",
+                         'class="map-page"' in html and ".map-page .header-inner { display: contents; }" in css
+                         and "flex-basis: 60dvh" in css and "new ResizeObserver(() => map.invalidateSize())" in map_js
+                         and "map-page" not in ui.get("/").text and "map-page" not in ui.get("/legends.html").text))
     return results
 
 

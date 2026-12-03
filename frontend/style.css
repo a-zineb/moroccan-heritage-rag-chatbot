@@ -423,6 +423,39 @@ a { color: var(--blue); }
 .popup-photo img { display: block; width: 100%; max-height: 150px; object-fit: cover; border-radius: 4px; }
 .popup-photo figcaption { margin-top: 2px; font-size: 0.7rem; color: var(--muted); }
 
+/* ---- Map page only: compact header, the map is the main element (Zineb, 2026-12-03) ----
+   One wrapping flex row instead of three stacked blocks: tabs, small brand, language, city chips (the same order
+   as the HTML, so the keyboard order matches what is seen). The chips never wrap: they scroll sideways. */
+.map-page .site-header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 6px 12px 0; }
+.map-page .site-header::after {         /* thinner zellige band, same pattern at half size, full width */
+  flex: 1 0 100%; height: 8px; margin: 2px -12px 0;
+  background-image:
+    radial-gradient(circle, var(--sand) 0 1.2px, transparent 1.6px),
+    repeating-conic-gradient(from 45deg, var(--saffron) 0 25%, var(--blue) 0 50%);
+  background-size: 8px 8px, 8px 8px;
+}
+.map-page .tabbar { max-width: none; margin: 0; padding: 0; align-items: center; gap: 4px 8px; }
+.map-page .tab { padding: 4px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; }
+.map-page .tab.active { border-color: var(--sand); }
+.map-page .back-button { margin: 0; }
+.map-page .header-inner { display: contents; }          /* brand and language become items of the header row */
+.map-page .brand { flex: 0 0 auto; column-gap: 8px; }
+.map-page .brand .emblem { grid-row: auto; width: 30px; height: 30px; }
+.map-page .site-header h1 { font-size: 1.35rem; }
+.map-page #subtitle {                    /* hidden on screen, still read by screen readers */
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.map-page .header-nav { flex: 0 0 auto; gap: 6px; font-size: 0.9rem; }
+.map-page .route-chips {
+  flex: 1 1 560px; min-width: 0; max-width: none; margin: 0; padding: 2px 0 4px;
+  flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin;
+}
+.map-page .route-chips a { flex: 0 0 auto; white-space: nowrap; padding: 2px 10px; font-size: 0.85rem; }
+.map-page .map-layout { gap: 12px; padding: 8px 12px 12px; }
+.map-page #map { min-height: 320px; }
+.map-page #panel { flex-basis: 220px; }
+.map-page #panel h2 { font-size: 1.1rem; }   /* one line in the narrower panel, clear of the arch line */
+
 /* ---- Responsive: phone (about 375 px) to laptop (1440 px), never a horizontal scroll ---- */
 img, video { max-width: 100%; }
 select { max-width: 100%; }
@@ -432,6 +465,24 @@ select { max-width: 100%; }
   #panel { flex: 0 0 auto; max-height: 30vh; max-height: 30dvh; }
   #map { flex: 1; min-height: 260px; }
   .route-chips a { font-size: 0.8rem; padding: 2px 8px; }
+  /* map page on a phone: the map keeps at least 60% of the screen height; the panel above it shrinks and
+     scrolls inside itself */
+  .map-page .map-layout { gap: 6px; padding: 6px; }
+  .map-page #panel { flex: 0 1 auto; min-height: 110px; max-height: none; padding-top: 24px; }
+  .map-page #panel h2 { font-size: 1.2rem; margin-bottom: 2px; }
+  .map-page #panel .replay { margin-top: 6px; padding: 4px 12px; }
+  .map-page #map { flex: 1 0 60vh; flex-basis: 60dvh; min-height: 0; }
+  .map-page .site-header { gap: 4px 8px; padding: 4px 8px 0; }
+  .map-page .site-header::after { margin: 2px -8px 0; }
+  .map-page .tab { padding: 3px 9px; font-size: 0.85rem; }
+  .map-page .tab span[aria-hidden] { display: none; }   /* decorative icons: Back + 3 tabs fit on one row */
+  .map-page .back-button { padding: 3px 10px; font-size: 0.85rem; }
+  .map-page .site-header h1 { font-size: 1.15rem; }
+  .map-page .brand .emblem { width: 26px; height: 26px; }
+  .map-page #language-label {            /* the select keeps its label for screen readers */
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .map-page .route-chips { flex-basis: 100%; }
 }
 
 @media (max-width: 420px) {
