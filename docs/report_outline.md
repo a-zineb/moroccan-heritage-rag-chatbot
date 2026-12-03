@@ -111,7 +111,8 @@ refusals → eval rule → result → limitations. Source: `docs/technical.md` �
 - "Continue the journey"; feedback storage; "New conversation" button (memory).
 - Map: journey line drawn city by city (about 7 s, none with reduced motion on load) + "Revoir le voyage" (an
   explicit click always animates, fixed in session 7); hover
-  tooltip with the preview; photo markers for the 3 cards with a licensed image (credit and license shown).
+  tooltip with the preview; photo markers for the 34 cards with a free-licensed Commons photo (credit, license and
+  Commons link shown; photos hand-checked, 6 removed).
 - Frontend decision (plain HTML/JS, CDN + SRI) and why.
 
 ## 12. Security, privacy, ethics

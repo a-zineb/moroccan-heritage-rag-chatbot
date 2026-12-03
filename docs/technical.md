@@ -82,14 +82,16 @@ graph TD
 - **Size:** 42 cards (7 per city), 559 chunks, 18 legends on 13 cards (CLAUDE.md §3.2; reviewer legends batch
   6247832: retrieval totals unchanged, `e_legends` vs `e_fes_kbfix`: 0 hit@1 changes, 0 main cards lost). Cities: Tangier, Chefchaouen, Fès,
   Rabat-Salé, El Jadida, Marrakech.
-- **Photos (image policy, 2026-12-03):** 40 of 42 cards have a photo from **Wikimedia Commons**, free licenses only
+- **Photos (image policy, 2026-12-03):** 34 of 42 cards have a photo from **Wikimedia Commons**, free licenses only
   (CC0, Public domain, CC BY, CC BY-SA; read from the Commons API's `extmetadata`, never NC / ND), 800 px wide, in
   `data/images/<city>/<card-id>.jpg`. Front matter: `image`, `image_credit` ("Author, via Wikimedia Commons"),
   `image_license` (short name + link), `image_source` (Commons file page); the schema rejects an image without all
   three, and the API serves a photo only with them, so attribution is always shown. 37 were found by
   `scripts/fetch_commons_images.py` (search by name + city; the file must name the city or every key word of the
   monument; titles suggesting people or close-ups skipped). A search can still return the wrong place, so every
-  photo is checked BY HAND on `docs/figures/image_review.html` (pending). No photo: ras-el-maa, tombeaux-pheniciens.
+  photo was checked BY HAND (Zineb, 2026-12-03, `docs/figures/image_review.html`): of the 40 found, **6 were removed**
+  (wrong or unclear place: kasbah-tanger, pont-de-dieu, azemmour, kasbah-chefchaouen, grande-mosquee-chefchaouen, jardin-essais-botaniques; 1901279) and 34 kept (tombeaux-saadiens, a 1931 print,
+  kept on purpose: right place, valid license). 2 cards never had one: ras-el-maa, tombeaux-pheniciens.
   Front matter is not chunked: 559 chunks = 559 points, no index rebuild.
 - **Card format** (`docs/card_template.md`, `app/kb/schema.py`): Markdown with YAML front matter
   (`id`, `name`, `city`, `activities`, `profiles`, `latitude`, `longitude`, `preview` ≤ 160 characters,
@@ -203,7 +205,8 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 | Latency, 172 log records (2026-11-22 → 12-01) | median 2.21 s; 15 ≥ 5 s, 12 of them 429 retry waits | — (spec target < 5 s) | CLAUDE.md §3.3 (`scripts/latency_report.py`) |
 | Latency since 2026-11-30 (64 records) | p95 3.26 s, 1 ≥ 5 s (verifier, 12.46 s) | — | CLAUDE.md §3.3 |
 | API offline tests, session 9 | 89/89 (2026-12-03: + photo only with credit + license + source, free licenses only, 3 path-traversal forms, /chat photo only after a Raconter story, schema rejects an incomplete image) | — | `tests/test_api.py` |
-| UI photo checks (headless Edge, 2026-12-03) | welcome 6 city photos + 6 credits (fr, ar, 375 px); story header photo with credit + Commons link (fr, ar, 375), kept after reload; legends 12/13 thumbnails; map 40 photo markers, popup with credit + link; no horizontal scroll; 0 console errors | photos' PLACE not yet hand-checked | session 9 report |
+| UI photo checks (headless Edge, 2026-12-03) | welcome 6 city photos + 6 credits (fr, ar, 375 px); story header photo with credit + Commons link (fr, ar, 375), kept after reload; legends 12/13 thumbnails; map 40 photo markers, popup with credit + link; no horizontal scroll; 0 console errors | before the hand check | session 9 report |
+| Photos after the hand check (2026-12-03) | 34/42 with photo (6 removed: kasbah-tanger, pont-de-dieu, azemmour, kasbah-chefchaouen, grande-mosquee-chefchaouen, jardin-essais-botaniques); loader 0 errors, 559 chunks; API 89/89; headless: 34 map photo markers, legends 11/13 thumbnails, the 6 cards shown like ras-el-maa (circle marker, no photo), no broken image, 0 console errors | hand check by Zineb | 1901279 |
 | API offline tests | 78/78 (2026-12-03, session 8: + tab bar, sessionStorage rule, history, emblem / city cards / arch); session 7: 76/76 | — | `tests/test_api.py` |
 | UI checks session 8 (headless Edge, 2026-12-03) | tab bar 3 pages × fr/ar × 375/1440 + Back (direct and after navigation); chat kept across map and Back, reload, New conversation = new id, tampered storage ignored, 0 localStorage / cookie; history: 2 conversations, switch reuses the first id for the next /chat, delete; phone drawer full height, focus on ✕, Escape returns focus; 4 pages fr/ar 375/1440 no horizontal scroll; 0 console errors | not yet checked by hand in a real browser or with a live Groq answer | session 8 report |
 | UI checks (headless Edge, 2026-12-03) | replay with reduced motion forced on (click animates), legends section/popup/layer, legends page, 4 pages × fr/ar × 375/1440 px: no horizontal scroll, keyboard focus ring on every Tab stop, 0 console errors | not yet checked by hand in a real browser or with a live Groq answer | session 7 report |
@@ -230,8 +233,8 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 - **Conversation memory:** the session id lives only in a JS variable (no browser storage, no cookie); the server
   keeps city / card / agent / language in process memory (30 min); the routing log keeps a 12-character hash of
   the id, never the id; `feedback.db` stores nothing about the session.
-- **Photos:** only the 3 cards whose front matter has an image with credit and license (chellah, kasbah-oudayas,
-  tour-hassan, Wikimedia Commons, CC BY-SA 3.0); the credit and license are shown under the photo.
+- **Photos:** 34 cards, Wikimedia Commons, free licenses only, each checked by hand; the credit, license and Commons
+  link are always shown with the photo (§2).
 - **Prompt injection:** the coordinator and the selection agents have an anti-injection rule; Raconter does not
   (limitation, §8). Agents with an enum output cannot return an invented place id.
 - **No authentication:** the API is meant to run on the student's machine for the demo.
