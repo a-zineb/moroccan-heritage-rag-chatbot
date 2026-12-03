@@ -15,7 +15,7 @@ const LABELS = {
         subtitle: "Guide du patrimoine marocain", language: "Langue", send: "Envoyer",
         placeholder: "Posez une question sur une ville, un monument, une légende…",
         agent: "Agent", city: "Ville", sources: "Sources", thinking: "Le guide réfléchit…",
-        route: "Le voyage", welcomeTitle: "Bienvenue sur la route du patrimoine", welcomeText: "De Tanger à Marrakech, posez une question sur une ville, un monument ou une légende. Exemples (ils remplissent la question, à vous d'envoyer) :", agents: { raconter: "Conteur", verifier: "Vérification", planifier: "Programme", comparer: "Comparaison", filtrer: "Sélection", hors_sujet: "Hors sujet" },
+        route: "Le voyage", welcomeTitle: "Bienvenue sur la route du patrimoine", welcomeText: "De Tanger à Marrakech : six villes, une seule route. Choisissez une ville sur la carte, ou posez une question sur un monument ou une légende.", examplesTitle: "Exemples de questions (ils remplissent la question, à vous d'envoyer) :", citiesTitle: "Les six villes du voyage", stepLabel: "Étape", agents: { raconter: "Conteur", verifier: "Vérification", planifier: "Programme", comparer: "Comparaison", filtrer: "Sélection", hors_sujet: "Hors sujet" },
         legendTitle: "📜 La légende de ce lieu", legendLabel: "Tradition, pas un fait établi",
         error: "Le guide est momentanément indisponible. Réessayez dans un instant." },
   en: { newChat: "New conversation", history: "Conversations", historyEmpty: "No conversation yet.", deleteConv: "Delete the conversation", close: "Close", journey: "Continue the journey →", nextStep: "Next stop:", askNext: (name) => `Tell me about ${name}`,
@@ -24,7 +24,7 @@ const LABELS = {
         subtitle: "Guide to Moroccan heritage", language: "Language", send: "Send",
         placeholder: "Ask about a city, a monument, a legend…",
         agent: "Agent", city: "City", sources: "Sources", thinking: "The guide is thinking…",
-        route: "The journey", welcomeTitle: "Welcome to the heritage route", welcomeText: "From Tangier to Marrakesh, ask about a city, a monument or a legend. Examples (they fill in the question; you press Send):", agents: { raconter: "Storyteller", verifier: "Fact check", planifier: "Itinerary", comparer: "Comparison", filtrer: "Selection", hors_sujet: "Off topic" },
+        route: "The journey", welcomeTitle: "Welcome to the heritage route", welcomeText: "From Tangier to Marrakesh: six cities, one route. Pick a city on the map, or ask about a monument or a legend.", examplesTitle: "Example questions (they fill in the question; you press Send):", citiesTitle: "The six cities of the journey", stepLabel: "Stop", agents: { raconter: "Storyteller", verifier: "Fact check", planifier: "Itinerary", comparer: "Comparison", filtrer: "Selection", hors_sujet: "Off topic" },
         legendTitle: "📜 The legend of this place", legendLabel: "Tradition, not an established fact",
         error: "The guide is temporarily unavailable. Please try again in a moment." },
   es: { newChat: "Nueva conversación", history: "Conversaciones", historyEmpty: "Aún no hay conversaciones.", deleteConv: "Eliminar la conversación", close: "Cerrar", journey: "Continuar el viaje →", nextStep: "Próxima etapa:", askNext: (name) => `Cuéntame sobre ${name}`,
@@ -33,7 +33,7 @@ const LABELS = {
         subtitle: "Guía del patrimonio marroquí", language: "Idioma", send: "Enviar",
         placeholder: "Pregunta sobre una ciudad, un monumento, una leyenda…",
         agent: "Agente", city: "Ciudad", sources: "Fuentes", thinking: "La guía está pensando…",
-        route: "El viaje", welcomeTitle: "Bienvenido a la ruta del patrimonio", welcomeText: "De Tánger a Marrakech, pregunta sobre una ciudad, un monumento o una leyenda. Ejemplos (rellenan la pregunta; tú la envías):", agents: { raconter: "Narrador", verifier: "Verificación", planifier: "Itinerario", comparer: "Comparación", filtrer: "Selección", hors_sujet: "Fuera de tema" },
+        route: "El viaje", welcomeTitle: "Bienvenido a la ruta del patrimonio", welcomeText: "De Tánger a Marrakech: seis ciudades, una sola ruta. Elige una ciudad en el mapa o pregunta sobre un monumento o una leyenda.", examplesTitle: "Preguntas de ejemplo (rellenan la pregunta; tú la envías):", citiesTitle: "Las seis ciudades del viaje", stepLabel: "Etapa", agents: { raconter: "Narrador", verifier: "Verificación", planifier: "Itinerario", comparer: "Comparación", filtrer: "Selección", hors_sujet: "Fuera de tema" },
         legendTitle: "📜 La leyenda de este lugar", legendLabel: "Tradición, no un hecho comprobado",
         error: "La guía no está disponible en este momento. Inténtalo de nuevo." },
   ar: { newChat: "محادثة جديدة", history: "المحادثات", historyEmpty: "لا توجد محادثات بعد.", deleteConv: "حذف المحادثة", close: "إغلاق", journey: "واصل الرحلة ←", nextStep: "المحطة التالية:", askNext: (name) => `احكِ لي عن ${name}`,
@@ -42,7 +42,7 @@ const LABELS = {
         subtitle: "دليل التراث المغربي", language: "اللغة", send: "إرسال",
         placeholder: "اسأل عن مدينة أو معلم أو أسطورة…",
         agent: "الوكيل", city: "المدينة", sources: "المصادر", thinking: "الدليل يفكر…",
-        route: "الرحلة", welcomeTitle: "مرحبًا بك في طريق التراث", welcomeText: "من طنجة إلى مراكش، اسأل عن مدينة أو معلم أو أسطورة. أمثلة (تملأ السؤال، وأنت من يرسله):", agents: { raconter: "الراوي", verifier: "التحقق", planifier: "البرنامج", comparer: "المقارنة", filtrer: "الاختيار", hors_sujet: "خارج الموضوع" },
+        route: "الرحلة", welcomeTitle: "مرحبًا بك في طريق التراث", welcomeText: "من طنجة إلى مراكش: ست مدن وطريق واحد. اختر مدينة على الخريطة، أو اسأل عن معلم أو أسطورة.", examplesTitle: "أمثلة على الأسئلة (تملأ السؤال، وأنت من يرسله):", citiesTitle: "مدن الرحلة الست", stepLabel: "المحطة", agents: { raconter: "الراوي", verifier: "التحقق", planifier: "البرنامج", comparer: "المقارنة", filtrer: "الاختيار", hors_sujet: "خارج الموضوع" },
         legendTitle: "📜 أسطورة هذا المكان", legendLabel: "رواية متوارثة، وليست حقيقة ثابتة",
         error: "الدليل غير متاح مؤقتًا. يرجى المحاولة بعد قليل." },
 };
@@ -127,6 +127,8 @@ function applyLanguage() {
   renderHistory();
   document.getElementById("welcome-title").textContent = t.welcomeTitle;
   document.getElementById("welcome-text").textContent = t.welcomeText;
+  document.getElementById("examples-title").textContent = t.examplesTitle;
+  updateCityCards();
 }
 
 // Example chips of the welcome panel (built once: the questions do not depend on the UI language).
@@ -146,6 +148,70 @@ function buildExamples() {
   }
 }
 
+// Welcome city cards: one per city, in journey order. Name (UI language), the first line of the city's FIRST
+// card preview (French, word for word from /cards; empty until it loads or if /cards fails), a CSS zellige tile.
+// Each card is a link to that city's map page. All texts via textContent.
+const cityCards = new Map();               // city id -> { link, name, desc }
+function buildCityCards() {
+  const list = document.getElementById("city-cards");
+  ROUTE.forEach((id, i) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.className = "city-card";
+    const tile = document.createElement("span");
+    tile.className = `city-tile tile-${id}`;
+    tile.setAttribute("aria-hidden", "true");
+    const step = document.createElement("span");
+    step.className = "city-step";
+    step.textContent = String(i + 1);
+    tile.appendChild(step);
+    const text = document.createElement("span");
+    text.className = "city-text";
+    const name = document.createElement("strong");
+    name.className = "city-name";
+    const desc = document.createElement("span");
+    desc.className = "city-desc";
+    desc.lang = "fr";                      // card text is French
+    desc.dir = "ltr";
+    text.append(name, desc);
+    link.append(tile, text);
+    item.appendChild(link);
+    list.appendChild(item);
+    cityCards.set(id, { link, name, desc });
+  });
+}
+function updateCityCards() {
+  const lang = currentLanguage();
+  const t = LABELS[lang];
+  const names = lang === "ar" ? CITY_NAMES.ar : CITY_NAMES.latin;
+  document.getElementById("city-cards").setAttribute("aria-label", t.citiesTitle);
+  ROUTE.forEach((id, i) => {
+    const card = cityCards.get(id);
+    if (!card) return;
+    card.name.textContent = names[id];
+    card.link.href = `map.html?city=${encodeURIComponent(id)}&lang=${encodeURIComponent(lang)}`;
+    card.link.setAttribute("aria-label", `${t.stepLabel} ${i + 1} : ${names[id]}${card.desc.textContent ? ` — ${card.desc.textContent}` : ""}`);
+  });
+}
+// The city's first card = the one no other card of the same city leads to (same rule as the map).
+async function loadCityPreviews() {
+  try {
+    const response = await fetch(`${API_URL}/cards`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const cards = await response.json();
+    for (const id of ROUTE) {
+      const own = cards.filter((c) => c.city === id);
+      const targets = new Set(own.map((c) => c.leads_to));
+      const first = own.find((c) => !targets.has(c.id));
+      const card = cityCards.get(id);
+      if (first && card && typeof first.preview === "string") card.desc.textContent = first.preview;
+    }
+    updateCityCards();
+  } catch (err) {
+    console.warn("GenAItext /cards (welcome) not loaded:", err);   // the cards still show the city names
+  }
+}
+
 // The welcome panel is shown only while the conversation is empty.
 function updateWelcome() {
   welcome.hidden = messages.children.length > 0;
@@ -158,6 +224,7 @@ function addMessage(kind, text, scroll = true) {
   div.className = `message ${kind}`;
   div.dir = "auto";                        // a French question in the Arabic UI stays left-to-right
   div.textContent = text;
+  if (scroll) div.classList.add("fade-in"); // new messages fade in (CSS; none with reduced motion), not restored ones
   messages.appendChild(div);
   updateWelcome();
   if (scroll) div.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -198,10 +265,13 @@ function renderAnswer(bubble, data) {
   bubble.replaceChildren();
   bubble.classList.remove("thinking");
   bubble.classList.add("answer-card");
+  const head = document.createElement("div");
+  head.className = "answer-head";
   const badge = document.createElement("span");
   badge.className = `agent-badge agent-${String(data.agent).replace(/[^a-z_]/g, "")}`;
   badge.textContent = (t.agents && t.agents[data.agent]) || data.agent;
-  bubble.appendChild(badge);
+  head.append(GenNav.emblem(40), badge);   // the guide's avatar (nav.js) + which agent answered
+  bubble.appendChild(head);
   const body = document.createElement("div");
   body.className = "answer-body";
   let quote = null;
@@ -606,6 +676,8 @@ if (params.get("q")) input.value = params.get("q").slice(0, 1000);   // same lim
 
 languageSelect.addEventListener("change", applyLanguage);
 buildExamples();
+buildCityCards();
 applyLanguage();
+loadCityPreviews();
 restore();
 if (params.get("q")) input.focus();

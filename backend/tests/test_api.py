@@ -303,6 +303,13 @@ def legends_tests() -> list[bool]:
                          and "renderAnswer(bubble, data)" in app_js and "agent-badge" in app_js
                          and 'createElement("blockquote")' in app_js and "innerHTML =" not in app_js
                          and "prefers-reduced-motion: reduce" in css and ":focus-visible" in css))
+    nav_js = ui.get("/nav.js").text
+    results.append(check("session 8 design: inline SVG emblem (DOM calls), 6 welcome city cards from /cards, "
+                         "arch tops + fade-in in CSS only (off with reduced motion), no image/font file",
+                         "createElementNS" in nav_js and "innerHTML" not in nav_js and "GenNav.emblem(40)" in app_js
+                         and 'id="city-cards"' in pages[0] and "loadCityPreviews" in app_js
+                         and app_js.count("citiesTitle:") == 4 and "clip-path" in css and ".fade-in { animation: none; }" in css
+                         and "url(" not in css))
     return results
 
 
