@@ -9,7 +9,7 @@ const API_URL = "";
 
 // Interface labels per language (the answers themselves come from the guide).
 const LABELS = {
-  fr: { newChat: "Nouvelle conversation", journey: "Continuer le voyage →", nextStep: "Prochaine étape :", askNext: (name) => `Raconte-moi ${name}`,
+  fr: { newChat: "Nouvelle conversation", history: "Conversations", historyEmpty: "Aucune conversation pour l'instant.", deleteConv: "Supprimer la conversation", close: "Fermer", journey: "Continuer le voyage →", nextStep: "Prochaine étape :", askNext: (name) => `Raconte-moi ${name}`,
         map: "Carte", rate: "Cette réponse vous a-t-elle aidé ?", star: "étoile(s)", comment: "Commentaire (facultatif)",
         sendRating: "Envoyer l'avis", thanks: "Merci pour votre avis !", ratingError: "Avis non envoyé. Réessayez.",
         subtitle: "Guide du patrimoine marocain", language: "Langue", send: "Envoyer",
@@ -18,7 +18,7 @@ const LABELS = {
         route: "Le voyage", welcomeTitle: "Bienvenue sur la route du patrimoine", welcomeText: "De Tanger à Marrakech, posez une question sur une ville, un monument ou une légende. Exemples (ils remplissent la question, à vous d'envoyer) :", agents: { raconter: "Conteur", verifier: "Vérification", planifier: "Programme", comparer: "Comparaison", filtrer: "Sélection", hors_sujet: "Hors sujet" },
         legendTitle: "📜 La légende de ce lieu", legendLabel: "Tradition, pas un fait établi",
         error: "Le guide est momentanément indisponible. Réessayez dans un instant." },
-  en: { newChat: "New conversation", journey: "Continue the journey →", nextStep: "Next stop:", askNext: (name) => `Tell me about ${name}`,
+  en: { newChat: "New conversation", history: "Conversations", historyEmpty: "No conversation yet.", deleteConv: "Delete the conversation", close: "Close", journey: "Continue the journey →", nextStep: "Next stop:", askNext: (name) => `Tell me about ${name}`,
         map: "Map", rate: "Was this answer helpful?", star: "star(s)", comment: "Comment (optional)",
         sendRating: "Send feedback", thanks: "Thank you for your feedback!", ratingError: "Feedback not sent. Please try again.",
         subtitle: "Guide to Moroccan heritage", language: "Language", send: "Send",
@@ -27,7 +27,7 @@ const LABELS = {
         route: "The journey", welcomeTitle: "Welcome to the heritage route", welcomeText: "From Tangier to Marrakesh, ask about a city, a monument or a legend. Examples (they fill in the question; you press Send):", agents: { raconter: "Storyteller", verifier: "Fact check", planifier: "Itinerary", comparer: "Comparison", filtrer: "Selection", hors_sujet: "Off topic" },
         legendTitle: "📜 The legend of this place", legendLabel: "Tradition, not an established fact",
         error: "The guide is temporarily unavailable. Please try again in a moment." },
-  es: { newChat: "Nueva conversación", journey: "Continuar el viaje →", nextStep: "Próxima etapa:", askNext: (name) => `Cuéntame sobre ${name}`,
+  es: { newChat: "Nueva conversación", history: "Conversaciones", historyEmpty: "Aún no hay conversaciones.", deleteConv: "Eliminar la conversación", close: "Cerrar", journey: "Continuar el viaje →", nextStep: "Próxima etapa:", askNext: (name) => `Cuéntame sobre ${name}`,
         map: "Mapa", rate: "¿Te ha sido útil esta respuesta?", star: "estrella(s)", comment: "Comentario (opcional)",
         sendRating: "Enviar opinión", thanks: "¡Gracias por tu opinión!", ratingError: "Opinión no enviada. Inténtalo de nuevo.",
         subtitle: "Guía del patrimonio marroquí", language: "Idioma", send: "Enviar",
@@ -36,7 +36,7 @@ const LABELS = {
         route: "El viaje", welcomeTitle: "Bienvenido a la ruta del patrimonio", welcomeText: "De Tánger a Marrakech, pregunta sobre una ciudad, un monumento o una leyenda. Ejemplos (rellenan la pregunta; tú la envías):", agents: { raconter: "Narrador", verifier: "Verificación", planifier: "Itinerario", comparer: "Comparación", filtrer: "Selección", hors_sujet: "Fuera de tema" },
         legendTitle: "📜 La leyenda de este lugar", legendLabel: "Tradición, no un hecho comprobado",
         error: "La guía no está disponible en este momento. Inténtalo de nuevo." },
-  ar: { newChat: "محادثة جديدة", journey: "واصل الرحلة ←", nextStep: "المحطة التالية:", askNext: (name) => `احكِ لي عن ${name}`,
+  ar: { newChat: "محادثة جديدة", history: "المحادثات", historyEmpty: "لا توجد محادثات بعد.", deleteConv: "حذف المحادثة", close: "إغلاق", journey: "واصل الرحلة ←", nextStep: "المحطة التالية:", askNext: (name) => `احكِ لي عن ${name}`,
         map: "الخريطة", rate: "هل كانت هذه الإجابة مفيدة؟", star: "نجوم", comment: "تعليق (اختياري)",
         sendRating: "إرسال التقييم", thanks: "شكرًا على تقييمك!", ratingError: "لم يتم إرسال التقييم. حاول مرة أخرى.",
         subtitle: "دليل التراث المغربي", language: "اللغة", send: "إرسال",
@@ -92,6 +92,10 @@ const messages = document.getElementById("messages");
 const languageSelect = document.getElementById("language");
 const newChatButton = document.getElementById("new-chat");
 const welcome = document.getElementById("welcome");
+const historyPanel = document.getElementById("history");
+const historyList = document.getElementById("history-list");
+const historyToggle = document.getElementById("history-toggle");
+const historyBackdrop = document.getElementById("history-backdrop");
 
 // Current UI language (sent to the API; the coordinator still detects the question's language).
 function currentLanguage() {
@@ -117,6 +121,10 @@ function applyLanguage() {
     link.textContent = names[link.dataset.city];
     link.href = `map.html?city=${encodeURIComponent(link.dataset.city)}&lang=${encodeURIComponent(lang)}`;
   }
+  document.getElementById("history-title").textContent = t.history;
+  document.getElementById("history-close").setAttribute("aria-label", t.close);
+  historyToggle.textContent = `☰ ${t.history}`;
+  renderHistory();
   document.getElementById("welcome-title").textContent = t.welcomeTitle;
   document.getElementById("welcome-text").textContent = t.welcomeText;
 }
@@ -455,6 +463,75 @@ function restore() {
   if (messages.lastElementChild) messages.lastElementChild.scrollIntoView({ block: "end" });
 }
 
+// ---- Conversation history (this tab only): list, switch back, delete ----
+// Each conversation keeps its own session_id, so switching back to it also switches the server's memory.
+function renderHistory() {
+  const t = LABELS[currentLanguage()];
+  historyList.replaceChildren();
+  for (const conv of store.conversations) {
+    const item = document.createElement("li");
+    item.className = "history-row";
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "history-item";
+    open.dir = "auto";
+    open.textContent = conv.title;
+    if (conv.id === sessionId) open.setAttribute("aria-current", "true");
+    open.addEventListener("click", () => switchTo(conv.id));
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "history-delete";
+    del.textContent = "🗑";
+    del.setAttribute("aria-label", `${t.deleteConv} : ${conv.title}`);
+    del.addEventListener("click", () => deleteConversation(conv.id));
+    item.append(open, del);
+    historyList.appendChild(item);
+  }
+  const empty = document.getElementById("history-empty");
+  empty.textContent = store.conversations.length ? "" : t.historyEmpty;
+}
+
+function switchTo(id) {
+  sessionId = id;
+  store.current = id;
+  ConversationStore.save(store);
+  restore();
+  renderHistory();
+  closeHistory();
+  input.focus();
+}
+
+function deleteConversation(id) {
+  ConversationStore.remove(store, id);
+  if (id === sessionId) {                  // the open conversation is deleted: start a fresh one
+    sessionId = newSessionId();
+    store.current = sessionId;
+    restore();
+  }
+  ConversationStore.save(store);
+  renderHistory();
+  (historyList.querySelector(".history-item") || document.getElementById("new-chat")).focus();
+}
+
+// Phone drawer: ☰ opens it, ✕ / the backdrop / Escape close it; focus goes in and comes back to ☰.
+function openHistory() {
+  historyPanel.classList.add("open");
+  historyBackdrop.hidden = false;
+  historyToggle.setAttribute("aria-expanded", "true");
+  document.getElementById("history-close").focus();
+}
+function closeHistory() {
+  if (!historyPanel.classList.contains("open")) return;
+  historyPanel.classList.remove("open");
+  historyBackdrop.hidden = true;
+  historyToggle.setAttribute("aria-expanded", "false");
+  historyToggle.focus();
+}
+historyToggle.addEventListener("click", openHistory);
+document.getElementById("history-close").addEventListener("click", closeHistory);
+historyBackdrop.addEventListener("click", closeHistory);
+document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeHistory(); });
+
 // Send the question to the API and show the answer. The question and the answer are stored (data only) in the
 // conversation that was current when it was asked.
 async function ask(question) {
@@ -462,6 +539,7 @@ async function ask(question) {
   const conversation = sessionId;
   ConversationStore.append(store, conversation, { role: "user", text: question });
   ConversationStore.save(store);
+  renderHistory();                         // a new conversation appears in the list with its first question
   addMessage("user", question);
   const pending = addMessage("bot", "");
   setThinking(pending, t.thinking);
@@ -506,6 +584,8 @@ newChatButton.addEventListener("click", () => {
   ConversationStore.save(store);
   messages.replaceChildren();
   updateWelcome();
+  renderHistory();
+  closeHistory();
   input.value = "";
   input.focus();
 });

@@ -156,6 +156,12 @@ def journey_tests() -> list[bool]:
                          and "innerHTML" not in conv_js and "cleanData" in app_js
                          and 'src="conversations.js"' in page
                          and 'id="new-chat"' in page and app_js.count("newChat:") == 4))
+    results.append(check("history sidebar: list, switch, delete, phone drawer (4 languages), textContent only",
+                         'id="history"' in page and 'id="history-list"' in page and 'id="history-toggle"' in page
+                         and 'aria-expanded="false"' in page and app_js.count("deleteConv:") == 4
+                         and app_js.count("history:") == 4 and "function switchTo(id)" in app_js
+                         and "function deleteConversation(id)" in app_js and "Escape" in app_js
+                         and "innerHTML =" not in app_js))
     map_js = with_ui.get("/map.js").text
     results.append(check("map: replay button (4 languages), reduced motion respected, photo credit, no innerHTML",
                          map_js.count("replay:") == 4 and "prefers-reduced-motion: reduce" in map_js

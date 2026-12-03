@@ -18,8 +18,6 @@
         <p id="subtitle">Guide du patrimoine marocain</p>
       </div>
       <div class="header-nav">
-        <!-- Conversation memory: a new session id (the guide forgets the previous place) + an empty chat. -->
-        <button type="button" id="new-chat" class="new-chat">Nouvelle conversation</button>
         <!-- The UI language: labels change, and "ar" switches the page to right-to-left. -->
         <label for="language" id="language-label">Langue</label>
         <select id="language">
@@ -41,7 +39,23 @@
     </nav>
   </header>
 
+  <div class="chat-layout">
+  <!-- This tab's conversations (sessionStorage, conversations.js). Left column on desktop; a drawer opened with
+       the ☰ button on a phone. Filled by app.js with textContent only. -->
+  <aside id="history" class="history" aria-labelledby="history-title">
+    <div class="history-head">
+      <h2 id="history-title">Conversations</h2>
+      <button type="button" id="history-close" class="history-close" aria-label="Fermer">✕</button>
+    </div>
+    <!-- Conversation memory: a new session id (the guide forgets the previous place) + an empty chat. -->
+    <button type="button" id="new-chat" class="new-chat">Nouvelle conversation</button>
+    <ul id="history-list" class="history-list"></ul>
+    <p id="history-empty" class="history-empty"></p>
+  </aside>
+  <div id="history-backdrop" class="history-backdrop" hidden></div>
+
   <main class="chat-main">
+    <button type="button" id="history-toggle" class="history-toggle" aria-controls="history" aria-expanded="false">☰ Conversations</button>
     <!-- Welcome panel, shown while the chat is empty: example questions as chips that PREFILL (never send). -->
     <section id="welcome" class="welcome" aria-labelledby="welcome-title">
       <h2 id="welcome-title">Bienvenue sur la route du patrimoine</h2>
@@ -58,6 +72,7 @@
       <button type="submit" id="send">Envoyer</button>
     </form>
   </main>
+  </div>
 
   <script src="nav.js"></script>
   <script src="conversations.js"></script>
