@@ -49,9 +49,9 @@ graph TD
 - **Choosing the agent** (`agents/coordinator.py` `choose_agent`): confidence < 0.6 → Raconter; then the MVP
   redirect decomposer → planifier (Décomposer is not built). An agent not in `BUILT_AGENTS` falls back to
   Raconter (fallback `agent_not_built`). A coordinator error falls back to Raconter (`coordinator_error`).
-- **City fix** (`agents/city_lookup.py`, 0cf0003): if every card named in the question belongs to one city,
+- **City fix** (`agents/city_lookup.py`, 29e0447): if every card named in the question belongs to one city,
   that city replaces the coordinator's (never for hors_sujet).
-- **Conversation memory v1** (`docs/memory_design.md`; 1957e63, bd852b2, 720e0a7, 4f79fe9, da9cb48): the page
+- **Conversation memory v1** (`docs/memory_design.md`; 8b0abbd, 6bcadb4, ad15810, ab5456b, 1479801): the page
   sends a random `session_id`; after the coordinator, CODE decides (no extra model call, coordinator prompt
   unchanged) that a turn is a follow-up when the coordinator's city is null, no card is named, the session has an
   answered turn and the phase is not hors_sujet. A follow-up takes the previous city; Raconter / Vérifier also
@@ -66,21 +66,21 @@ graph TD
 - **Frontend** (`frontend/`): plain HTML/JS/CSS, no framework and no build step (reviewer decision
   2026-12-01, CLAUDE.md §2.1). Leaflet 1.9.4 from a CDN with an SRI hash; OpenStreetMap tiles. Pages: chat
   (`index.html`), map (`map.html`, city pages, legend layers), "La route des légendes" (`legends.html`, from
-  `/cards` only). Session 7 redesign (d1369d5): heritage colours, CSS-only zellige band, system serif font (no
+  `/cards` only). Session 7 redesign (0c83708): heritage colours, CSS-only zellige band, system serif font (no
   font download), route chips, welcome examples that prefill, answer cards with an agent badge; every text pair
   ≥ 4.5:1 (WCAG AA, computed); all text through `textContent`; `dir="auto"` keeps French answers LTR in the
-  Arabic page. Session 8 (2026-12-03): tab bar Chat | Map | Route of legends + Back (`nav.js`, 26c2024); the
+  Arabic page. Session 8 (2026-12-03): tab bar Chat | Map | Route of legends + Back (`nav.js`, 20ed1bc); the
   chat keeps this tab's conversations in **sessionStorage** (`conversations.js`, reviewer decision 2026-12-03:
-  data not HTML, validated on read, max 20, no localStorage, no cookie, 16fda40); history sidebar (phone: drawer,
-  Escape closes, focus managed; switching reuses the conversation's own session_id, e35cd9f); an inline SVG
+  data not HTML, validated on read, max 20, no localStorage, no cookie, 9a0f713); history sidebar (phone: drawer,
+  Escape closes, focus managed; switching reuses the conversation's own session_id, 5482f9f); an inline SVG
   emblem drawn for the project (8-pointed star, DOM calls, no image file), horseshoe-arch tops in CSS only, 6
   welcome city cards (first card's preview from `/cards`, link to the city map), fade-in of new messages (none
-  with reduced motion), eab0806.
+  with reduced motion), 6a2601c.
 
 ## 2. Knowledge base
 
 - **Size:** 42 cards (7 per city), 559 chunks, 18 legends on 13 cards (CLAUDE.md §3.2; reviewer legends batch
-  6247832: retrieval totals unchanged, `e_legends` vs `e_fes_kbfix`: 0 hit@1 changes, 0 main cards lost). Cities: Tangier, Chefchaouen, Fès,
+  9f2fa3e: retrieval totals unchanged, `e_legends` vs `e_fes_kbfix`: 0 hit@1 changes, 0 main cards lost). Cities: Tangier, Chefchaouen, Fès,
   Rabat-Salé, El Jadida, Marrakech.
 - **Photos (image policy, 2026-12-03):** 35 of 42 cards have a photo from **Wikimedia Commons**, free licenses only
   (CC0, Public domain, CC BY, CC BY-SA; read from the Commons API's `extmetadata`, never NC / ND), 800 px wide, in
@@ -90,9 +90,9 @@ graph TD
   `scripts/fetch_commons_images.py` (search by name + city; the file must name the city or every key word of the
   monument; titles suggesting people or close-ups skipped). A search can still return the wrong place, so every
   photo was checked BY HAND (Zineb, 2026-12-03, `docs/figures/image_review.html`): of the 40 found, **6 were removed**
-  (wrong or unclear place: kasbah-tanger, pont-de-dieu, azemmour, kasbah-chefchaouen, grande-mosquee-chefchaouen, jardin-essais-botaniques; 1901279) and 34 kept (tombeaux-saadiens, a 1931 print,
+  (wrong or unclear place: kasbah-tanger, pont-de-dieu, azemmour, kasbah-chefchaouen, grande-mosquee-chefchaouen, jardin-essais-botaniques; 5137c1b) and 34 kept (tombeaux-saadiens, a 1931 print,
   kept on purpose: right place, valid license). In a second review (same rules, at most 3 candidates per place, chosen
-  by hand) kasbah-tanger got a new photo (crenellated walls, David Jones, CC BY 2.0, c6a6151) and tombeaux-pheniciens
+  by hand) kasbah-tanger got a new photo (crenellated walls, David Jones, CC BY 2.0, e9fb56d) and tombeaux-pheniciens
   none: **35/42**. 2 cards never had one: ras-el-maa, tombeaux-pheniciens.
   Front matter is not chunked: 559 chunks = 559 points, no index rebuild.
 - **Card format** (`docs/card_template.md`, `app/kb/schema.py`): Markdown with YAML front matter
@@ -121,7 +121,7 @@ graph TD
   `rag/retriever.py`). Reason: the BM25 stemmer is English and the cards are French, so an English or Spanish
   question shares almost no BM25 tokens with its chunk (CLAUDE.md §3.4). Zero extra API calls.
 - **City filter:** the routed city filters the search.
-- **Main card (rule V1):** the card of the #1 hit (`Raconter._main_card`, f8fcaf6). Adopted 2026-11-24 after a
+- **Main card (rule V1):** the card of the #1 hit (`Raconter._main_card`, ead4ef9). Adopted 2026-11-24 after a
   pre-registered re-test on the Chefchaouen questions (CLAUDE.md §3.4). A guard re-checks V1 against the old
   majority vote after each new city (`scripts/eval_main_card.py`).
 - No reranker (CLAUDE.md §2.1).
@@ -144,14 +144,14 @@ model failure (`LLMError`) gives a fixed "unavailable" message and the fallback 
 Sources: CLAUDE.md §2, §3.5-§3.9; `docs/comparer_design.md`. Décomposer is **cut** (reviewer decision
 2026-12-02, future work; its phase goes to Planifier).
 
-**Continue the journey** (9b449d0): after an answered Raconter story, the workflow adds the main card's
+**Continue the journey** (db0cf48): after an answered Raconter story, the workflow adds the main card's
 `bridge` (word for word) and the next card (`leads_to`). It is added outside `Raconter.run`, so the story text
 and the faithfulness eval are unchanged. The chat button prefills the next question; it never sends it.
 
 ## 5. Evaluation method
 
 - **Questions written before code.** Eval questions are written by a reviewer before the code they test and
-  committed first (e.g. Planifier d9f1767, Comparer b0146da, Vérifier v2 questions before any v2 code).
+  committed first (e.g. Planifier b73e080, Comparer 40c0876, Vérifier v2 questions before any v2 code).
   Retrieval questions for a new card are written before any run (CLAUDE.md §3.2).
 - **Rules fixed before runs.** Each pass rule is written in the eval script's docstring before the first scored
   run; no prompt or code tuning after a result. One prompt revision was allowed for Filtrer (f2) and for
@@ -196,7 +196,7 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 | Vérifier v1 (18 q) | v1_a 15/16 scored, 2 unsupported claims, max 12.46 s | **FAIL**; v1_b skipped | `verifier_runs/v1_a.json`, `v1_a_notes.md` |
 | Vérifier v2 (13 new q) | v2_a 10/13 (FAIL), v2_b 11/13; 0 SEVERE | **not passed** (v2 kept, no v3) | `verifier_runs/v2_a.json`, `v2_b.json`, handchecks |
 | Planifier (12 q, 2 runs) | 11/11 scored each (p09 routing miss), max 2.20 s, hand check ok | **PASSED** | `planifier_runs/p1_a.json`, `p1_b.json`, handchecks |
-| Comparer (12 q, 2 runs, 2026-12-02) | c1_a 11/11 scored, max 3.90 s; c1_b 11/11 scored, max 4.23 s; c04 routing miss in both (phase raconter); no quota row, no retry; hand checks c1_a / c1_b: 0 unsupported claims (b25b812) | **PASSED** | `comparer_runs/c1_a.json`, `c1_b.json`, `*_handcheck.md` |
+| Comparer (12 q, 2 runs, 2026-12-02) | c1_a 11/11 scored, max 3.90 s; c1_b 11/11 scored, max 4.23 s; c04 routing miss in both (phase raconter); no quota row, no retry; hand checks c1_a / c1_b: 0 unsupported claims (a0e80aa) | **PASSED** | `comparer_runs/c1_a.json`, `c1_b.json`, `*_handcheck.md` |
 | Conversation memory (12 two-turn conversations, 2 runs, 2026-12-02) | m1_a 7/7 scored, 0 SEVERE, turn-2 routing misses m02, m03, m07, m11, m12, slow turn m09.t1 24.63 s (no retry); m1_b 8/8 scored, 0 SEVERE, misses m02, m03, m07, m11, slow turns m01.t2 23.14 s and m02.t1 11.19 s (no retry) | **not passed: INCONCLUSIVE in both runs** (7 and 8 scored, rule needs 11); reviewer decision 2026-12-02: no rerun, INCONCLUSIVE accepted as the documented result (rule not changed after the results); hand checks pending | `memory_runs/m1_a.json`, `m1_b.json`, `*_handcheck.md` |
 | Décomposer | — | **cut** (2026-12-02, future work) | — |
 
@@ -208,8 +208,8 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
 | Latency since 2026-11-30 (64 records) | p95 3.26 s, 1 ≥ 5 s (verifier, 12.46 s) | — | CLAUDE.md §3.3 |
 | API offline tests, session 9 | 89/89 (2026-12-03: + photo only with credit + license + source, free licenses only, 3 path-traversal forms, /chat photo only after a Raconter story, schema rejects an incomplete image) | — | `tests/test_api.py` |
 | UI photo checks (headless Edge, 2026-12-03) | welcome 6 city photos + 6 credits (fr, ar, 375 px); story header photo with credit + Commons link (fr, ar, 375), kept after reload; legends 12/13 thumbnails; map 40 photo markers, popup with credit + link; no horizontal scroll; 0 console errors | before the hand check | session 9 report |
-| Photos after the hand check (2026-12-03) | 34/42 with photo (6 removed: kasbah-tanger, pont-de-dieu, azemmour, kasbah-chefchaouen, grande-mosquee-chefchaouen, jardin-essais-botaniques); loader 0 errors, 559 chunks; API 89/89; headless: 34 map photo markers, legends 11/13 thumbnails, the 6 cards shown like ras-el-maa (circle marker, no photo), no broken image, 0 console errors | hand check by Zineb | 1901279 |
-| Photos, second review (2026-12-03) | kasbah-tanger: new photo chosen by hand among 3 candidates (David Jones, CC BY 2.0); tombeaux-pheniciens: 3 candidates, none chosen → **35/42 with photo**; loader 0 errors, 559 chunks; API 93/93 | hand choice by Zineb | c6a6151 |
+| Photos after the hand check (2026-12-03) | 34/42 with photo (6 removed: kasbah-tanger, pont-de-dieu, azemmour, kasbah-chefchaouen, grande-mosquee-chefchaouen, jardin-essais-botaniques); loader 0 errors, 559 chunks; API 89/89; headless: 34 map photo markers, legends 11/13 thumbnails, the 6 cards shown like ras-el-maa (circle marker, no photo), no broken image, 0 console errors | hand check by Zineb | 5137c1b |
+| Photos, second review (2026-12-03) | kasbah-tanger: new photo chosen by hand among 3 candidates (David Jones, CC BY 2.0); tombeaux-pheniciens: 3 candidates, none chosen → **35/42 with photo**; loader 0 errors, 559 chunks; API 93/93 | hand choice by Zineb | e9fb56d |
 | API offline tests | 78/78 (2026-12-03, session 8: + tab bar, sessionStorage rule, history, emblem / city cards / arch); session 7: 76/76 | — | `tests/test_api.py` |
 | UI checks session 8 (headless Edge, 2026-12-03) | tab bar 3 pages × fr/ar × 375/1440 + Back (direct and after navigation); chat kept across map and Back, reload, New conversation = new id, tampered storage ignored, 0 localStorage / cookie; history: 2 conversations, switch reuses the first id for the next /chat, delete; phone drawer full height, focus on ✕, Escape returns focus; 4 pages fr/ar 375/1440 no horizontal scroll; 0 console errors | not yet checked by hand in a real browser or with a live Groq answer | session 8 report |
 | UI checks (headless Edge, 2026-12-03) | replay with reduced motion forced on (click animates), legends section/popup/layer, legends page, 4 pages × fr/ar × 375/1440 px: no horizontal scroll, keyboard focus ring on every Tab stop, 0 console errors | not yet checked by hand in a real browser or with a live Groq answer | session 7 report |
@@ -234,7 +234,7 @@ Status exactly as in CLAUDE.md §3.3 and the agent sections; "—" = CLAUDE.md g
   are clickable; Leaflet is pinned with an SRI hash; CORS allows only localhost; errors return a generic message.
 - **No surprise API calls:** map and journey links PREFILL a question, they never send it.
 - **Conversation memory:** the page keeps the session id and this tab's conversations in **sessionStorage** (reviewer
-  decision 2026-12-03, 16fda40): data only (question text and the API's answer fields), never HTML, checked when read
+  decision 2026-12-03, 9a0f713): data only (question text and the API's answer fields), never HTML, checked when read
   back, at most 20 conversations, deleted when the tab closes; no localStorage, no cookie. The server keeps city /
   card / agent / language in process memory (30 min); the routing log keeps a 12-character hash of
   the id, never the id; `feedback.db` stores nothing about the session.

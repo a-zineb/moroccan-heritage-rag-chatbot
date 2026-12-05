@@ -70,10 +70,10 @@ refusals → eval rule → result → limitations. Source: `docs/technical.md` �
 - 8.4 Planifier: PASSED, fixes after the runs (kept separate) → CLAUDE.md §3.7, `data/eval/planifier_runs/`.
 - 8.5 Comparer: design written before code (`docs/comparer_design.md`), label rule found by a read-only
   check (c02), offline tests; runs c1_a 11/11 scored (max 3.90 s) and c1_b 11/11 scored (max 4.23 s), c04 a
-  routing miss in both (coordinator phase raconter); hand checks 0 unsupported claims (b25b812) → **PASSED**
+  routing miss in both (coordinator phase raconter); hand checks 0 unsupported claims (a0e80aa) → **PASSED**
   (`data/eval/comparer_runs/c1_*.json`, `c1_*_handcheck.md`).
 - 8.6 Conversation memory v1: design before code (`docs/memory_design.md`, questions m01-m12 committed in
-  faeca97 before any code); memory decided by code after the coordinator, coordinator prompt unchanged (lesson
+  1391841 before any code); memory decided by code after the coordinator, coordinator prompt unchanged (lesson
   from query_fr); what is stored and for how long; results m1_a 7/7 scored and m1_b 8/8 scored, 0 SEVERE, but
   INCONCLUSIVE in both runs (rule needs 11 scored) because the coordinator routes place-less follow-ups to
   hors_sujet / decomposer → `data/eval/memory_runs/`, session 5 report (`data/logs/session5_report.md`).
